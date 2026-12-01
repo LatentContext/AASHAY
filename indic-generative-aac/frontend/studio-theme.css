@@ -1,0 +1,344 @@
+/* ==========================================================================
+   AASHAY: GLOBAL DESIGN SYSTEM  (single source of truth)
+   Rules are documented in /DESIGN_RULES.md. Load this file LAST on every page.
+   Pages must use these tokens, never raw hex values, for colour.
+   ========================================================================== */
+
+/* 1. TOKENS ---------------------------------------------------------------- */
+:root{
+  color-scheme:light;
+  /* surfaces */
+  --paper:#f6faf9; --surface:#ffffff; --subtle:#eef6f4; --line:#d5e1df; --line-strong:#7f91a5;
+  /* text */
+  --ink:#111b2e; --muted:#41536a;
+  /* brand + support colours */
+  --violet:#08745d; --violet-press:#065a48; --violet-soft:#e0f7ef; --violet-on:#ffffff;
+  --peach:#efa06b; --peach-soft:#f8e6d6; --sage:#668065; --sage-soft:#e3ecdd;
+  --danger:#b3261e; --danger-soft:#fbe9e7;
+  /* shape + depth */
+  --radius-s:10px; --radius-m:14px; --radius-l:23px;
+  --shadow-s:0 2px 8px #33476a10; --shadow-m:0 20px 55px #33476a14;
+  /* motion (scaled by motion.js via --motion-*) */
+  --ease:cubic-bezier(.2,.75,.25,1);
+  --t-fast:var(--motion-fast,160ms); --t-enter:var(--motion-enter,280ms);
+  /* map legacy studio tokens onto the global ones */
+  --studio-bg:var(--paper); --studio-surface:var(--surface); --studio-subtle:var(--subtle);
+  --studio-ink:var(--ink); --studio-muted:var(--muted); --studio-line:var(--line);
+  --studio-shadow:var(--shadow-s); --studio-radius:var(--radius-m);
+  --auth-ink:var(--ink); --auth-muted:var(--muted); --auth-line:var(--line); --auth-blue:var(--violet);
+}
+html.dark,:root[data-theme=dark]{
+  color-scheme:dark;
+  --paper:#0e1727; --surface:#18263b; --subtle:#1f3047; --line:#34465c; --line-strong:#5b708a;
+  --ink:#fbfcfe; --muted:#c9d6e3;
+  --violet:#4ee2b6; --violet-press:#36c9a0; --violet-soft:#173d36; --violet-on:#ffffff;
+  --peach-soft:#4a3526; --sage-soft:#28362a; --danger-soft:#4a2320;
+  --shadow-s:none; --shadow-m:0 20px 55px #00000040;
+}
+
+/* 2. BASE ------------------------------------------------------------------ */
+html{scroll-behavior:smooth}
+body{background:var(--paper)!important;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",sans-serif;transition:background-color var(--t-enter) ease,color var(--t-enter) ease}
+:where(a){color:inherit}
+:where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+::selection{background:var(--violet-soft);color:var(--ink)}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--violet) 35%,transparent)}
+
+/* 3. TAILWIND REMAP: the compiled "brand" blue becomes the brand violet ------ */
+.bg-brand-50{background-color:var(--violet-soft)!important}.bg-brand-500{background-color:var(--violet)!important}.bg-brand-600{background-color:var(--violet)!important}
+.text-brand-500,.text-brand-600,.dark .dark\:text-brand-400{color:var(--violet)!important}.text-brand-900{color:var(--ink)!important}
+.border-brand-200,.border-brand-500,.border-brand-700,.hover\:border-brand-300:hover{border-color:var(--line-strong)!important}
+.hover\:bg-brand-50:hover{background-color:var(--violet-soft)!important}
+.from-brand-600{--tw-gradient-from:var(--violet)!important}
+
+/* 4. STUDIO (main app) SKIN ---------------------------------------------------- */
+.aac-app{background:transparent}
+.aac-app .app-logo{background:var(--violet)!important;color:#fff;box-shadow:0 3px 0 var(--violet-press)}
+.aac-app header,.glass-nav{background:color-mix(in srgb,var(--surface) 88%,transparent)!important;backdrop-filter:blur(12px)}
+.aac-app .core-panel,.aac-app .composer-panel,.aac-app #symbolBoard{border-radius:var(--radius-l)!important;box-shadow:var(--shadow-m)!important}
+.aac-app .composer-panel{border-width:1px!important}
+.aac-app button.primary-action,.aac-app button.primary-action:hover{background:var(--violet)!important;color:var(--violet-on)!important;border-color:var(--violet)!important;box-shadow:0 4px 0 var(--violet-press)!important;border-radius:12px!important}
+.aac-app button.primary-action:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--violet-press)!important}
+.aac-app button:focus-visible,.aac-app summary:focus-visible,.aac-app input:focus-visible,.aac-app select:focus-visible{outline-color:var(--violet)}
+.skip-link{background:var(--violet)!important}
+.aac-app .sentence-strip{border-radius:var(--radius-m)}
+.aac-app footer,.aac-app .settings-drawer p{color:var(--muted)}
+
+/* 5. UNIFORM MOTION ------------------------------------------------------------ */
+/* 5a. page enter / leave: every page fades up on load and fades out on navigation */
+@keyframes studio-page-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes studio-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes studio-pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes studio-breathe{0%,100%{transform:scale(.72);opacity:.55}50%{transform:scale(1.08);opacity:1}}
+html[data-motion=on] body{animation:studio-page-in calc(var(--motion-enter,280ms) * 1.6) var(--ease) both}
+html[data-motion=on].is-leaving body{opacity:.35;transition:opacity var(--t-fast) ease}
+/* 5b. staggered reveal for anything marked .reveal (set by studio-core.js) */
+html[data-motion=on] .reveal{opacity:0;transform:translateY(14px)}
+html[data-motion=on] .reveal.is-in{animation:studio-rise calc(var(--motion-enter,280ms) * 2) var(--ease) both;animation-delay:calc(var(--reveal-i,0) * 70ms)}
+/* 5c. uniform interactive feedback: lift on hover, press on active */
+html[data-motion=on] :where(.aac-app,body) :where(a.primary-cta,a.secondary-cta,.feature,.card,.word-tile,.support-tile){transition:transform var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease),background-color var(--t-fast) ease,border-color var(--t-fast) ease}
+html[data-motion=on] .aac-app .symbol-card:hover,html[data-motion=on] .aac-app .comm-card:hover{transform:translateY(-2px)}
+html[data-motion=on] .aac-app .symbol-card:active,html[data-motion=on] .aac-app .comm-card:active,html[data-motion=on] .support-tile:active{transform:scale(.97)}
+html[data-motion=on] .support-tile:hover{transform:translateY(-3px)}
+html[data-motion=on] .studio-dialog{animation:studio-pop var(--t-enter) var(--ease) both}
+html[data-motion=on] .studio-scrim{animation:aac-scrim var(--t-enter) ease both}
+/* 5d. one ambient backdrop on every page (injected by studio-core.js) */
+body>.live-background{z-index:0}
+.aac-app,#root,main,.site-header,footer{position:relative}
+.aac-app{z-index:1}
+
+/* 6. SUPPORT HUB (calm, feelings, routines, needs) ------------------------------ */
+.support-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.support-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:var(--radius-s);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+.support-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.support-btn:hover{background:var(--violet-soft)}
+.support-btn[data-tone=calm]{background:var(--sage-soft)}.support-btn[data-tone=help]{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
+.studio-scrim{position:fixed;inset:0;z-index:80;background:#161f2f88;display:grid;place-items:center;padding:16px}
+.studio-dialog{width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-l);box-shadow:var(--shadow-m);padding:22px}
+.studio-dialog h2{margin:0 0 4px;font-size:22px;letter-spacing:-.4px}.studio-dialog>p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.studio-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.studio-close{min-width:44px;min-height:44px;border-radius:var(--radius-s);border:1px solid var(--line-strong);background:var(--subtle);color:var(--ink);font-size:18px;cursor:pointer}
+.support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.support-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:104px;padding:12px 8px;border-radius:var(--radius-m);border:1px solid var(--line-strong);background:var(--subtle);color:var(--ink);font-weight:750;font-size:16px;cursor:pointer;text-align:center}
+.support-tile .big{font-size:34px;line-height:1}
+.support-tile:hover{background:var(--violet-soft)}
+.breath-stage{display:grid;place-items:center;padding:20px 0 8px}.breath-orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--violet-soft),var(--violet));box-shadow:0 0 0 14px var(--violet-soft);animation:studio-breathe 8s ease-in-out infinite}
+html[data-motion=off] .breath-orb{animation:none}
+.breath-label{text-align:center;font-weight:750;font-size:20px;margin-top:14px;min-height:30px}
+.routine-list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.routine-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--subtle);min-height:52px;font-size:16px;font-weight:650}
+.routine-item.done{opacity:.55;text-decoration:line-through}.routine-item .num{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--violet);color:#fff;font-size:13px;flex-shrink:0}
+.routine-item button{min-height:44px;min-width:44px;border:1px solid var(--line-strong);border-radius:var(--radius-s);background:var(--surface);color:var(--ink);cursor:pointer;font-weight:700}
+.routine-item .label{flex:1}.routine-add{display:flex;gap:8px}.routine-add input{flex:1;min-height:46px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-s);background:var(--surface);color:var(--ink);font:inherit}
+.first-then{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.first-then>div{padding:12px;border-radius:var(--radius-m);border:1px dashed var(--line-strong);text-align:center}.first-then b{display:block;font-size:12px;letter-spacing:.07em;color:var(--muted)}.first-then span{font-size:18px;font-weight:750}
+
+/* 7. COMFORT PROFILES (autism / sensory / motor / reading support) ---------------- */
+/* Calm: lower saturation, flat shadows, no motion (motion.js is switched off by studio-core.js) */
+html[data-comfort=calm]{--violet:#248f76;--peach:#c9a68a;--shadow-s:none;--shadow-m:none}
+html[data-comfort=calm] body{filter:saturate(.72)}
+html[data-comfort=calm] .live-background{display:none}
+html[data-comfort=calm].dark{--violet:#2fbb9b}
+/* Focus: hides decorative layers, keeps only the communication surface */
+html[data-comfort=focus] .live-background,html[data-comfort=focus] .quick-express .rose-badge{display:none}
+html[data-comfort=focus] body{filter:none}
+/* Large touch: larger targets and text for motor or vision support */
+html[data-comfort=large]{--a11y-text-scale:125%}
+html[data-comfort=large] :where(button,select,input,summary,a.primary-cta){min-height:56px}
+html[data-comfort=large] .symbol-card{min-height:156px!important}
+/* Readable text: wider spacing, simpler shapes, left aligned */
+html[data-readable=on] body{letter-spacing:.03em;word-spacing:.12em;line-height:1.75;font-family:"Atkinson Hyperlegible",Verdana,"Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",sans-serif}
+html[data-readable=on] :where(h1,h2,h3,p,li){text-align:left;font-style:normal}
+/* Reduced motion is always respected */
+@media(prefers-reduced-motion:reduce){html *,html *:before,html *:after{animation:none!important;transition:none!important}html .reveal{opacity:1!important;transform:none!important}}
+html[data-motion=off] .reveal{opacity:1;transform:none}
+
+/* 8. UNIFORM PAGE FOOTER LINE (all secondary pages) ---------------------------- */
+.studio-page{max-width:880px;margin:0 auto;padding:32px 20px;position:relative;z-index:1}
+.studio-page h1{letter-spacing:-1px}.studio-page .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-l);padding:22px;box-shadow:var(--shadow-m)}
+
+/* 9. LEGACY TOOL PAGES (evaluate, speech-check, credits) adopt the same palette ---- */
+body.eval-page .bg-white{background:var(--surface)!important;border:1px solid var(--line)}
+body.eval-page [class*=bg-sky-],body.eval-page [class*=bg-blue-]{background-color:var(--violet)!important;color:#fff!important}
+body.eval-page [class*=text-sky-],body.eval-page [class*=text-blue-]{color:var(--violet)!important}
+body.eval-page [class*=border-sky-],body.eval-page [class*=border-blue-]{border-color:var(--line-strong)!important}
+body.eval-page [class*=text-slate-]{color:var(--ink)!important}
+
+/* 10. Selected state of themed buttons follows the brand violet (inline theme vars are overridden) */
+.aac-app{--button-selected-bg:var(--violet)!important;--button-selected-fg:#fff!important;--button-border:var(--line-strong)!important}
+
+/* 11. LOADING ANIMATION: translucent light veil, brand-coloured animated logo. Always light, never blocks input after hiding. */
+.studio-loader{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:rgba(246,250,249,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility 0s linear .35s}
+.studio-loader.is-on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .2s ease}
+.studio-loader.is-out{opacity:0;visibility:hidden}
+.ld-card{display:flex;flex-direction:column;align-items:center;gap:16px;color:#111b2e;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.ld-logo{position:relative;width:88px;height:88px;display:grid;place-items:center}
+.ld-logo svg{width:76px;height:76px;filter:drop-shadow(0 6px 0 #065a4855);animation:ld-float 1.8s ease-in-out infinite}
+.ld-ring{position:absolute;inset:-6px;border-radius:28px;border:2px solid #08745d;opacity:0;animation:ld-ring 1.8s ease-out infinite}.ld-ring2{animation-delay:.9s;border-color:#efa06b}
+.ld-line{stroke-dasharray:12;animation:ld-type 1.8s ease-in-out infinite}.ld-l2{animation-delay:.3s}
+.ld-name{font-weight:750;font-size:18px;letter-spacing:-.4px}
+.ld-bars{display:flex;gap:5px;align-items:center;height:22px}.ld-bars i{display:block;width:4px;height:6px;border-radius:4px;background:#08745d;animation:ld-bar 1s ease-in-out infinite}
+.ld-bars i:nth-child(2){animation-delay:.12s;background:#3f9c86}.ld-bars i:nth-child(3){animation-delay:.24s;background:#efa06b}.ld-bars i:nth-child(4){animation-delay:.36s;background:#3f9c86}.ld-bars i:nth-child(5){animation-delay:.48s}
+.ld-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@keyframes ld-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.04)}}
+@keyframes ld-ring{0%{transform:scale(.85);opacity:.55}100%{transform:scale(1.35);opacity:0}}
+@keyframes ld-type{0%{stroke-dashoffset:12}40%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-12}}
+@keyframes ld-bar{0%,100%{height:6px}50%{height:22px}}
+@media(prefers-reduced-motion:reduce){.ld-logo svg,.ld-ring,.ld-line,.ld-bars i{animation:none!important}.ld-bars i{height:12px}.studio-loader{transition:none}}
+html[data-comfort=calm] .ld-logo svg,html[data-comfort=calm] .ld-ring,html[data-comfort=calm] .ld-line,html[data-comfort=calm] .ld-bars i{animation:none!important}
+html[data-comfort=calm] .ld-bars i{height:12px}
+
+/* 12. Preferences tabs (Preferences / Voice Controls / History live in one drawer) */
+.settings-tabs{display:flex;gap:6px;margin:12px 0 14px;padding:4px;background:var(--subtle);border:1px solid var(--line);border-radius:var(--radius-m)}
+.settings-tab{flex:1;min-height:44px;padding:8px 10px;border:0;border-radius:var(--radius-s);background:transparent;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer;transition:background-color var(--t-fast) ease,color var(--t-fast) ease}
+.settings-tab:hover{background:var(--violet-soft);color:var(--ink)}
+.settings-tab.is-active{background:var(--violet);color:#fff}
+.settings-panel{display:block}
+html[data-motion=on] .settings-panel{animation:studio-rise var(--t-enter) var(--ease) both}
+
+/* 13. ALIGNMENT + COLOUR-CODED PANEL OUTLINES -----------------------------------------
+   Every panel gets one outline; the colour tells panels apart:
+   violet = writing, sage = vocabulary, peach = quick phrases/support, sky = predictions, rose = history/personal. */
+:root{--edge-violet:#08745d;--edge-sage:#5d8a63;--edge-peach:#d9843f;--edge-sky:#3b82b6;--edge-rose:#c2506f}
+html.dark{--edge-violet:#4ee2b6;--edge-sage:#86b88c;--edge-peach:#f0a468;--edge-sky:#6db3e8;--edge-rose:#e88aa5}
+.aac-app .composer-panel{border:2px solid var(--edge-violet)!important}
+.aac-app #symbolBoard{border:2px solid var(--edge-sage)!important}
+.aac-app .quick-express{border:2px solid var(--edge-peach);border-radius:var(--radius-m);background:color-mix(in srgb,var(--edge-peach) 7%,var(--surface));padding:8px 10px!important;gap:8px;align-items:center}
+.aac-app .prediction-shelf{border:2px solid var(--edge-sky)!important}
+.aac-app .category-dock,.aac-app .category-tabs{align-items:stretch}
+.aac-app .vocabulary-workspace .category-tabs button{border-color:var(--edge-sage);justify-content:center;text-align:center}
+.aac-app .vocabulary-workspace .category-tabs button[aria-pressed=true],.aac-app .vocabulary-workspace .category-tabs button[aria-selected=true]{border-color:var(--violet)}
+.aac-app .sentence-strip{border:2px solid color-mix(in srgb,var(--edge-violet) 45%,var(--line))!important}
+/* settings drawer: one coloured card per section, evenly spaced */
+.settings-drawer fieldset{border:2px solid var(--edge-violet);border-radius:var(--radius-m);padding:14px!important;margin:0 0 14px!important;background:var(--surface)}
+.settings-drawer fieldset:nth-of-type(4n+2){border-color:var(--edge-sage)}.settings-drawer fieldset:nth-of-type(4n+3){border-color:var(--edge-peach)}.settings-drawer fieldset:nth-of-type(4n+4){border-color:var(--edge-sky)}
+.settings-drawer legend{padding:0 8px}
+.settings-sections>fieldset{border-bottom:2px solid inherit!important}
+.history-panel-inner{border:2px solid var(--edge-rose);border-radius:var(--radius-m);padding:14px;background:var(--surface)}
+.access-panel>div{border:2px solid var(--edge-sky);border-radius:var(--radius-m);padding:12px 14px;background:var(--surface)}
+.access-panel>div:nth-child(2n){border-color:var(--edge-sage)}.access-panel>div:nth-child(3n){border-color:var(--edge-peach)}
+.settings-panel.flex>div:has(>button.w-11),.access-panel>div.flex.items-center{min-height:56px}
+/* tabs: equal, justified grid */
+.settings-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.settings-tab{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.2;width:100%}
+/* toggles keep a fixed switch size and sit flush right */
+.access-panel button[aria-pressed].w-11{width:46px!important;min-width:46px!important;height:26px!important;min-height:26px!important;flex:none;padding:2px!important;border:0;margin-left:auto}
+.access-panel .flex.items-center.justify-between{gap:12px}
+.access-panel select{width:100%}
+/* header controls and support bar: uniform sizes, centred icons */
+.header-controls{align-items:center}.header-controls>button,.header-controls>details summary{display:inline-flex;align-items:center;justify-content:center}
+.support-btn{justify-content:center}
+.aac-app .quick-express>button,.aac-app .quick-express>.support-btn{flex:0 0 auto;min-height:46px;display:inline-flex;align-items:center;justify-content:center}
+.settings-panel.access-panel{display:flex;flex-direction:column;gap:12px}
+
+/* 14. THEME PICKER (landing, sign-in, sign-up): two preview thumbnails, Light and Dark ---------- */
+.theme-picker{display:inline-flex;gap:6px;padding:4px;border:1px solid var(--line-strong);border-radius:100px;background:color-mix(in srgb,var(--surface) 80%,transparent);position:relative;z-index:5}
+.theme-picker.is-floating{position:fixed;top:14px;right:16px}
+.theme-picker button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 14px 4px 5px;border:1px solid transparent;border-radius:100px;background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:650;cursor:pointer;transition:background-color var(--t-fast) ease,border-color var(--t-fast) ease,transform var(--t-fast) var(--ease)}
+.theme-picker button:hover{background:var(--violet-soft);transform:translateY(-1px)}
+.theme-picker button[aria-pressed=true]{border-color:var(--violet);background:var(--violet-soft)}
+.tp-thumb{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:7px 1fr;gap:2px;width:34px;height:28px;padding:3px;border-radius:9px;border:1px solid var(--line-strong)}
+.tp-thumb i{display:block;border-radius:2px}.tp-thumb i:first-child{grid-column:1/-1;background:#08745d}
+.tp-light{background:#f6faf9}.tp-light i:nth-child(2){background:#f8e6d6}.tp-light i:nth-child(3){background:#e0f7ef}
+.tp-dark{background:#0e1727}.tp-dark i:nth-child(2){background:#4a3526}.tp-dark i:nth-child(3){background:#173d36}
+@media(max-width:560px){.tp-label{display:none}.theme-picker button{padding:4px}}
+
+/* 15. DARK MODE for landing + account pages (they ship hard-coded light colours) ---------------- */
+html.dark body{color:var(--ink)}
+html.dark .logo,html.dark .auth-brand,html.dark h1,html.dark h2,html.dark h3,html.dark .back-home,html.dark footer a{color:var(--ink)}
+html.dark .intro,html.dark footer,html.dark .eyebrow,html.dark .auth-eyebrow,html.dark .card>p,html.dark .card small,html.dark .card .brand{color:var(--muted)}
+html.dark .expressed,html.dark .auth-visual h2>span{color:#b2e9de}
+html.dark .secondary-cta,html.dark .about-link{color:var(--ink)}
+html.dark .languages span,html.dark .nav-login{background:color-mix(in srgb,var(--surface) 80%,transparent);border-color:var(--line-strong);color:var(--ink)}
+html.dark .board-preview{background:var(--surface);border-color:var(--line);box-shadow:0 24px 60px #00000055,0 5px 0 #1f3047}
+html.dark .preview-top,html.dark .preview-bottom,html.dark .message-preview{color:var(--ink)}
+html.dark .mini-mark{background:var(--violet-soft);color:#b2e9de}
+html.dark .orbit{border-color:#4f5f72}
+html.dark body{background-image:radial-gradient(ellipse at 15% 25%,#2e416144,transparent 45%),radial-gradient(ellipse at 95% 65%,#5b3a2430,transparent 40%)!important}
+html.dark .ambient,html.dark .live-orb{opacity:.35}
+html.dark .live-ring{border-color:#768aa033}
+html.dark .card{background:var(--surface)!important;border-color:var(--line)!important;color:var(--ink)}
+html.dark .card input{background:var(--subtle)!important;border-color:var(--line-strong)!important;color:var(--ink)}
+html.dark .card .google{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line-strong)!important}
+html.dark .card .google:hover{background:var(--violet-soft)!important}
+html.dark .card .demo{background:var(--violet-soft)!important;border-color:var(--line)!important;color:var(--ink)}
+html.dark .card label,html.dark .card a,html.dark .card strong{color:var(--ink)}
+html.dark .password-toggle{color:#b2e9de!important}
+html.dark .card .error{color:#ff9b93}
+html.dark .primary-cta,html.dark .card form>button,html.dark .auth-submit{background:var(--violet)!important;color:#fff!important}
+html.dark .feeling{color:#49603a}
+
+/* 16. HEADER MENUS: every control animates the same way (hover lift, press, open/close, caret) ------- */
+.aac-app header .header-controls>*,.aac-app header .language-select,.aac-app header .account-dropdown summary{transition:transform var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease),background-color var(--t-fast) ease,border-color var(--t-fast) ease,color var(--t-fast) ease}
+html[data-motion=on] .aac-app header .header-controls>button:hover,html[data-motion=on] .aac-app header .language-select:hover,html[data-motion=on] .aac-app header .account-dropdown summary:hover{transform:translateY(-2px);box-shadow:0 6px 14px #33476a24;border-color:var(--violet)!important}
+html[data-motion=on] .aac-app header .header-controls>button:active,html[data-motion=on] .aac-app header .account-dropdown summary:active{transform:scale(.95)}
+html[data-motion=on] .aac-app header .header-controls>*{animation:studio-rise calc(var(--motion-enter,280ms) * 1.6) var(--ease) both}
+html[data-motion=on] .aac-app header .header-controls>*:nth-child(1){animation-delay:60ms}html[data-motion=on] .aac-app header .header-controls>*:nth-child(2){animation-delay:120ms}html[data-motion=on] .aac-app header .header-controls>*:nth-child(3){animation-delay:180ms}html[data-motion=on] .aac-app header .header-controls>*:nth-child(4){animation-delay:240ms}html[data-motion=on] .aac-app header .header-controls>*:nth-child(5){animation-delay:300ms}
+.account-dropdown .account-caret{display:inline-block;transition:transform var(--t-fast) var(--ease)}
+.account-dropdown[open] .account-caret{transform:rotate(180deg)}
+html[data-motion=on] .account-dropdown[open] .account-menu{animation:studio-pop var(--t-enter) var(--ease) both;transform-origin:top right}
+.account-dropdown summary,.language-select{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line-strong)!important}
+.account-menu button{transition:background-color var(--t-fast) ease,transform var(--t-fast) var(--ease)}.account-menu button:hover{background:var(--violet-soft)!important;transform:translateX(2px)}
+
+/* 17. APP DARK MODE: guarantee readable text and visible buttons everywhere ----------------------- */
+html.dark .aac-app,html.dark .aac-app :where(h1,h2,h3,p,span,label,legend,li,strong,small,div){--_t:var(--ink)}
+html.dark .aac-app{color:var(--ink)}
+html.dark .aac-app :where(div,section,header,p,span,h1,h2,h3,label,legend,li).text-slate-400,html.dark .aac-app :where(div,section,header,p,span,h1,h2,h3,label,legend,li):is(.text-slate-500,.text-slate-600,.text-slate-700,.text-slate-800,.text-slate-900){color:var(--ink)!important}
+html.dark .aac-app :where(div,section,header,footer,aside,details):is(.bg-white,.bg-slate-50,.bg-slate-100,.bg-slate-900,.bg-slate-950){background-color:var(--surface)!important}
+html.dark .aac-app :where(.border-slate-100,.border-slate-200,.border-slate-300,.border-slate-800){border-color:var(--line)!important}
+html.dark .aac-app :where(input,select,textarea){background:var(--subtle);color:var(--ink);border-color:var(--line-strong)}
+html.dark .aac-app .sentence-strip,html.dark .aac-app .prediction-shelf{background:var(--subtle)!important}
+html.dark .aac-app :where(.support-btn,.settings-tab){color:var(--ink)}
+html.dark .aac-app .settings-tab.is-active{color:#fff}
+html.dark .settings-drawer,html.dark .studio-dialog{background:var(--surface)!important;color:var(--ink)!important}
+html.dark .settings-drawer :where(p,legend,label,span,h2,h3){color:var(--ink)}
+html.dark .settings-drawer :where(p){color:var(--muted)}
+
+/* 18. Primary / selected dark buttons become brand violet with white text in BOTH themes ---------- */
+.aac-app button.bg-slate-900,.aac-app button.bg-slate-900 *,.aac-app .category-tabs button[aria-pressed=true],.aac-app .category-tabs button[aria-pressed=true] *{color:#fff!important}
+.aac-app button.bg-slate-900{background:var(--violet)!important;border-color:var(--violet)!important}
+html.dark .aac-app .category-tabs button.dark\:bg-white,html.dark .aac-app button.dark\:bg-white{background:var(--violet)!important;border-color:var(--violet)!important;color:#fff!important}
+html.dark .aac-app button.dark\:bg-white *{color:#fff!important}
+.access-panel button:not(.w-11){background:var(--violet-soft)!important;color:var(--ink)!important;border:1px solid var(--line-strong)!important}
+html.dark .aac-app .support-btn,html.dark .aac-app .quick-express>button{background:var(--subtle);color:var(--ink);border-color:var(--line-strong)}
+html.dark .aac-app .support-btn[data-tone=calm]{background:var(--sage-soft)}html.dark .aac-app .support-btn[data-tone=help]{background:var(--danger-soft);color:#ffb4ab}
+
+/* 19. Theme picker is icon-only: sun and moon */
+.theme-picker button{width:42px;height:42px;min-height:42px;padding:0;justify-content:center;gap:0}
+.theme-picker button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--t-enter) var(--ease)}
+.theme-picker button[data-theme-pick=light]{color:#c77a1d}.theme-picker button[data-theme-pick=dark]{color:#08745d}
+html.dark .theme-picker button[data-theme-pick=light]{color:#f0b35c}html.dark .theme-picker button[data-theme-pick=dark]{color:#b2e9de}
+.theme-picker button[aria-pressed=true]{background:var(--violet-soft);border-color:var(--violet)}
+html[data-motion=on] .theme-picker button[aria-pressed=true] svg{transform:rotate(360deg)}
+html[data-motion=on] .theme-picker button:hover svg{transform:rotate(25deg) scale(1.1)}
+
+/* 20. Theme toggle: ONE bare icon (sun in light, moon in dark), no border, pill or background */
+.theme-picker{display:inline-flex;padding:0;border:0;border-radius:0;background:none;gap:0}
+.theme-picker button.theme-toggle{width:44px;height:44px;min-height:44px;padding:0;border:0!important;border-radius:50%;background:transparent!important;display:inline-grid;place-items:center;color:#c77a1d;cursor:pointer}
+.theme-picker button.theme-toggle[data-mode=dark]{color:#b2e9de}
+.theme-picker button.theme-toggle:hover{background:transparent!important;transform:none}
+.theme-picker button.theme-toggle svg{width:28px;height:28px;stroke-width:1.9}
+html[data-motion=on] .theme-picker button.theme-toggle svg{animation:theme-swap var(--t-enter) var(--ease) both}
+html[data-motion=on] .theme-picker button.theme-toggle:hover svg{transform:rotate(20deg) scale(1.12)}
+html[data-motion=on] .theme-picker button.theme-toggle:active svg{transform:scale(.88)}
+@keyframes theme-swap{from{opacity:0;transform:rotate(-90deg) scale(.5)}to{opacity:1;transform:none}}
+
+/* vNext Phase 1: Speak is the strongest action, Stop audio and Polish are secondary, positions never move */
+.composer-actions #speak-button{order:1}.composer-actions #stop-audio-button{order:2}.composer-actions #polish-button{order:4}.composer-actions label{order:3}
+.support-btn[data-tone=stop]{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
+.support-btn[data-tone=stop]:disabled{opacity:.5;cursor:not-allowed}
+
+/* ===== vNext: My Words opens as its own centred window ===== */
+.settings-overlay.mywords-overlay{display:grid;place-items:center;padding:16px;background:#161f2f88;align-items:center;justify-content:center}
+.settings-drawer.mywords-window{width:min(980px,100%)!important;max-width:100%;height:auto!important;max-height:calc(100dvh - 32px);border:2px solid var(--edge-rose)!important;border-radius:var(--radius-l)!important;box-shadow:var(--shadow-m);padding:20px!important;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+html[data-motion=on] .settings-drawer.mywords-window{animation:studio-pop var(--t-enter) var(--ease) both!important}
+.mywords-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0!important;border:0!important;padding:0!important}
+.mywords-head h2{font-size:24px;margin:0;display:flex;align-items:center;gap:10px}.mywords-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.mywords-count{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 9px;border-radius:99px;background:var(--violet);color:#fff;font-size:14px;font-weight:800}
+.mywords-close{width:44px;min-height:44px;border:1px solid var(--line-strong);border-radius:var(--radius-s);background:var(--subtle);color:var(--ink);font-size:18px;cursor:pointer}
+.mywords-body{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:16px;min-height:0;flex:1;overflow:hidden}
+.mywords-add,.mywords-list{border:2px solid var(--edge-violet);border-radius:var(--radius-m);padding:14px;background:var(--surface);min-height:0;overflow:auto}
+.mywords-list{border-color:var(--edge-sage)}
+.mywords-add h3,.mywords-list h3{margin:0 0 6px;font-size:16px}.mywords-hint{margin:0 0 12px;color:var(--muted);font-size:13px}
+.mywords-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.mywords-search{flex:1;min-width:150px;min-height:44px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-s);background:var(--subtle);color:var(--ink);font:inherit}
+.mywords-list .symbol-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))!important;gap:10px}
+.mywords-empty{padding:18px;border:2px dashed var(--line-strong);border-radius:var(--radius-m);text-align:center;color:var(--muted)}
+.mywords-done{min-height:48px;border-radius:12px;background:var(--violet)!important;color:#fff!important;border:1px solid var(--violet)!important;font-weight:800;box-shadow:0 4px 0 var(--violet-press)}
+.mywords-window .custom-word-form{display:grid;grid-template-columns:60px minmax(0,1fr) 48px;gap:8px}
+@media(max-width:760px){.mywords-body{grid-template-columns:1fr;overflow:auto}.settings-drawer.mywords-window{padding:14px!important}}
+
+/* ===== vNext: live clock in the AAC header ===== */
+.live-clock{display:flex;flex-direction:column;justify-content:center;line-height:1.15;padding:4px 14px;margin-left:8px;border-left:2px solid var(--edge-peach);min-width:0}
+.live-clock-time{font-size:20px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.live-clock-date{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-brand{align-items:center}
+@media(max-width:899px){.live-clock-date{display:none}.live-clock{padding:2px 8px}.live-clock-time{font-size:16px}}
+@media(max-width:420px){.live-clock{display:none}}
+.settings-overlay.mywords-overlay .settings-drawer.mywords-window{width:min(980px,calc(100vw - 32px))!important;max-width:980px!important;min-width:0!important;margin:0 auto;border-left:2px solid var(--edge-rose)!important;height:auto!important;max-height:calc(100dvh - 32px)!important}
+.settings-overlay.mywords-overlay{justify-content:center!important}
+.settings-drawer.mywords-window button.mywords-done{background:var(--violet)!important;color:#fff!important;border:1px solid var(--violet)!important;box-shadow:0 4px 0 var(--violet-press)}
+.mywords-window .custom-symbol-cell{position:relative}
+.mywords-window .custom-symbol-remove{position:absolute!important;top:6px;right:6px;width:30px!important;min-width:30px!important;height:30px;min-height:30px!important;border-radius:50%!important;padding:0!important;display:grid;place-items:center;background:var(--danger-soft)!important;color:var(--danger)!important;border:1px solid var(--danger)!important;font-size:16px;line-height:1;margin:0!important}
+/* Accessible speech-state text on dark surfaces and the softened Calm accent. */
+html.dark,:root[data-theme=dark]{--danger:#ffb4ab}
+html[data-comfort=calm].dark{--violet-on:#0e1727}

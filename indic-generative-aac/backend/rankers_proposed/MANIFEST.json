@@ -1,0 +1,21 @@
+{
+ "made": "2026-12-01 10:06",
+ "files": {
+  "en": {
+   "source": "aashay/train/ckpt/rankers/en.npz",
+   "sha256": "29cedd13e7b38c04d42a62c2b648b5dd10a6d7d3bf1c14eea85f95f09e63787c"
+  },
+  "hi": {
+   "source": "aashay/train/ckpt/rankers/hi.npz",
+   "sha256": "37654affe7fc939994e14c253e17fa0502eed07257dd28f5c9134fa6b39cb27f"
+  },
+  "mr": {
+   "source": "aashay/train/ckpt/rankers/mr.npz",
+   "sha256": "46c68199ee4f01b08056742bf625ce87765bf39555d0423f76a19d23ffcb0f40"
+  },
+  "gu": {
+   "source": "aashay/train/ckpt/rankers/gu.npz",
+   "sha256": "5446bd283d509956088084c3c6d409bd9e928573093f522c3a645c2f5847e8ee"
+  }
+ }
+}

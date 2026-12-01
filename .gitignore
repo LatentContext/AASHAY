@@ -1,0 +1,41 @@
+# local model and data links made by scripts/link_assets.sh (the real files live outside this source tree)
+/pretrained
+/IndicF5
+/AI4Bharat-Indic-TTS
+/aashay/models_final
+/aashay/train/ckpt
+/aashay/data/corpora
+/aashay/data/indicvoices
+/aashay/data/external
+/indic-generative-aac/backend/lm_adapters
+/indic-generative-aac/backend/lm_adapters_proposed
+/indic-generative-aac/backend/lm_adapters_v3
+/indic-generative-aac/backend/hmm_model.pkl
+/indic-generative-aac/backend/hmm_hindi.pkl
+/aashay/jumble/data/*_train.jsonl
+# run-time state, secrets, caches
+/.runtime
+.env*
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+*.log
+.DS_Store
+node_modules/
+# never publish: access-controlled corpora, answer keys of human ratings, personal voice files
+**/keep_back/
+*personal_voice*
+
+# manuscript material never belongs here
+*.pdf
+*.tex
+*.bib
+*.aux
+*.bbl
+paper/
+water.wav

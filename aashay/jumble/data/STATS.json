@@ -1,0 +1,170 @@
+{
+ "en/train": {
+  "items": 67967,
+  "skipped": 207,
+  "tiers": {
+   "basic": 30424,
+   "tiny": 4664,
+   "intermediate": 22548,
+   "hard": 10331
+  },
+  "modes": {
+   "word": 34072,
+   "chunk": 33895
+  }
+ },
+ "en/dev": {
+  "items": 668,
+  "skipped": 0,
+  "tiers": {
+   "hard": 185,
+   "intermediate": 186,
+   "basic": 279,
+   "tiny": 18
+  },
+  "modes": {
+   "word": 334,
+   "chunk": 334
+  }
+ },
+ "en/test": {
+  "items": 1604,
+  "skipped": 0,
+  "tiers": {
+   "intermediate": 459,
+   "basic": 776,
+   "hard": 281,
+   "tiny": 88
+  },
+  "modes": {
+   "word": 802,
+   "chunk": 802
+  }
+ },
+ "hi/train": {
+  "items": 382209,
+  "skipped": 1599,
+  "tiers": {
+   "basic": 75109,
+   "intermediate": 83948,
+   "tiny": 14954,
+   "hard": 208198
+  },
+  "modes": {
+   "word": 191740,
+   "chunk": 190469
+  }
+ },
+ "hi/dev": {
+  "items": 1017,
+  "skipped": 21,
+  "tiers": {
+   "intermediate": 332,
+   "basic": 478,
+   "hard": 136,
+   "tiny": 71
+  },
+  "modes": {
+   "word": 510,
+   "chunk": 507
+  }
+ },
+ "hi/test": {
+  "items": 1996,
+  "skipped": 38,
+  "tiers": {
+   "basic": 842,
+   "intermediate": 690,
+   "tiny": 135,
+   "hard": 329
+  },
+  "modes": {
+   "word": 1001,
+   "chunk": 995
+  }
+ },
+ "mr/train": {
+  "items": 285906,
+  "skipped": 486,
+  "tiers": {
+   "basic": 63056,
+   "intermediate": 101134,
+   "hard": 114028,
+   "tiny": 7688
+  },
+  "modes": {
+   "word": 143043,
+   "chunk": 142863
+  }
+ },
+ "mr/dev": {
+  "items": 636,
+  "skipped": 4,
+  "tiers": {
+   "hard": 141,
+   "basic": 254,
+   "intermediate": 221,
+   "tiny": 20
+  },
+  "modes": {
+   "word": 318,
+   "chunk": 318
+  }
+ },
+ "mr/test": {
+  "items": 1470,
+  "skipped": 12,
+  "tiers": {
+   "intermediate": 486,
+   "hard": 227,
+   "basic": 672,
+   "tiny": 85
+  },
+  "modes": {
+   "word": 736,
+   "chunk": 734
+  }
+ },
+ "gu/train": {
+  "items": 248279,
+  "skipped": 413,
+  "tiers": {
+   "basic": 51445,
+   "intermediate": 90459,
+   "hard": 100475,
+   "tiny": 5900
+  },
+  "modes": {
+   "word": 124217,
+   "chunk": 124062
+  }
+ },
+ "gu/dev": {
+  "items": 594,
+  "skipped": 4,
+  "tiers": {
+   "hard": 204,
+   "basic": 166,
+   "intermediate": 214,
+   "tiny": 10
+  },
+  "modes": {
+   "word": 297,
+   "chunk": 297
+  }
+ },
+ "gu/test": {
+  "items": 1455,
+  "skipped": 7,
+  "tiers": {
+   "intermediate": 565,
+   "hard": 354,
+   "basic": 490,
+   "tiny": 46
+  },
+  "modes": {
+   "word": 728,
+   "chunk": 727
+  }
+ }
+}

@@ -1,0 +1,141 @@
+/* One shared canvas: edit on the left, intended message on the right; vocabulary below. */
+.reference-communicator .aac-main{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(210px,.85fr) minmax(0,1.15fr)!important;gap:12px!important;padding:12px!important;min-height:0;overflow:hidden}.reference-communicator .quick-express{grid-column:1;min-height:52px;max-height:60px;margin:0}.reference-communicator .composition-workspace{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;min-height:0;overflow:hidden;border:0;background:transparent}.reference-communicator .composer-panel,.reference-communicator .intended-panel{height:100%;min-height:0;padding:14px!important;border:1px solid var(--line)!important;border-radius:var(--radius-m);background:var(--surface)!important;display:flex;flex-direction:column;gap:10px!important;overflow:hidden}.reference-communicator .composer-panel>div:first-child{display:flex!important;min-height:24px;padding:0;border:0!important;align-items:center}.reference-communicator .composer-panel>div:first-child>div{font-size:12px}.reference-communicator .composer-panel .sentence-strip{flex:1;min-height:60px!important;max-height:none;align-content:flex-start;flex-wrap:wrap;overflow-y:auto;overflow-x:hidden;padding:10px!important}.reference-communicator .sentence-strip input{min-width:130px!important;font-size:16px!important}.reference-communicator .sentence-strip>div{flex-wrap:nowrap!important;max-width:100%!important;white-space:normal}.reference-communicator .sentence-strip .symbol-emoji{font-size:28px}.reference-communicator .sentence-strip .symbol-drawing{width:30px;height:30px}.reference-communicator .draft-actions{display:flex;gap:8px;flex-shrink:0}.reference-communicator .draft-actions button{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;min-height:44px;min-width:0;padding:8px;border:1px solid var(--line-strong)!important;border-radius:10px;font-size:12px;white-space:nowrap}.reference-communicator .draft-actions svg{width:18px;height:18px;flex-shrink:0}.reference-communicator .prediction-shelf{padding:5px!important;border:0!important;background:transparent!important;flex-shrink:0}.reference-communicator .prediction-shelf>div:first-child{display:none}.reference-communicator .prediction-shelf>div:last-child{max-height:46px;gap:6px}.reference-communicator .prediction-shelf button{padding:6px 9px;min-height:44px;white-space:nowrap}.reference-communicator .intended-panel h2{font-size:13px;font-weight:750;color:var(--muted);margin:0;flex-shrink:0}.reference-communicator .intended-panel #result-sentence{flex:1;min-height:64px;padding:14px!important;display:flex;align-items:center;justify-content:center;overflow:auto;background:var(--violet-soft);border:2px solid var(--violet);border-radius:12px;font-size:clamp(22px,2.4vw,36px);font-weight:750;line-height:1.65;overflow-wrap:anywhere;text-align:center}.reference-communicator .intended-panel .action-toolbar{display:block!important;flex-shrink:0;padding:0!important;border:0!important;margin:0;position:static}.reference-communicator .intended-panel .composer-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%;align-items:stretch}.reference-communicator .intended-panel .composer-actions>button{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:48px;width:100%;padding:10px!important;border-radius:10px;font-size:13px!important;white-space:nowrap;word-break:normal;overflow-wrap:normal}.reference-communicator .intended-panel .composer-actions .toolbar-label{display:inline!important;white-space:nowrap;font-size:13px!important;line-height:1.3}.reference-communicator .intended-panel .composer-actions svg{width:21px!important;height:21px!important;flex-shrink:0}.reference-communicator .intended-panel #speech-status{grid-column:1/-1;font-size:12px;line-height:1.5}.reference-communicator .sentence-clarification{font-size:13px;padding:8px;border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:100px}.reference-communicator .sentence-clarification>div{display:flex;gap:8px}.reference-communicator .sentence-clarification button{min-height:44px;padding:8px;border:1px solid var(--line-strong);border-radius:8px}.reference-communicator .sentence-note{font-size:12px;margin:0}.reference-communicator .vocabulary-workspace{min-height:0;gap:8px}.reference-communicator .vocabulary-workspace .category-tabs{flex-wrap:nowrap;overflow-x:auto;padding:2px;scrollbar-width:thin}.reference-communicator .vocabulary-workspace .category-tabs button{flex:0 0 auto;min-height:44px;padding:7px 12px!important;white-space:nowrap}.reference-communicator .vocabulary-workspace #symbolBoard{min-height:0;padding:10px!important}.reference-communicator .vocabulary-workspace .symbol-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}.reference-communicator .vocabulary-workspace .symbol-card{min-height:96px;padding:8px 4px!important}.reference-communicator .vocabulary-workspace .symbol-card .card-label{font-size:15px!important;min-height:0}.reference-communicator .vocabulary-workspace .symbol-emoji{font-size:34px}.reference-communicator>footer{padding:3px 12px;font-size:9px}
+@media(max-width:1000px){.reference-communicator .aac-main{grid-template-rows:auto minmax(220px,1fr) minmax(0,1fr)!important}.reference-communicator .vocabulary-workspace .symbol-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.reference-communicator .intended-panel .composer-actions>button{gap:4px;padding:8px 5px!important}.reference-communicator .intended-panel .composer-actions .toolbar-label{font-size:12px!important}.reference-communicator .intended-panel .composer-actions svg{width:17px!important;height:17px!important}}
+@media(max-width:650px) and (orientation:portrait){.reference-communicator .aac-main{grid-template-rows:auto minmax(0,1.2fr) minmax(0,1fr)!important;padding:8px!important;gap:8px!important}.reference-communicator .composition-workspace{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1.1fr);gap:8px}.reference-communicator .composer-panel,.reference-communicator .intended-panel{padding:8px!important;gap:6px!important}.reference-communicator .composer-panel>div:first-child{display:none!important}.reference-communicator .sentence-strip{min-height:44px!important;padding:5px!important}.reference-communicator .prediction-shelf{display:none}.reference-communicator .draft-actions{gap:6px}.reference-communicator .draft-actions button{min-height:40px;font-size:11px;padding:5px}.reference-communicator .intended-panel h2{display:none}.reference-communicator .intended-panel #result-sentence{min-height:36px;font-size:20px;padding:5px 10px!important}.reference-communicator .intended-panel .composer-actions{gap:6px!important}.reference-communicator .intended-panel .composer-actions>button{min-height:44px;font-size:11px!important;padding:5px!important}.reference-communicator .intended-panel .composer-actions .toolbar-label{font-size:11px!important}.reference-communicator .intended-panel .composer-actions svg{width:16px!important;height:16px!important}.reference-communicator .vocabulary-workspace .symbol-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.reference-communicator .vocabulary-workspace .symbol-card{min-height:82px}.reference-communicator .vocabulary-workspace .symbol-card .card-label{font-size:12px!important}.reference-communicator .quick-express{min-height:46px;max-height:50px}.reference-communicator>footer{display:none}}
+@media(max-height:500px) and (orientation:landscape){.reference-communicator .aac-main{grid-template-rows:auto minmax(0,1fr) minmax(0,.9fr)!important;padding:6px!important;gap:6px!important}.reference-communicator .composition-workspace{gap:6px}.reference-communicator .composer-panel,.reference-communicator .intended-panel{padding:6px!important;gap:4px!important}.reference-communicator .composer-panel>div:first-child,.reference-communicator .prediction-shelf,.reference-communicator .intended-panel h2{display:none!important}.reference-communicator .draft-actions button{min-height:40px;font-size:11px;padding:4px}.reference-communicator .intended-panel #result-sentence{min-height:32px;font-size:20px;padding:4px!important}.reference-communicator .intended-panel .composer-actions>button{min-height:40px;padding:4px!important}.reference-communicator .intended-panel .composer-actions .toolbar-label{font-size:10px!important}.reference-communicator .vocabulary-workspace .symbol-grid{grid-template-columns:repeat(8,minmax(0,1fr))}.reference-communicator .vocabulary-workspace .symbol-card{min-height:72px}.reference-communicator .quick-express{min-height:44px;max-height:46px}}
+.reference-communicator .connection-menu{position:relative;flex:0 0 auto}.connection-menu>summary,.connection-menu>.connection-trigger{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:750;cursor:pointer;list-style:none}.connection-menu>summary::-webkit-details-marker{display:none}.connection-menu-panel{position:fixed;top:calc(var(--aac-header-height,80px) + 8px);right:12px;z-index:70;width:min(380px,calc(100vw - 24px));max-height:calc(100svh - var(--aac-header-height,80px) - 24px);overflow-y:auto;padding:16px;border:1px solid var(--line-strong);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-m);display:flex;flex-direction:column;gap:12px;color:var(--ink)}.connection-mode-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.reference-communicator .connection-menu-panel button{min-height:44px;border:1px solid var(--line-strong);border-radius:10px;padding:9px;font-size:13px;font-weight:650}.connection-menu-panel p{font-size:12px;line-height:1.7;margin:0}.connection-menu-panel label{display:flex;align-items:center;gap:9px;min-height:44px;font-size:13px;line-height:1.6}.connection-menu-panel input[type=checkbox]{width:21px;height:21px;flex-shrink:0;accent-color:var(--violet)}.connection-menu-panel select{flex:1;min-width:0;min-height:44px;padding:8px;font-size:13px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink)}.connection-menu-panel .support-hub{display:flex;flex-wrap:wrap;gap:8px}.connection-menu-panel .support-hub>button{flex:1}.connection-menu>summary:focus-visible,.connection-menu>.connection-trigger:focus-visible{outline:3px solid var(--violet);outline-offset:3px}.reference-communicator .connection-menu-panel [aria-pressed=true]{border:2px solid var(--violet)!important;background:var(--violet-soft)!important;color:var(--ink)!important}
+
+/* Canvas actions stay reachable by pointer, touch and keyboard without taking a row. */
+.reference-communicator .composition-workspace{overflow:visible}
+.reference-communicator .composer-panel{position:relative;overflow:visible}
+.reference-communicator .composer-panel>div:first-child{display:flex!important;flex-direction:row!important;justify-content:space-between;flex-shrink:0;min-height:44px}
+.reference-communicator .canvas-menu{position:relative;flex-shrink:0;z-index:35;margin-left:auto}
+.canvas-menu>summary{display:flex;align-items:center;justify-content:center;list-style:none;cursor:pointer;width:44px;height:44px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink)}
+.canvas-menu>summary::-webkit-details-marker{display:none}
+.canvas-menu>summary:focus-visible,.canvas-menu-actions button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.canvas-menu[open]>summary{background:var(--violet-soft);border-color:var(--violet)}
+.canvas-menu-actions{position:absolute;top:100%;right:0;display:flex;gap:6px;width:min(330px,calc(100vw - 52px));padding:8px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-m)}
+.reference-communicator .canvas-menu-actions button{display:flex;align-items:center;justify-content:center;gap:4px;flex:1;min-width:0;min-height:44px;padding:6px;border:1px solid var(--line-strong);border-radius:8px;font-size:12px;white-space:nowrap;word-break:normal;overflow-wrap:normal}
+.canvas-menu-actions svg{width:18px;height:18px;flex-shrink:0}
+.canvas-menu-actions button:disabled{opacity:.45}
+@media(max-width:650px) and (orientation:portrait){.reference-communicator .composer-panel .sentence-strip{min-height:44px!important}.reference-communicator .canvas-menu-actions button{font-size:11px}}
+
+/* Message actions: three icon-only tiles (Clear, Delete Last, Un-Jumble) in the style of the header buttons; the words live in the tooltip and the screen-reader label */
+.canvas-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:auto}
+.canvas-action{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer;transition:box-shadow .16s ease,border-color .16s ease,background .16s ease,color .16s ease}
+.canvas-action svg{width:22px;height:22px;flex-shrink:0}
+.canvas-action-clear{color:#c2410c}.canvas-action-delete{color:#b45309}.canvas-action-unjumble{color:var(--violet)}
+.canvas-action:hover:not(:disabled){border-color:var(--violet);background:var(--violet-soft);box-shadow:0 2px 8px rgba(8,116,93,.16)}
+.canvas-action-unjumble:not(:disabled){background:var(--violet-soft);border-color:var(--violet)}
+.canvas-action:active:not(:disabled){transform:scale(.95)}
+.canvas-action:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.canvas-action:disabled{opacity:.4;cursor:default;border-style:solid}
+
+/* My Words: import from history + comma paste hint */
+.mywords-import-row{display:flex;flex-direction:column;gap:6px;margin:10px 0 4px}
+.mywords-import{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:40px;padding:6px 14px;border:1px solid var(--violet);border-radius:12px;background:var(--violet-soft);color:var(--violet);font-size:13px;font-weight:700;cursor:pointer;transition:box-shadow .16s ease,background .16s ease}
+.mywords-import:hover:not(:disabled){box-shadow:0 2px 8px rgba(8,116,93,.2)}
+.mywords-import:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.mywords-import:disabled{opacity:.5;cursor:default}
+.mywords-import-count{min-width:22px;padding:1px 7px;border-radius:999px;background:var(--violet);color:var(--violet-on,#fff);font-size:11px;font-weight:800;text-align:center}
+.mywords-paste-hint{margin:0;font-size:12px;line-height:1.4;color:var(--muted)}
+.symbol-card.is-phrase .card-label{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* My Words sentence window: one Play / Pause button */
+.phrase-window-overlay{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(17,27,46,.5);backdrop-filter:blur(2px)}
+.phrase-window{width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:18px 20px 20px;border:1px solid var(--line-strong);border-radius:20px;background:var(--surface);color:var(--ink);box-shadow:0 18px 48px rgba(17,27,46,.35)}
+.phrase-window-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.phrase-window-head h3{margin:0;font-size:14px;font-weight:800;letter-spacing:.02em;color:var(--muted)}
+.phrase-window-text{margin:14px 0 18px;padding:16px;border:1px solid var(--violet);border-radius:14px;background:var(--violet-soft);font-size:clamp(20px,3.4vw,28px);font-weight:800;line-height:1.35;text-align:center;overflow-wrap:anywhere}
+.phrase-window-actions{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.phrase-play{display:flex;align-items:center;justify-content:center;width:68px;height:68px;border:0;border-radius:50%;background:var(--violet);color:var(--violet-on,#fff);box-shadow:0 6px 16px rgba(8,116,93,.4);cursor:pointer;transition:transform .14s ease,box-shadow .14s ease,background .14s ease}
+.phrase-play:hover:not(:disabled){background:var(--violet-press);box-shadow:0 8px 20px rgba(8,116,93,.5)}
+.phrase-play:active:not(:disabled){transform:scale(.94)}
+.phrase-play.is-playing{background:#b42318;box-shadow:0 6px 16px rgba(180,35,24,.35)}
+.phrase-play:focus-visible,.phrase-add:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.phrase-play:disabled{opacity:.85;cursor:progress}
+.phrase-spinner{width:26px;height:26px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:phrase-spin 800ms linear infinite}
+@keyframes phrase-spin{to{transform:rotate(360deg)}}
+.phrase-add{min-height:48px;padding:8px 18px;border:1px solid var(--violet);border-radius:14px;background:var(--surface);color:var(--violet);font-size:14px;font-weight:800;cursor:pointer}
+.phrase-add:hover{background:var(--violet-soft)}
+/* the sentence-window buttons keep their own colours over the generic theme button rules */
+.phrase-window .phrase-play{background:var(--violet);color:#fff;border:0}
+.phrase-window .phrase-play:hover:not(:disabled){background:var(--violet-press)}
+.phrase-window .phrase-play.is-playing{background:#b42318;color:#fff}
+.phrase-window .phrase-add{background:var(--surface);color:var(--violet);border:1px solid var(--violet)}
+.phrase-window .phrase-add:hover{background:var(--violet-soft)}
+/* the generic ".aac-app button" rule is !important, so the sentence-window buttons need !important to keep their own colours */
+.phrase-window .phrase-play{background:var(--violet)!important;color:#fff!important}
+.phrase-window .phrase-play:hover:not(:disabled){background:var(--violet-press)!important}
+.phrase-window .phrase-play.is-playing{background:#b42318!important;color:#fff!important}
+.phrase-window .phrase-add{background:var(--surface)!important;color:var(--violet)!important}
+.phrase-window .phrase-add:hover{background:var(--violet-soft)!important}
+
+/* Bliss symbols (BCI Authorized Vocabulary, CC BY-SA 4.0): the artwork is shown unmodified, only scaled; in dark mode its colour is inverted for contrast */
+.symbol-bliss{width:56px;height:64px;object-fit:contain;flex-shrink:0;pointer-events:none;user-select:none}
+.symbol-card .symbol-bliss{width:72px;height:84px}
+.core-card .symbol-bliss{width:44px;height:50px}
+.sentence-strip .symbol-bliss,.prediction-shelf .symbol-bliss{width:34px;height:40px}
+.dark .symbol-bliss{filter:invert(1)}
+.aac-app[data-symbol-style=bliss] .symbol-card{min-height:136px}
+.bliss-credit{margin:6px 0 0;font-size:11.5px;line-height:1.4;color:var(--muted)}.bliss-credit a{color:var(--violet);text-decoration:underline}
+/* compact places (quick-express bar, category tabs, sentence chips, predictions) get small Bliss glyphs, like the 24px emoji there */
+.quick-express .symbol-bliss,.prediction-shelf .symbol-bliss,.category-tabs .symbol-bliss,.composer-panel .symbol-bliss,.custom-word-form .symbol-bliss{width:24px;height:30px}
+
+/* AI pictures: OpenAI key panel and the emoji / AI choice for new My Words */
+.ai-key-settings{margin-top:10px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface)}
+.ai-key-settings>summary{cursor:pointer;padding:10px 12px;font-size:13px;font-weight:700;color:var(--ink)}
+.ai-key-body{display:flex;flex-direction:column;gap:8px;padding:0 12px 12px}
+.ai-key-body label{font-size:12px;font-weight:700;color:var(--muted)}
+.ai-key-body input{min-height:42px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.ai-key-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ai-key-actions button{min-height:40px;padding:6px 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:700;cursor:pointer}
+.ai-key-actions .ai-key-save{background:var(--violet);border-color:var(--violet);color:#fff}
+.ai-key-actions button:disabled{opacity:.45;cursor:default}
+.ai-key-status{margin:0;font-size:12.5px;font-weight:700;color:var(--ink)}
+.ai-key-msg{margin:0;padding:8px 10px;border-radius:10px;font-size:12.5px;line-height:1.4;background:var(--violet-soft);color:var(--ink)}
+.ai-key-msg.error{background:#fde8e8;color:#8a1c1c}.ai-key-msg.ok{background:#e4f5e8;color:#17602b}
+.ai-key-preview{width:96px;height:96px;object-fit:contain;border:1px solid var(--line-strong);border-radius:12px;background:#fff}
+.ai-key-note{margin:0;font-size:11.5px;line-height:1.4;color:var(--muted)}
+.mywords-picture-mode{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 6px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.mywords-picture-mode button{min-height:36px;padding:4px 12px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:700;cursor:pointer}
+.mywords-picture-mode button[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff!important}
+.ai-key-missing .linkish{padding:0;border:0;background:none;color:var(--violet);text-decoration:underline;font-weight:700;cursor:pointer}
+
+/* Sentence Canvas and Word Canvas never overlap: the Sentence Canvas row takes the height its content needs (at most about half of the window), the Word Canvas takes the rest.
+   Before, the row was a fixed share of the window height, so the phrase row, the suggestions or a taller font spilled out of it onto the Word Canvas. The sentence box is capped and scrolls inside. */
+.reference-communicator .aac-main{grid-template-rows:auto fit-content(54vh) minmax(0,1fr)!important}
+@media(max-width:650px) and (orientation:portrait){.reference-communicator .aac-main{grid-template-rows:auto minmax(0,1.2fr) minmax(0,1fr)!important}}
+@media(max-height:500px) and (orientation:landscape){.reference-communicator .aac-main{grid-template-rows:auto minmax(0,1fr) minmax(0,.9fr)!important}}
+.reference-communicator .composer-panel .sentence-strip{max-height:clamp(84px,19vh,200px);overflow-y:auto;overscroll-behavior:contain}
+.reference-communicator .composer-panel,.reference-communicator .intended-panel{min-height:0}
+
+/* Preferences, Accessibility, Voice and History open as a centred window, the same way as My Words (they used to slide in from the right as a side panel) */
+.settings-overlay.settings-center{display:grid!important;place-items:center;padding:16px;background:#161f2f88;align-items:center!important;justify-content:center!important}
+.settings-drawer.settings-window{width:min(780px,calc(100vw - 32px))!important;max-width:100%!important;height:auto!important;max-height:calc(100dvh - 32px)!important;border:2px solid var(--edge-violet,#bbebe2)!important;border-radius:var(--radius-l,20px)!important;box-shadow:var(--shadow-m);padding:20px!important;overflow-y:auto;gap:14px;background:var(--studio-surface,var(--surface))}
+html[data-motion=on] .settings-drawer.settings-window{animation:studio-pop var(--t-enter,280ms) var(--ease,ease) both!important}
+.settings-drawer.settings-window .settings-tabs{position:sticky;top:-20px;z-index:2;background:var(--studio-surface,var(--surface))}
+
+/* On-screen keyboard: it keeps to the lower part of the window (its keys scroll inside) so that the sentence box and the keyboard button above it stay visible and clickable; before, on short windows it grew over both */
+.reference-communicator .composer-panel .phonetic-overlay{max-height:min(54svh,470px)}
+
+/* Online / Offline: a centred window like My Words and Preferences, not a dropdown under the header */
+.connection-overlay{position:fixed;inset:0;z-index:75;display:grid;place-items:center;padding:16px;background:#161f2f88}
+.connection-overlay .connection-menu-panel.connection-window{position:relative!important;top:auto!important;right:auto!important;left:auto!important;width:min(520px,calc(100vw - 32px))!important;max-height:calc(100dvh - 32px)!important;overflow-y:auto;padding:20px!important;border:2px solid var(--edge-violet,#bbebe2)!important;border-radius:var(--radius-l,20px)!important;box-shadow:var(--shadow-m);background:var(--studio-surface,var(--surface))}
+html[data-motion=on] .connection-overlay .connection-window{animation:studio-pop var(--t-enter,280ms) var(--ease,ease) both!important}
+.connection-window-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px}
+.connection-window-head h2{margin:0;font-size:20px;font-weight:800;color:var(--ink)}
+
+/* Every pop-up window (My Words, Preferences / Accessibility, Online / Offline, saved sentence, profile, dialogs) dims the screen behind it to 50 % and blurs it (6 px = 60 % of a 10 px scale); change the two numbers here to tune it */
+:root{--popup-dim:.5;--popup-blur:6px}
+.settings-overlay,.connection-overlay,.phrase-window-overlay,.profile-overlay,.studio-scrim{background:rgba(22,31,47,var(--popup-dim))!important;-webkit-backdrop-filter:blur(var(--popup-blur));backdrop-filter:blur(var(--popup-blur))}
+/* the account menu is a dropdown, not a window: the same dim and blur go behind it (the header with the menu stays sharp) */
+.reference-communicator:has(.account-dropdown[open])::before{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;background:rgba(22,31,47,var(--popup-dim));-webkit-backdrop-filter:blur(var(--popup-blur));backdrop-filter:blur(var(--popup-blur))}
+.reference-communicator:has(.account-dropdown[open]) header{position:relative;z-index:40}
+
+/* Profile settings (Personal voice, dashboard): a centred window that scrolls inside, like the other windows; it used to slide in from the right as a full-height side panel.
+   It has no close-on-mouse-leave because it holds a voice upload form. */
+.profile-overlay{display:grid!important;place-items:center;padding:16px;justify-content:center!important;align-items:center!important}
+.profile-overlay .profile-panel{width:min(760px,calc(100vw - 32px))!important;height:auto!important;max-height:calc(100dvh - 32px)!important;overflow-y:auto;overscroll-behavior:contain;border:2px solid var(--edge-violet,#bbebe2)!important;border-radius:var(--radius-l,20px)!important;box-shadow:var(--shadow-m);padding:20px!important}
+html[data-motion=on] .profile-overlay .profile-panel{animation:studio-pop var(--t-enter,280ms) var(--ease,ease) both}
+.profile-panel-heading{position:sticky;top:-20px;z-index:2;padding:4px 0 8px;background:inherit}

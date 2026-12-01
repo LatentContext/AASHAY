@@ -1,0 +1,104 @@
+:root {
+  color-scheme: light;
+  --aac-brand-ink: #111b2e;
+  --aac-brand-mint: #4ee2b6;
+  --aac-background: #f6faf9;
+  --aac-surface: #ffffff;
+  --aac-text: #111b2e;
+  --aac-muted: #41536a;
+  --aac-action: #08745d;
+  --aac-on-action: #ffffff;
+  --aac-selected: #e0f7ef;
+  --aac-negation: #9a431e;
+  --aac-negation-surface: #fff0e4;
+  --aac-border: #718396;
+  --aac-divider: #d5e1df;
+  --aac-focus: var(--aac-action);
+  --aac-font: "Noto Sans", system-ui, sans-serif;
+  --aac-target: 48px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --aac-background: #0e1727;
+  --aac-surface: #18263b;
+  --aac-text: #fbfcfe;
+  --aac-muted: #c9d6e3;
+  --aac-action: #4ee2b6;
+  --aac-on-action: #111b2e;
+  --aac-selected: #173d36;
+  --aac-negation: #ffd2b0;
+  --aac-negation-surface: #462b20;
+  --aac-divider: #34465c;
+}
+
+.aac-shell {
+  color: var(--aac-text);
+  background-color: var(--aac-background);
+  font-family: var(--aac-font);
+  line-height: 1.5;
+}
+
+.aac-shell :lang(hi),
+.aac-shell :lang(mr),
+.aac-shell:lang(hi),
+.aac-shell:lang(mr) {
+  font-family: "Noto Sans Devanagari", var(--aac-font);
+}
+
+.aac-shell :lang(gu),
+.aac-shell:lang(gu) {
+  font-family: "Noto Sans Gujarati", var(--aac-font);
+}
+
+.aac-card {
+  background-color: var(--aac-surface);
+  border: 1px solid var(--aac-divider);
+  border-radius: 12px;
+}
+
+.aac-control {
+  min-inline-size: var(--aac-target);
+  min-block-size: var(--aac-target);
+  padding: 0.5rem 0.75rem;
+  color: var(--aac-text);
+  background-color: var(--aac-surface);
+  border: 1px solid var(--aac-border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.aac-control:focus-visible {
+  outline: 3px solid var(--aac-focus);
+  outline-offset: 3px;
+}
+
+.aac-control--primary {
+  color: var(--aac-on-action);
+  background-color: var(--aac-action);
+  border-color: var(--aac-action);
+  font-weight: 700;
+}
+
+.aac-control[aria-pressed="true"] {
+  border-color: var(--aac-action);
+  background-color: var(--aac-selected);
+  color: var(--aac-action);
+}
+
+.aac-negation[aria-pressed="true"] {
+  border-color: var(--aac-negation);
+  background-color: var(--aac-negation-surface);
+  color: var(--aac-negation);
+}
+
+.aac-loading-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--aac-muted);
+}
+
+.aac-loading-status img {
+  display: block;
+}

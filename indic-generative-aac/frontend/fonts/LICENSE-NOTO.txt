@@ -1,0 +1,8 @@
+Fonts in this folder: Noto Sans, Noto Sans Devanagari and Noto Sans Gujarati (Regular and Bold), reduced to the characters AASHAY needs and stored as WOFF2.
+
+Copyright Google LLC / Google Inc. (Noto Sans 2015, Noto Sans Devanagari 2015, Noto Sans Gujarati 2019). All Rights Reserved.
+Licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org/open-font-license-official-text/ (also http://scripts.sil.org/OFL).
+
+The copyright notice and the licence text are kept in the metadata of every font file (name table records 0, 13 and 14). The fonts are not sold on their own and are not renamed
+in the files; the CSS only gives them family names of its own ("AASHAY Noto Sans ...") so they never clash with fonts installed on the visitor's machine.
+Upstream: https://github.com/notofonts

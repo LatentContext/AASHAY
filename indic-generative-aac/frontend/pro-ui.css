@@ -1,0 +1,350 @@
+/* =====================================================================
+   AASHAY "pro" interface (redesign of 2026-12-01). Loaded last.
+   EVERY rule here needs html[data-ui="pro"], so Classic (ui-mode.js) gives
+   back the previous screen exactly. Aims, from the review of the old screen:
+     1. the word grid is the main thing (at least 60 % of the height)
+     2. the sentence is shown once, in one message bar
+     3. fewer, labelled controls; no floating button
+     4. flat tiles; no outline around windows or sections
+     5. five text sizes, calm motion
+   ===================================================================== */
+
+.hc-label { display: none; }
+
+html[data-ui="pro"] {
+  /* the only text sizes of the interface (tile symbols are pictures, not text) */
+  --p-t1: 14px; --p-t2: 16px; --p-t3: 18px; --p-t4: 24px; --p-t5: 32px;
+  --p-r: 12px;
+}
+
+/* ---------- 3. header: logo, language, a few labelled controls; no clock ---------- */
+html[data-ui="pro"] .live-clock { display: none !important; }
+html[data-ui="pro"] .aac-app header .app-header-inner { padding: 6px 16px !important; min-height: 0 !important; gap: 10px !important; }
+html[data-ui="pro"] .aac-app header .header-controls { gap: 8px !important; }
+html[data-ui="pro"] .aac-app header .header-controls > button,
+html[data-ui="pro"] .aac-app header .header-controls .connection-trigger,
+html[data-ui="pro"] .aac-app header .header-controls summary { min-height: 44px !important; font-size: var(--p-t1) !important; }
+html[data-ui="pro"] .aac-app header .language-select { min-height: 44px !important; font-size: var(--p-t1) !important; }
+html[data-ui="pro"] .aac-app header .header-controls > button { display: inline-flex; align-items: center; gap: 6px; }
+@media (min-width: 1200px) {
+  html[data-ui="pro"] .hc-label { display: inline; font-size: var(--p-t1); font-weight: 700; white-space: nowrap; }
+  html[data-ui="pro"] .header-controls > button > .sr-only {
+    position: static !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important;
+    overflow: visible !important; clip: auto !important; clip-path: none !important; white-space: nowrap !important;
+    font-size: var(--p-t1); font-weight: 700;
+  }
+}
+/* the floating Access button is replaced by the labelled Accessibility button in the header */
+html[data-ui="pro"] .aac-access-btn { display: none !important; }     /* replaced by #access-settings-button in the header; the panel itself is the same */
+
+/* ---------- 4. no outline around windows or sections ---------- */
+html[data-ui="pro"] .settings-drawer.settings-window,
+html[data-ui="pro"] .aac-app .mywords-window,
+html[data-ui="pro"] .aac-app .history-panel-inner,
+html[data-ui="pro"] .connection-window,
+html[data-ui="pro"] .profile-window,
+html[data-ui="pro"] .phrase-window {
+  border: 0 !important;
+  box-shadow: 0 24px 64px rgba(10, 20, 40, .30) !important;   /* the dimmed, blurred page behind and this shadow separate the window */
+}
+html[data-ui="pro"] .settings-drawer.settings-window fieldset:nth-of-type(n) {
+  border: 0 !important; border-top: 1px solid var(--line) !important; border-radius: 0 !important;
+  background: transparent !important; box-shadow: none !important;
+  margin: 0 !important; padding: 16px 0 6px !important;
+}
+html[data-ui="pro"] .settings-drawer.settings-window fieldset:nth-of-type(1) { border-top: 0 !important; padding-top: 4px !important; }
+html[data-ui="pro"] .settings-drawer.settings-window legend {
+  float: none; padding: 0 !important; margin: 0 0 8px !important; font-size: var(--p-t3) !important; font-weight: 700; color: var(--ink);
+}
+
+@media (min-width: 901px) {
+  /* ---------- 1 + 2. one message bar above a large grid ---------- */
+  html[data-ui="pro"] .reference-communicator .aac-main {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto minmax(0, 1fr) !important;
+    gap: 8px !important; padding: 8px 14px 10px !important;
+  }
+  /* quick phrases: one thin row, no box */
+  html[data-ui="pro"] .reference-communicator .aac-main > .quick-express {
+    min-height: 44px !important; max-height: 48px !important; padding: 2px 0 !important;
+    border: 0 !important; background: transparent !important; box-shadow: none !important; gap: 8px !important;
+  }
+  html[data-ui="pro"] .quick-express > span:first-child {
+    font-size: var(--p-t1) !important; font-weight: 700 !important; letter-spacing: 0 !important; text-transform: none !important;
+    color: #b4233c !important; background: #fff1f2 !important; padding: 6px 10px !important;
+  }
+  html[data-ui="pro"].dark .quick-express > span:first-child { color: #ffc2cc !important; background: #4a1f2a !important; }
+  html[data-ui="pro"] .quick-express > button { min-height: 44px !important; font-size: var(--p-t2) !important; padding: 4px 12px !important; border-radius: 999px !important; box-shadow: none !important; }
+
+  /* the sentence canvas and the message are ONE card */
+  html[data-ui="pro"] .reference-communicator .composition-workspace {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(250px, 300px) !important; gap: 0 !important;
+    overflow: visible !important; padding: 0 !important; border-radius: 16px !important;
+    border: 1px solid var(--line) !important; background: var(--surface) !important; box-shadow: none !important;
+  }
+  html[data-ui="pro"] .reference-communicator .composer-panel,
+  html[data-ui="pro"] .reference-communicator .intended-panel {
+    height: auto !important; min-height: 0 !important; overflow: visible !important; border: 0 !important; border-radius: 0 !important;
+    background: transparent !important; box-shadow: none !important; padding: 10px 14px !important; gap: 8px !important;
+  }
+  html[data-ui="pro"] .reference-communicator .intended-panel { border-left: 1px solid var(--line) !important; justify-content: center; }
+  /* header row of the canvas: no title, only the word count and the three small tools */
+  html[data-ui="pro"] .composer-panel > div:first-child { border: 0 !important; padding: 0 !important; flex-direction: row !important; align-items: center !important; min-height: 0 !important; }
+  html[data-ui="pro"] .composer-panel > div:first-child > div:first-child > span:first-child { display: none; }
+  html[data-ui="pro"] .composition-workspace .sentence-strip {
+    min-height: 56px !important; max-height: 112px; overflow-y: auto; padding: 6px 8px !important;
+    border: 1px solid var(--line) !important; border-radius: var(--p-r) !important; background: var(--subtle) !important;
+  }
+  html[data-ui="pro"] .composition-workspace .sentence-strip > div { border-width: 1px !important; box-shadow: none !important; padding: 4px 8px !important; }
+  html[data-ui="pro"] .composition-workspace .sentence-strip > div .token-speak span { font-size: var(--p-t2) !important; font-weight: 700; }
+  /* next-word suggestions: one line, no box, no caption */
+  html[data-ui="pro"] .composer-panel .prediction-shelf { border: 0 !important; background: transparent !important; padding: 0 !important; box-shadow: none !important; }
+  html[data-ui="pro"] .composer-panel .prediction-shelf > div:first-child { display: none !important; }
+  html[data-ui="pro"] .composer-panel .prediction-shelf button { min-height: 44px !important; font-size: var(--p-t2) !important; }
+
+  /* the message card repeats the chips, so it is only shown when the sentence was made or polished (kept for screen readers) */
+  html[data-ui="pro"] .intended-panel h2 { display: none !important; }
+  html[data-ui="pro"] .intended-panel #result-sentence {
+    position: absolute !important; width: 1px !important; height: 1px !important; min-height: 0 !important; padding: 0 !important;
+    margin: -1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; border: 0 !important;
+  }
+  html[data-ui="pro"] .intended-panel[data-polish="true"] #result-sentence {
+    position: static !important; width: auto !important; height: auto !important; margin: 0 !important; clip: auto !important;
+    max-height: 88px; padding: 8px 12px !important; overflow: auto !important; flex: 0 0 auto !important;
+    font-size: var(--p-t3) !important; font-weight: 700; background: var(--violet-soft) !important; border: 0 !important; border-radius: 10px !important;
+  }
+  html[data-ui="pro"] .reference-communicator .intended-panel .composer-actions { grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; }
+  html[data-ui="pro"] .reference-communicator .intended-panel .composer-actions > #speak-button { min-height: 56px !important; font-size: var(--p-t3) !important; font-weight: 800; }
+  html[data-ui="pro"] .reference-communicator .intended-panel .composer-actions > #speak-button .toolbar-label { font-size: var(--p-t3) !important; }
+  html[data-ui="pro"] .reference-communicator .intended-panel .composer-actions > #polish-button { min-height: 44px !important; font-size: var(--p-t2) !important; }
+  html[data-ui="pro"] .reference-communicator .intended-panel .composer-actions .toolbar-label { font-size: var(--p-t2) !important; }
+
+  /* ---------- 1 + 4. the word area: tabs, then a flat grid that takes the rest ---------- */
+  html[data-ui="pro"] .reference-communicator .vocabulary-workspace { gap: 8px !important; min-height: 0; }
+  html[data-ui="pro"] .reference-communicator .vocabulary-workspace .category-tabs button {
+    min-height: 44px !important; padding: 6px 14px !important; font-size: var(--p-t2) !important; font-weight: 700;
+    border: 1px solid var(--line) !important; border-radius: 999px !important; box-shadow: none !important;
+  }
+  html[data-ui="pro"] .reference-communicator .vocabulary-workspace .category-tabs button[aria-pressed="true"],
+  html[data-ui="pro"] .reference-communicator .vocabulary-workspace .category-tabs button[aria-selected="true"] { border-color: var(--violet) !important; }
+  html[data-ui="pro"] .reference-communicator .vocabulary-workspace #symbolBoard { padding: 2px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+  html[data-ui="pro"] .reference-communicator .vocabulary-workspace .symbol-grid { gap: 8px !important; }
+}
+@media (min-width: 901px) and (max-width: 1199px) {
+}
+
+@media (min-width: 901px) {
+  /* message bar in two rows: [chips | three tools] and [next-word suggestions] */
+  html[data-ui="pro"] .reference-communicator .composer-panel {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) auto; grid-auto-rows: auto; gap: 8px 10px !important; align-items: center;
+  }
+  html[data-ui="pro"] .composer-panel > div:first-child { display: contents !important; }
+  html[data-ui="pro"] .composer-panel > div:first-child > div:first-child { display: none !important; }   /* word count and speaking caption: the Speak button already shows the state */
+  html[data-ui="pro"] .composer-panel .canvas-actions { grid-column: 2; grid-row: 1; display: flex; gap: 6px; }
+  html[data-ui="pro"] .composer-panel .canvas-actions .canvas-action { width: 44px; height: 44px; min-height: 44px; }
+  html[data-ui="pro"] .composer-panel .sentence-strip { grid-column: 1; grid-row: 1; }
+  html[data-ui="pro"] .composer-panel .prediction-shelf { grid-column: 1 / -1; grid-row: 2; }
+  /* less stacked chrome above the grid */
+  html[data-ui="pro"] .aac-app > footer { display: none !important; }
+  html[data-ui="pro"] .reference-communicator .aac-main { gap: 6px !important; padding: 6px 14px 8px !important; }
+  html[data-ui="pro"] .aac-app header .app-header-inner { padding: 3px 16px !important; }
+  html[data-ui="pro"] .reference-communicator .aac-main > .quick-express { min-height: 44px !important; max-height: 48px !important; }
+  html[data-ui="pro"] .quick-express > button { min-height: 44px !important; }
+  html[data-ui="pro"] .reference-communicator .vocabulary-workspace .category-tabs button { min-height: 44px !important; padding: 4px 12px !important; }
+  html[data-ui="pro"] .category-tabs button .symbol-emoji { font-size: 22px !important; line-height: 1; }
+  html[data-ui="pro"] .category-tabs button .category-label { font-size: var(--p-t2) !important; }
+}
+
+/* ---------- 4. flat tiles: word-type colour as a tint and a hairline, no top bar, no shadow ---------- */
+html[data-ui="pro"] .symbol-card[data-wc="verb"]   { --tile-c: var(--wc-verb); }
+html[data-ui="pro"] .symbol-card[data-wc="noun"]   { --tile-c: var(--wc-noun); }
+html[data-ui="pro"] .symbol-card[data-wc="desc"]   { --tile-c: var(--wc-desc); }
+html[data-ui="pro"] .symbol-card[data-wc="pron"]   { --tile-c: var(--wc-pron); }
+html[data-ui="pro"] .symbol-card[data-wc="social"] { --tile-c: var(--wc-social); }
+html[data-ui="pro"] .symbol-card[data-wc="neg"]    { --tile-c: var(--wc-neg); }
+html[data-ui="pro"] .symbol-card[data-wc="urgent"] { --tile-c: var(--wc-urgent); }
+html[data-ui="pro"] .symbol-grid .symbol-card {
+  border-radius: var(--p-r) !important; box-shadow: none !important; padding: 8px 4px !important; min-height: 92px !important;
+}
+html[data-ui="pro"]:not([data-aac-colours="off"]) .symbol-grid .symbol-card[data-wc] {
+  border: 1px solid color-mix(in srgb, var(--tile-c, var(--line)) 55%, var(--line)) !important;
+  background: color-mix(in srgb, var(--tile-c, transparent) 14%, var(--surface)) !important;
+}
+html[data-ui="pro"] .symbol-card[data-wc]::before { display: none !important; }
+html[data-ui="pro"] .symbol-grid .symbol-card:hover { box-shadow: none !important; filter: brightness(.97); }
+html[data-ui="pro"] .symbol-grid .symbol-card .card-label { font-size: var(--p-t2) !important; font-weight: 700 !important; min-height: 0 !important; line-height: 1.25; }
+
+/* ---------- 5. calm by default: nothing loops except what shows work in progress ---------- */
+html[data-ui="pro"] *, html[data-ui="pro"] *::before, html[data-ui="pro"] *::after { animation-iteration-count: 1 !important; }
+html[data-ui="pro"] .animate-spin, html[data-ui="pro"] .sound-bar, html[data-ui="pro"] #speech-status *,
+html[data-ui="pro"] .aac-boot *, html[data-ui="pro"] .ld-brand *, html[data-ui="pro"] .speech-toggle-icon { animation-iteration-count: infinite !important; }
+
+/* ---------- 5. five text sizes: 14 / 16 / 18 / 24 / 32 (symbols are pictures: 32 on tiles, 24 on tabs) ---------- */
+html[data-ui="pro"] .app-brand-name { font-size: var(--p-t4) !important; }
+html[data-ui="pro"] .account-avatar, html[data-ui="pro"] .account-name { font-size: var(--p-t1) !important; }
+html[data-ui="pro"] .account-menu-avatar { font-size: var(--p-t3) !important; }
+html[data-ui="pro"] .account-menu-item, html[data-ui="pro"] .account-menu-item span { font-size: var(--p-t2) !important; }
+html[data-ui="pro"] .account-menu-head p { font-size: var(--p-t1) !important; }
+html[data-ui="pro"] .sentence-strip > button, html[data-ui="pro"] .sentence-strip > button span { font-size: var(--p-t1) !important; }
+html[data-ui="pro"] .symbol-grid .symbol-emoji { font-size: 32px !important; }
+html[data-ui="pro"] .category-tabs button .symbol-emoji { font-size: 24px !important; }
+html[data-ui="pro"] .intended-panel #result-sentence * { font-size: inherit !important; }
+html[data-ui="pro"] .prediction-shelf .symbol-emoji, html[data-ui="pro"] .quick-express .symbol-emoji { font-size: var(--p-t4) !important; }
+html[data-ui="pro"] .intended-panel .intended-message span, html[data-ui="pro"] .intended-panel #intended-sentence { font-size: inherit !important; }
+
+/* windows: no outline on any pop-up root, whatever its class; sections are a heading under a divider */
+html[data-ui="pro"] :is(.settings-overlay, .connection-overlay, .profile-overlay, .phrase-window-overlay, .mywords-overlay) > * {
+  border: 0 !important; box-shadow: 0 24px 64px rgba(10, 20, 40, .30) !important;
+}
+html[data-ui="pro"] .settings-drawer.settings-window fieldset:nth-of-type(n) { border-top: 0 !important; position: relative; padding-top: 18px !important; }
+html[data-ui="pro"] .settings-drawer.settings-window fieldset:nth-of-type(n)::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: 1px solid var(--line); }
+html[data-ui="pro"] .settings-drawer.settings-window fieldset:nth-of-type(1)::before { display: none; }
+
+/* stronger specificity: some windows carry their outline in a three-class rule */
+html[data-ui="pro"][data-ui="pro"] :is(.settings-overlay, .connection-overlay, .profile-overlay, .phrase-window-overlay, .mywords-overlay) > *,
+html[data-ui="pro"][data-ui="pro"] .connection-menu-panel.connection-window {
+  border: 0 !important; box-shadow: 0 24px 64px rgba(10, 20, 40, .30) !important;
+}
+/* boxed blocks inside windows become plain rows under a divider */
+html[data-ui="pro"][data-ui="pro"] .access-panel div.flex {
+  border: 0 !important; border-bottom: 1px solid var(--line) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important;
+}
+html[data-ui="pro"][data-ui="pro"] .mywords-window section.mywords-add,
+html[data-ui="pro"][data-ui="pro"] .mywords-window section.mywords-list {
+  border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important;
+}
+html[data-ui="pro"][data-ui="pro"] .mywords-window section.mywords-list { border-top: 1px solid var(--line) !important; margin-top: 8px; padding-top: 14px !important; }
+
+/* ---------- shared by every width: the message card only appears when the sentence differs from the chips ---------- */
+html[data-ui="pro"][data-ui="pro"] .intended-panel #result-sentence {
+  position: absolute !important; width: 1px !important; height: 1px !important; min-height: 0 !important; padding: 0 !important;
+  margin: -1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; border: 0 !important;
+}
+html[data-ui="pro"][data-ui="pro"] .intended-panel[data-polish="true"] #result-sentence {
+  position: static !important; width: auto !important; height: auto !important; margin: 0 !important; clip: auto !important;
+  max-height: 88px; padding: 8px 12px !important; overflow: auto !important; flex: 0 0 auto !important;
+  font-size: var(--p-t3) !important; font-weight: 700; background: var(--violet-soft) !important; border: 0 !important; border-radius: 10px !important; justify-content: flex-start;
+}
+html[data-ui="pro"] .quick-express > span:first-child { font-size: var(--p-t1) !important; font-weight: 700 !important; letter-spacing: 0 !important; text-transform: none !important; color: #b4233c !important; background: #fff1f2 !important; padding: 6px 10px !important; }
+html[data-ui="pro"].dark .quick-express > span:first-child { color: #ffc2cc !important; background: #4a1f2a !important; }
+html[data-ui="pro"] .sentence-strip .symbol-emoji { font-size: var(--p-t4) !important; }
+html[data-ui="pro"] .phrase-suggestion, html[data-ui="pro"] .phrase-suggestion * { font-size: var(--p-t2) !important; }
+
+/* ---------- phone and small tablet: same ideas, one column ---------- */
+@media (max-width: 900px) {
+  html[data-ui="pro"] .reference-communicator header .app-header-inner { padding: 6px 10px !important; gap: 4px 10px !important; }
+  html[data-ui="pro"] .reference-communicator header .header-controls > * { min-height: 44px !important; }
+  html[data-ui="pro"] .reference-communicator header .header-controls > button { min-height: 44px !important; }
+  html[data-ui="pro"] .reference-communicator header .header-controls > .connection-menu > .connection-trigger { min-height: 44px !important; font-size: var(--p-t1) !important; }
+  html[data-ui="pro"] .reference-communicator header .language-select { min-height: 44px !important; }
+  html[data-ui="pro"] .reference-communicator header .app-brand-name { font-size: var(--p-t3) !important; }
+  html[data-ui="pro"] .reference-communicator .quick-express { border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 6px 10px !important; min-height: 0 !important; }
+  html[data-ui="pro"] .reference-communicator .quick-express > button { min-height: 44px !important; font-size: var(--p-t2) !important; }
+  /* one card for the message: no label, no count, only the three tools above the chips */
+  html[data-ui="pro"] .composer-panel > div:first-child > div:first-child { display: none !important; }
+  html[data-ui="pro"] .composer-panel > div:first-child { justify-content: flex-end !important; min-height: 0 !important; border: 0 !important; padding: 0 !important; }
+  html[data-ui="pro"] .composer-panel .canvas-actions .canvas-action { width: 44px; height: 44px; min-height: 44px; }
+  html[data-ui="pro"] .composer-panel .prediction-shelf { border: 0 !important; background: transparent !important; padding: 0 !important; box-shadow: none !important; }
+  html[data-ui="pro"] .composer-panel .prediction-shelf > div:first-child { display: none !important; }
+  html[data-ui="pro"] .composer-panel .prediction-shelf button { min-height: 44px !important; }
+  html[data-ui="pro"] .reference-communicator .composer-panel { border-radius: 14px !important; padding: 8px !important; gap: 6px !important; box-shadow: none !important; }
+  html[data-ui="pro"] .composition-workspace .sentence-strip { min-height: 52px !important; border: 1px solid var(--line) !important; border-radius: var(--p-r) !important; background: var(--subtle) !important; }
+  html[data-ui="pro"] .composition-workspace .sentence-strip > div { border-width: 1px !important; box-shadow: none !important; }
+  /* the message panel is only the bottom bar: no box of its own */
+  html[data-ui="pro"] .reference-communicator .intended-panel { border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; min-height: 0 !important; }
+  html[data-ui="pro"] .reference-communicator .intended-panel .action-toolbar { padding-left: 12px !important; padding-right: 12px !important; }
+  html[data-ui="pro"] .reference-communicator .intended-panel .composer-actions #polish-button { font-size: var(--p-t1) !important; }
+  html[data-ui="pro"] .reference-communicator .intended-panel .composer-actions #speak-button { font-size: var(--p-t3) !important; }
+  html[data-ui="pro"] .reference-communicator .intended-panel .composer-actions .toolbar-label { font-size: var(--p-t1) !important; }
+  html[data-ui="pro"] .reference-communicator .intended-panel .composer-actions #speak-button .toolbar-label { font-size: var(--p-t3) !important; }
+  /* tabs and tiles */
+  html[data-ui="pro"] .reference-communicator .category-tabs button { min-height: 44px !important; padding: 4px 12px !important; border: 1px solid var(--line) !important; border-radius: 999px !important; box-shadow: none !important; font-size: var(--p-t2) !important; }
+  html[data-ui="pro"] .reference-communicator .vocabulary-workspace #symbolBoard { border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 2px !important; }
+  html[data-ui="pro"] .reference-communicator .vocabulary-workspace .symbol-grid { gap: 6px !important; }
+}
+
+html[data-ui="pro"][data-ui="pro"] .intended-panel #result-sentence, html[data-ui="pro"][data-ui="pro"] .intended-panel #result-sentence * { font-size: inherit !important; }
+html[data-ui="pro"][data-ui="pro"] .prediction-shelf button, html[data-ui="pro"][data-ui="pro"] .prediction-shelf button * { font-size: var(--p-t2) !important; }
+@media (max-width: 900px) {
+  html[data-ui="pro"][data-ui="pro"] .reference-communicator .composer-panel .sentence-strip { max-height: max(104px, 14dvh) !important; }
+}
+
+/* every tap target is at least 44 x 44, including the chips of the sentence */
+html[data-ui="pro"][data-ui="pro"] .sentence-strip > div { padding: 0 4px 0 6px !important; }
+html[data-ui="pro"][data-ui="pro"] .sentence-strip > div button { min-height: 44px; }
+html[data-ui="pro"][data-ui="pro"] .sentence-strip > div button:last-child { min-width: 44px; width: 44px; }
+html[data-ui="pro"][data-ui="pro"] .sentence-strip > button[data-keyboard-toggle], html[data-ui="pro"][data-ui="pro"] .sentence-strip > button { min-height: 44px; }
+
+html[data-ui="pro"] .aac-app > footer { display: none !important; }
+@media (max-width: 599px) {
+  html[data-ui="pro"] .reference-communicator header .app-header-inner { grid-template-rows: 44px 44px !important; }
+}
+
+/* the animated mark in the header: plays once at load, again on hover/tap; (the GIF is its own navy rounded tile, so it reads in both themes) */
+html[data-ui="pro"] .app-logo .brand-anim { display: block; width: 40px; height: 40px; }
+.brand-anim { display: none; }                                   /* Classic keeps the still marks */
+html[data-ui="pro"] .brand-anim-host .brand-mark { display: none !important; }
+html[data-ui="pro"] .app-logo .brand-anim { padding: 0; background: none; border-radius: 12px; }
+
+/* the word grid has an explicit number of columns (index.html reads --g-cols to put each colour of the Core page in its own column) */
+html[data-ui="pro"] .reference-communicator .vocabulary-workspace .symbol-grid { --g-cols: 8; }
+@media (max-width: 1199px) { html[data-ui="pro"] .reference-communicator .vocabulary-workspace .symbol-grid { --g-cols: 6; } }
+@media (max-width: 899px)  { html[data-ui="pro"] .reference-communicator .vocabulary-workspace .symbol-grid { --g-cols: 8; } }
+@media (max-width: 599px)  { html[data-ui="pro"] .reference-communicator .vocabulary-workspace .symbol-grid { --g-cols: 4; } }
+@media (max-width: 339px)  { html[data-ui="pro"] .reference-communicator .vocabulary-workspace .symbol-grid { --g-cols: 3; } }
+html[data-ui="pro"][data-ui="pro"] .reference-communicator .vocabulary-workspace .symbol-grid { grid-template-columns: repeat(var(--g-cols), minmax(0, 1fr)) !important; }
+
+/* ---------- header buttons carry a thumbnail only, no words (names stay as tooltips and for screen readers) ---------- */
+.ct-icon { display: none; }
+.lang-pick { display: contents; }
+.lang-chip { display: none; }
+html[data-ui="pro"][data-ui="pro"] .hc-label { display: none !important; }
+html[data-ui="pro"][data-ui="pro"] .header-controls > button > .sr-only {
+  position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important;
+  overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important;
+}
+html[data-ui="pro"] .connection-trigger .hc-text { display: none; }
+html[data-ui="pro"] .connection-trigger .ct-icon { display: inline-flex; align-items: center; justify-content: center; }
+html[data-ui="pro"] .connection-trigger .ct-icon .menu-icon { width: 22px !important; height: 22px !important; padding: 0 !important; margin: 0 !important; background: none !important; border: 0 !important; }
+html[data-ui="pro"][data-ui="pro"] .aac-app header .connection-trigger { min-width: 44px; width: 44px; padding: 0 !important; justify-content: center; }
+/* language: a letter in the language's own script; the real select sits invisibly on top and still opens the list */
+html[data-ui="pro"] .lang-pick {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: 0 0 44px;
+  border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
+}
+html[data-ui="pro"] .lang-chip { display: inline; font-weight: 800; font-size: var(--p-t3); line-height: 1; color: var(--ink); pointer-events: none; }
+html[data-ui="pro"][data-ui="pro"] .lang-pick .language-select {
+  position: absolute; inset: 0; width: 100% !important; height: 100%; min-width: 0 !important; max-width: none !important;
+  opacity: 0; cursor: pointer; padding: 0 !important; border: 0 !important;
+}
+html[data-ui="pro"] .lang-pick:focus-within { outline: 2px solid var(--violet); outline-offset: 2px; }
+html[data-ui="pro"] .lang-pick:hover { border-color: var(--violet); }
+@media (min-width: 600px) and (max-width: 900px) { html[data-ui="pro"] .reference-communicator header .lang-pick { grid-column: 3; grid-row: 1; } }
+@media (max-width: 599px) {
+  /* seven equal icon slots (the first one used to be wide for the word "Online") */
+  html[data-ui="pro"][data-ui="pro"] .reference-communicator header .header-controls { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
+  html[data-ui="pro"][data-ui="pro"] .reference-communicator header .header-controls > .connection-menu > .connection-trigger { width: 100% !important; }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  /* wide phone / tablet: seven equal 48 px icon slots on the right (the first used to be wide for the word "Online") */
+  html[data-ui="pro"][data-ui="pro"] .reference-communicator header .header-controls { grid-template-columns: repeat(7, 48px) !important; gap: 8px !important; }
+  html[data-ui="pro"][data-ui="pro"] .reference-communicator header .header-controls > .connection-menu > .connection-trigger { width: 100% !important; }
+}
+
+/* Access settings (switch scanning, dwell, timing, word colours): a header button opens the panel just under it */
+.aac-app header .header-controls > .hdr-access { display: none !important; }        /* Classic keeps its floating button */
+html[data-ui="pro"][data-ui="pro"] .aac-app header .header-controls > .hdr-access { display: inline-flex !important; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+html[data-ui="pro"] .hdr-access[aria-expanded="true"] { background: var(--violet) !important; color: var(--violet-on, #fff) !important; border-color: var(--violet) !important; }
+html[data-ui="pro"][data-ui="pro"] .aac-access-panel {
+  left: auto !important; right: 14px !important; bottom: auto !important; top: 62px !important; z-index: 70 !important;
+  width: min(360px, calc(100vw - 28px)) !important; max-height: calc(100dvh - 78px); overflow-y: auto; box-sizing: border-box;
+  border: 0 !important; box-shadow: 0 24px 64px rgba(10, 20, 40, .30) !important; font-size: var(--p-t2) !important;
+}
+html[data-ui="pro"] .aac-access-panel h2 { font-size: var(--p-t3) !important; }
+html[data-ui="pro"] .aac-access-panel legend { font-size: var(--p-t2); }
+html[data-ui="pro"] .aac-access-panel label, html[data-ui="pro"] .aac-access-panel select { font-size: var(--p-t2) !important; min-height: 44px; }
+html[data-ui="pro"] .aac-access-panel p { font-size: var(--p-t1) !important; }
+@media (min-width: 600px) and (max-width: 900px) { html[data-ui="pro"][data-ui="pro"] .aac-access-panel { top: 74px !important; } }
+@media (max-width: 599px) { html[data-ui="pro"][data-ui="pro"] .aac-access-panel { top: 106px !important; right: 10px !important; max-height: calc(100dvh - 190px); } }
+html[data-ui="pro"] .aac-access-panel input[type="radio"], html[data-ui="pro"] .aac-access-panel input[type="checkbox"] { width: 22px; height: 22px; flex: 0 0 22px; accent-color: var(--violet); }
+

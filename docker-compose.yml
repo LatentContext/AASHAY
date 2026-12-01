@@ -1,0 +1,33 @@
+# docker compose up --build        ->  http://localhost:8000   (create an account on /signup; there is no default account)
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+  aashay:
+    build: .
+    depends_on:
+      - redis
+    environment:
+      AAC_REDIS_URL: redis://redis:6379/0
+      AAC_DEVICE: cpu
+      AAC_TTS_DEVICE: cpu
+      # AAC_PREDICTOR: v3            # opt in to the third-generation predictor (needs the files of MODELS.md)
+      # AAC_UNJUMBLE: v3
+      # AAC_DEMO_USERNAME: ...       # optional private test account; set both or neither
+      # AAC_DEMO_PASSWORD: ...
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./pretrained:/app/pretrained:ro      # language, speech and vocoder models (MODELS.md); optional for prediction and word order
+      - aashay-audio:/app/audio_datastore    # speech cache
+      - aashay-state:/app/.runtime           # personal voices and local state
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+  aashay-audio:
+  aashay-state:

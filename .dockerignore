@@ -1,0 +1,14 @@
+.git
+.github
+**/__pycache__
+**/*.pyc
+.runtime
+pretrained
+IndicF5
+aashay/train/ckpt
+aashay/models_final
+aashay/data/corpora
+aashay/data/indicvoices
+aashay/data/external
+**/*.log
+.env*

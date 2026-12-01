@@ -1,0 +1,170 @@
+/* AASHAY on phones and small tablets (up to 900 px wide).  Loaded last, only for narrow screens.
+   Why: the desktop layout locks the page to the window height and sizes its columns by content, so on a phone the Sentence and Message panels were 600 px wide (the Speak and Clear buttons were off screen),
+   the header wrapped into three rows and the word grid was squeezed and cut off.
+   Here: the page scrolls naturally, every panel is exactly as wide as the screen, the header is two compact rows, the sentence area comes first, Speak is one large button,
+   the category tabs stay in view while the words scroll, and the windows (Preferences, My Words, ...) fill the screen. */
+@media (max-width:900px){
+  :root{--m-gap:8px;--m-bar:74px;--m-composer-h:210px}
+
+  /* ---- the page scrolls (no locked height, no clipped panels) ---- */
+  html:has(.aac-app),body:has(.aac-app),#root:has(.aac-app){height:auto!important;min-height:100%;overflow:visible!important}
+  .aac-app.reference-communicator{height:auto!important;min-height:100dvh!important;overflow:visible!important;padding-bottom:calc(var(--m-bar) + 14px)!important}
+  .reference-communicator .aac-main{display:flex!important;flex-direction:column!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:var(--m-gap)!important;gap:var(--m-gap)!important}
+  .reference-communicator .aac-main>*{min-width:0!important;max-width:100%!important}
+
+  /* ---- header: row 1 = brand + language, row 2 = the six controls spread evenly ---- */
+  .reference-communicator header .app-header-inner{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:44px 44px;gap:6px 10px!important;align-items:center;padding:8px 10px!important;box-sizing:border-box;flex-wrap:nowrap!important}
+  .reference-communicator header .app-brand{min-width:0;gap:10px}
+  .reference-communicator header .app-brand .live-clock{display:none!important}
+  .reference-communicator header .app-brand-name{font-size:19px;letter-spacing:.02em}
+  .reference-communicator header .language-select{width:auto!important;min-width:112px;max-width:150px;min-height:44px;font-size:14px}
+  .reference-communicator header .header-controls{grid-column:1/-1;display:grid!important;grid-template-columns:minmax(84px,1.6fr) repeat(5,minmax(0,1fr))!important;grid-auto-flow:row;gap:6px!important;margin:0!important;width:100%}
+  .reference-communicator header .header-controls>*{min-width:0;width:100%}
+  .reference-communicator header .header-controls>.connection-menu>.connection-trigger{width:100%;min-height:44px;padding:6px 8px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .reference-communicator header .header-controls>button{min-height:44px;padding:0!important}
+  .reference-communicator header .header-controls>button .sr-only{position:absolute}
+  .reference-communicator header .account-dropdown>summary{width:100%;min-height:44px;padding:4px!important;justify-content:center}
+  .reference-communicator header .account-dropdown>summary>span:not(.account-avatar):not([class*=avatar]),.reference-communicator header .account-dropdown .account-caret{display:none!important}
+  .reference-communicator header .account-menu{right:0;left:auto;width:min(260px,calc(100vw - 20px))}
+
+  /* ---- quick express: one scrolling row ---- */
+  .reference-communicator .quick-express{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;gap:8px!important;padding:8px 10px!important;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .reference-communicator .quick-express::-webkit-scrollbar{display:none}
+  .reference-communicator .quick-express>*{flex:0 0 auto;scroll-snap-align:start}
+
+  /* ---- Sentence canvas + Message: two full-width cards, one under the other ---- */
+  .reference-communicator .composition-workspace{display:flex!important;flex-direction:column!important;gap:var(--m-gap)!important;height:auto!important;overflow:visible!important;grid-template-columns:minmax(0,1fr)!important}
+  .reference-communicator .composer-panel,.reference-communicator .intended-panel{width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;box-sizing:border-box;padding:12px!important;gap:10px!important;overflow:visible!important}
+  .reference-communicator .composer-panel>div:first-child{display:flex!important;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+  .reference-communicator .composer-panel>div:first-child>div:first-child{flex:1 1 0;min-width:0;flex-wrap:wrap!important;row-gap:2px;column-gap:8px}
+  .reference-communicator .canvas-actions{gap:6px;flex:0 0 auto}
+  .reference-communicator .canvas-action{width:46px;height:46px;border-radius:12px}
+  .reference-communicator .composer-panel .sentence-strip{min-height:64px!important;max-height:max(150px,26dvh);padding:6px!important;gap:6px!important;overflow-y:auto}
+  .reference-communicator .composer-panel .sentence-strip>div{padding:2px 6px!important;gap:4px!important}
+  .reference-communicator .composer-panel .sentence-strip .symbol-emoji{font-size:22px}
+  .reference-communicator .composer-panel .sentence-strip .symbol-bliss{width:22px;height:28px}
+  .reference-communicator .composer-panel .sentence-strip>div button.token-speak{min-height:40px}
+  .reference-communicator .composer-panel .sentence-strip>div button:last-child{width:40px;min-height:40px;min-width:40px}
+  .reference-communicator .composer-panel .sentence-strip button[data-keyboard-toggle]{min-height:40px}
+  .reference-communicator .prediction-shelf{max-width:100%;overflow:hidden}
+  .reference-communicator .prediction-shelf>div:last-child,.reference-communicator .prediction-shelf .no-scrollbar{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .reference-communicator .phrase-suggestion{white-space:normal}
+
+  .reference-communicator .intended-panel>h2{display:none}
+  .reference-communicator .intended-message{min-height:54px!important;max-height:12dvh;padding:10px 12px!important;overflow:auto;font-size:clamp(18px,5vw,24px)!important;line-height:1.35!important;border-radius:14px}
+  .reference-communicator .intended-panel #result-status,.reference-communicator .intended-panel [role=status]:not(.intended-message){font-size:12px}
+  /* Speak-Stop and Make sentence: one bar at the bottom of the screen (thumb reach), visible while the words scroll */
+  .reference-communicator .intended-panel .action-toolbar{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:30;margin:0!important;padding:8px 66px calc(8px + env(safe-area-inset-bottom,0px)) 10px!important;background:var(--surface,#fff)!important;border-top:1px solid var(--line-strong)!important;box-shadow:0 -6px 18px rgba(17,27,46,.16);display:block!important;width:100%!important;box-sizing:border-box}
+  .reference-communicator .intended-panel .action-toolbar>div{width:100%!important;max-width:100%!important}
+  .reference-communicator .intended-panel .composer-actions{display:grid!important;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important;grid-template-rows:auto!important;gap:8px!important;width:100%!important;align-items:stretch}
+  .reference-communicator .intended-panel .composer-actions #speak-button{grid-column:auto!important;order:1;min-height:56px!important;font-size:17px!important;font-weight:800!important;border-radius:14px!important}
+  .reference-communicator .intended-panel .composer-actions #polish-button{order:3;min-height:56px!important;font-size:12px!important;padding:4px!important}
+  .reference-communicator .intended-panel .composer-actions>label{display:none!important}
+  .reference-communicator .intended-panel .composer-actions>button{flex-direction:column;gap:2px;line-height:1.15}
+
+  /* ---- Word canvas: category tabs stay under the header, the words flow in 4 columns ---- */
+  .reference-communicator .vocabulary-workspace{display:flex!important;flex-direction:column;height:auto!important;max-height:none!important;overflow:visible!important;padding:0!important;gap:8px!important}
+  /* the pinned part is the dock around the tabs (a sticky element can only move inside its own parent, and the dock is the one that spans the whole word grid) */
+  .reference-communicator .category-dock{position:sticky;top:var(--m-composer-h,210px);z-index:5;margin:0 -2px;padding:0!important;background:var(--paper,var(--surface,#f6faf9))}
+  .reference-communicator .category-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px!important;padding:5px 2px!important;margin:0;background:transparent;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .reference-communicator .category-tabs::-webkit-scrollbar{display:none}
+  .reference-communicator .category-tabs>button{flex:0 0 auto;min-height:46px;padding:5px 12px!important}
+  .reference-communicator .vocabulary-workspace .symbol-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(76px,1fr))!important;gap:8px!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:10px!important;align-content:start}
+  .reference-communicator .vocabulary-workspace .symbol-card{min-height:96px!important;padding:8px 2px!important;gap:4px;width:100%}
+  .reference-communicator .vocabulary-workspace .symbol-card .symbol-emoji{font-size:34px}
+  .reference-communicator .vocabulary-workspace .symbol-card .symbol-bliss{width:50px;height:58px}
+  .reference-communicator .vocabulary-workspace .symbol-card .card-label{font-size:13px!important;line-height:1.2;word-break:break-word;text-align:center}
+  .aac-access-btn{left:auto!important;right:10px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 14px)!important;top:auto!important;width:46px!important;height:46px!important;min-width:46px!important;z-index:31}
+  /* the Access settings panel opens above the bar on the right (the button lives there on a phone) and scrolls when the screen is short */
+  .aac-access-panel{left:auto!important;right:10px!important;bottom:calc(var(--m-bar) + 8px)!important;width:min(340px,calc(100vw - 20px))!important;max-height:calc(100dvh - var(--m-bar) - 20px);overflow-y:auto;z-index:62!important;box-sizing:border-box}
+
+  /* ---- windows fill the screen instead of floating small ---- */
+  .settings-overlay,.connection-overlay,.phrase-window-overlay,.profile-overlay{padding:8px!important}
+  .settings-drawer.settings-window,.profile-overlay .profile-panel,.connection-overlay .connection-menu-panel.connection-window,.settings-drawer.mywords-window,.phrase-window{width:min(580px,calc(100vw - 16px))!important;max-width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important;padding:14px!important;border-radius:18px!important}
+  .settings-drawer.mywords-window{overflow-y:auto!important}
+  .mywords-window .mywords-body{grid-template-columns:minmax(0,1fr)!important;overflow:visible!important}
+  .mywords-window .mywords-add,.mywords-window .mywords-list{overflow:visible!important}
+  .mywords-window .symbol-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  /* the tab strip of the Preferences window stays pinned while the sections scroll: one slim scrolling row instead of a 2 x 2 block that covered 105 px of a small screen */
+  .settings-window .settings-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;gap:6px!important;padding:4px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .settings-window .settings-tabs::-webkit-scrollbar{display:none}
+  .settings-window .settings-tabs .settings-tab{flex:0 0 auto!important;width:auto!important;min-height:44px;padding:0 16px!important;white-space:nowrap}
+  .composer-panel .phonetic-overlay{left:0!important;right:0!important;bottom:0!important;transform:none!important;width:100%!important;border-radius:18px 18px 0 0!important;max-height:56dvh!important}
+}
+@media (max-width:359px){
+  .reference-communicator .vocabulary-workspace .symbol-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .reference-communicator header .header-controls{gap:4px!important;grid-template-columns:minmax(80px,1.5fr) repeat(5,minmax(0,1fr))!important}
+  .reference-communicator header .header-controls>.connection-menu>.connection-trigger{font-size:12px;padding:4px 6px}
+  .reference-communicator header .app-header-inner{padding:8px 8px!important}
+}
+
+/* the page-entry animation leaves an identity transform on <body>, which makes <body> the reference box of every position:fixed element (the action bar, the Access button, the windows):
+   on a scrolling phone page they then sit at the end of the page instead of on the screen.  No transform on <body> here. */
+@media (max-width:900px){
+  html[data-motion] body,html body{animation:none!important;transform:none!important;filter:none!important}
+}
+
+/* the Access button belongs to <body>, outside the app's stacking context: while a window is open it must not float above that window */
+@media (max-width:900px){
+  body:has(.settings-overlay,.connection-overlay,.profile-overlay,.phrase-window-overlay,.studio-scrim) .aac-access-btn{visibility:hidden}
+}
+
+/* ---- the sentence panel stays on screen while the words scroll under it (the header and the quick row scroll away to make room) ---- */
+@media (max-width:900px){
+  .reference-communicator header.glass-nav{position:relative!important}
+  .reference-communicator .composition-workspace{display:contents!important}
+  .reference-communicator .composer-panel{position:sticky!important;top:0;z-index:20;padding:8px!important;gap:6px!important;border-radius:16px!important;box-shadow:0 8px 18px rgba(17,27,46,.16)}
+  .reference-communicator .composer-panel>div:first-child{min-height:40px!important;padding-bottom:0!important;border-bottom:0!important}
+  .reference-communicator .composer-panel .canvas-action{width:40px;height:40px;border-radius:11px}
+  .reference-communicator .composer-panel>div:first-child>div:first-child .text-emerald-600 span.text-\[11px\]{display:none}
+  .reference-communicator .composer-panel .sentence-strip{min-height:52px!important;max-height:142px;padding:5px 6px!important}
+  .reference-communicator .composer-panel .sentence-strip input{min-width:96px!important;flex:1 1 96px}
+  /* the keyboard button is only the keyboard icon on a phone: the input and the button share one line */
+  .reference-communicator .composer-panel [data-keyboard-toggle]{min-width:44px;min-height:40px;padding:0 10px!important;justify-content:center}
+  .reference-communicator .composer-panel [data-keyboard-toggle]>span:not(:first-child){display:none}
+  .reference-communicator .composer-panel .prediction-shelf{padding:2px 0 0!important}
+  .reference-communicator .intended-message{min-height:50px!important}
+}
+
+@media (max-width:900px) and (max-height:700px){
+  .reference-communicator .composer-panel .sentence-strip{max-height:96px}
+  .reference-communicator .vocabulary-workspace .symbol-card{min-height:88px!important}
+}
+
+@media (max-width:900px){
+  .composer-panel .phonetic-overlay button:last-child:not(.sm\:min-w-\[38px\]){min-width:40px}
+}
+
+/* ---- wider than a phone in portrait (small tablets, phones on their side): one header row, a centred action bar ---- */
+@media (min-width:600px) and (max-width:900px){
+  .reference-communicator header .app-header-inner{grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-rows:52px!important;gap:10px 14px!important}
+  .reference-communicator header .app-brand{grid-column:1;grid-row:1}
+  .reference-communicator header .header-controls{grid-column:2!important;grid-row:1;max-width:560px;justify-self:end}
+  .reference-communicator header .language-select{grid-column:3;grid-row:1}
+  .reference-communicator .intended-panel .action-toolbar>div{max-width:720px!important;margin:0 auto}
+  .reference-communicator .aac-main{max-width:900px;margin:0 auto!important}
+}
+
+/* ---- a phone on its side (short screen): nothing pinned except the Access button; the Speak buttons sit under the message ---- */
+@media (max-width:900px) and (max-height:500px){
+  .reference-communicator .composer-panel{position:static!important;box-shadow:none}
+  .reference-communicator .composer-panel .sentence-strip{max-height:120px}
+  .reference-communicator .intended-panel .action-toolbar{position:static!important;box-shadow:none;border-top:0!important;padding:0!important;background:transparent!important}
+  .aac-app.reference-communicator{padding-bottom:72px!important}
+  .reference-communicator .category-dock{top:0}
+  .reference-communicator .intended-panel .composer-actions #speak-button,.reference-communicator .intended-panel .composer-actions #polish-button{min-height:48px!important}
+  /* a gutter on the right keeps the Access button off the content */
+  .reference-communicator .aac-main{padding-right:64px!important}
+  .aac-access-btn{bottom:12px!important;right:8px!important;width:44px!important;height:44px!important}
+}
+
+/* "voice is getting ready" and similar notes float above the bar as a small pill instead of making the bar taller */
+@media (max-width:900px){
+  .reference-communicator .intended-panel .action-toolbar{overflow:visible}
+  .reference-communicator .intended-panel .composer-actions{position:relative}
+  .reference-communicator .intended-panel #speech-status{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:5px 14px;border-radius:999px;background:var(--surface,#fff);border:1px solid var(--line-strong,#c3d0cd);box-shadow:0 4px 14px rgba(17,27,46,.18);font-size:12px;text-align:center;z-index:3}
+  .reference-communicator .intended-panel #speech-status:empty{display:none}
+}
+@media (max-width:900px) and (max-height:500px){
+  .reference-communicator .intended-panel #speech-status{position:static;transform:none;box-shadow:none;border:0;background:transparent;grid-column:1/-1}
+}

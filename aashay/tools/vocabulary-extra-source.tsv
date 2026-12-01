@@ -1,0 +1,313 @@
+category	key	en	emoji	hi	mr	gu	bciav	bliss_file	registry_glosses	class
+core	X_THIS	This	👇	यह	हे	આ	17720	this.svg	this	pron
+core	X_THAT	That	👆	वह	ते	તે	17697	that-there.svg	that (there)	pron
+core	X_HERE	Here	📍	यहाँ	इथे	અહીં	14708	here.svg	here	desc
+core	X_THERE	There	➡️	वहाँ	तिथे	ત્યાં	17707	there.svg	there	desc
+core	X_WE	We	👨‍👩‍👧	हम	आम्ही	અમે	18212	we-18212.svg	we/us/ourselves	pron
+core	X_MY	My	🙋	मेरा	माझे	મારું	15686	my.svg	my/mine	pron
+core	X_YOUR	Your	🫵	आपका	तुमचे	તમારું	18473	your-18473.svg	your/yours-(singular)	pron
+core	X_LIKE	Like	💖	पसंद	आवडते	ગમે છે	15210	like-to.svg	like-(to)	verb
+core	X_ALL	All	💯	सब	सर्व	બધું	12360	all.svg	all/every/everything/total/whole	desc
+core	X_SAME	Same	🟰	एक जैसा	सारखे	સરખું	16713	same.svg	same/equal/equality	desc
+core	X_DIFFERENT	Different	↔️	अलग	वेगळे	અલગ	13675	different.svg	different/other/difference	desc
+core	X_FINISHED	Finished	✅	खत्म	संपले	પૂરું	14181	finish.svg	finish/complete-(to)	desc
+core	X_AGAIN	Again	🔁	फिर से	पुन्हा	ફરીથી	12350	again.svg	again	desc
+core	X_MAYBE	Maybe	🤷	शायद	कदाचित	કદાચ	16226	maybe.svg	maybe/perhaps/possibly	social
+core	X_OKAY	OK	👌	ठीक है	ठीक आहे	ઠીક છે	14463	good.svg	good/well/fine/ok/okay/all right	social
+core	X_CORRECT	Right / Correct	✔️	सही	बरोबर	સાચું	13416	correct.svg	correct/accurate/good/right	desc
+core	X_WRONG	Wrong	❌	गलत	चुकीचे	ખોટું	14935	incorrect.svg	incorrect/bad/inaccurate/wrong	desc
+core	X_LESS	Less	➖	कम	कमी	ઓછું	15195	fewer.svg	fewer/less	desc
+actions	X_COME	Come	🏃‍♂️	आना	येणे	આવવું	13383	come.svg	come/approach-(to)	verb
+actions	X_GIVE	Give	🤲	देना	देणे	આપવું	14440	give.svg	give/offer/provide-(to)	verb
+actions	X_TAKE	Take	🫳	लेना	घेणे	લેવું	17497	take.svg	take/bring/carry/move-(to)	verb
+actions	X_MAKE	Make	🛠️	बनाना	बनवणे	બનાવવું	15410	make.svg	make/manufacture/produce-(to)	verb
+actions	X_OPEN	Open	📂	खोलना	उघडणे	ખોલવું	15922	open-to.svg	open-(to)	verb
+actions	X_CLOSE	Close	🔒	बंद करना	बंद करणे	બંધ કરવું	13364	close.svg	close/enclose/shut-(to)	verb
+actions	X_WAIT	Wait	⏳	इंतज़ार करना	वाट पाहणे	રાહ જોવી	18030	wait-to.svg	wait-(to)	verb
+actions	X_SIT	Sit	🪑	बैठना	बसणे	બેસવું	16995	sit-to.svg	sit-(to)	verb
+actions	X_STAND	Stand	🧍	खड़े होना	उभे राहणे	ઊભા થવું	17249	stand-to.svg	stand-(to)	verb
+actions	X_WALK	Walk	🚶‍♂️	चलना	चालणे	ચાલવું	26263	walk-26263.svg	walk/walking	verb
+actions	X_RUN	Run	🏃	दौड़ना	धावणे	દોડવું	16699	run.svg	run/jog-(to)	verb
+actions	X_JUMP	Jump	🤸	कूदना	उडी मारणे	કૂદવું	23550	jump.svg	jump	verb
+actions	X_READ	Read	📖	पुस्तक पढ़ना	वाचणे	વાંચવું	16465	read-to.svg	read-(to)	verb
+actions	X_DRAW	Draw	🎨	चित्र बनाना	चित्र काढणे	ચિત્ર દોરવું	13873	draw.svg	draw/sketch-(to)	verb
+actions	X_SING	Sing	🎤	गाना गाना	गाणे म्हणणे	ગીત ગાવું	16990	sing-to.svg	sing-(to)	verb
+actions	X_DANCE	Dance	💃	नाचना	नाचणे	નાચવું	13631	dance-to.svg	dance-(to)	verb
+actions	X_LISTEN	Listen	👂	सुनना	ऐकणे	સાંભળવું	14692	hear.svg	hear/listen-(to)	verb
+actions	X_SPEAK	Speak	🗣️	बोलना	बोलणे	બોલવું	16728	say.svg	say/speak/talk/tell/express-(to)	verb
+actions	X_LAUGH	Laugh	😂	हँसना	हसणे	હસવું	15178	laugh-to.svg	laugh-(to)	verb
+actions	X_CRY	Cry	😢	रोना	रडणे	રડવું	13618	cry.svg	cry/weep-(to)	verb
+actions	X_WASH	Wash	🧼	धोना	धुणे	ધોવું	18038	wash.svg	wash/bathe/bath-(to)	verb
+actions	X_COOK	Cook	🍳	पकाना	शिजवणे	રાંધવું	12619	bake.svg	bake/cook/roast-(to)	verb
+actions	X_CLEAN	Clean	🧹	साफ़ करना	साफ करणे	સાફ કરવું	13357	clean-to.svg	clean-(to)	verb
+actions	X_WEAR	Wear	👕	पहनना	घालणे	પહેરવું	13877	dress-13877.svg	dress/wear-(to)	verb
+actions	X_BUY	Buy	🛒	खरीदना	खरेदी करणे	ખરીદવું	13099	buy.svg	buy/purchase-(to)	verb
+actions	X_THINK	Think	🤔	सोचना	विचार करणे	વિચારવું	17718	think.svg	think/reason-(to)	verb
+actions	X_KNOW	Know	💡	जानना	माहीत असणे	જાણવું	15161	know-to.svg	know-(to)	verb
+actions	X_LEARN	Learn	🎓	सीखना	शिकणे	શીખવું	15184	learn-to.svg	learn-(to)	verb
+actions	X_WORK	Work	💼	काम करना	काम करणे	કામ કરવું	18274	work-to.svg	work-(to)	verb
+actions	X_WAKE	Wake up	⏰	जागना	जागे होणे	જાગવું	23703	wake-up-to.svg	wake up-(to)	verb
+actions	X_HOLD	Hold	✊	पकड़ना	धरणे	પકડવું	14882	hold.svg	hold/contain (1)-(to)	verb
+actions	X_FIND	Find	🔍	ढूँढना	शोधणे	શોધવું	14179	find-to.svg	find-(to)	verb
+questions	X_WHAT	What	❓	क्या	काय	શું	18228	what.svg	what	social
+questions	X_WHERE	Where	📍	कहाँ	कुठे	ક્યાં	18237	where-question.svg	where-(question)	social
+questions	X_WHO	Who	🧑	कौन	कोण	કોણ	18244	who-18244.svg	who/whom-(question)	social
+questions	X_WHY	Why	🤨	क्यों	का	કેમ	18249	why-question.svg	why-(question)	social
+questions	X_WHEN	When	🕒	कब	केव्हा	ક્યારે	18235	when-18235.svg	when/what time-(question)	social
+questions	X_HOWQ	How	❔	कैसे	कसे	કેવી રીતે	14907	how-question.svg	how-(question)	social
+questions	X_WHICH	Which	☝️	कौन सा	कोणता	કયું	18239	which-question.svg	which-(question)	social
+questions	X_HOWMANY	How many	🔢	कितने	किती	કેટલા	14908	how-much.svg	how much/how many	social
+describe	X_BIG	Big	🐘	बड़ा	मोठे	મોટું	12835	big.svg	big/large	desc
+describe	X_SMALL	Small	🐜	छोटा	लहान	નાનું	15221	little.svg	little/small	desc
+describe	X_HOT	Hot	🔥	गरम	गरम	ગરમ	14900	hot-temperature.svg	hot (temperature)	desc
+describe	X_COLD	Cold	🥶	ठंडा	थंड	ઠંડું	13375	cold.svg	cold	desc
+describe	X_FAST	Fast	⚡	तेज़	जलद	ઝડપી	16446	quick.svg	quick/fast/quickly/rapid/rapidly	desc
+describe	X_SLOW	Slow	🐢	धीमा	हळू	ધીમું	24268	slow-24268.svg	slow/slowly	desc
+describe	X_NEW	New	🆕	नया	नवीन	નવું	15710	new.svg	new	desc
+describe	X_OLD	Old	👴	पुराना	जुने	જૂનું	23910	old-23910.svg	old	desc
+describe	X_CLEANADJ	Clean (not dirty)	✨	साफ़	स्वच्छ	સ્વચ્છ	24062	clean.svg	clean	desc
+describe	X_DIRTY	Dirty	💩	गंदा	घाणेरडे	ગંદું	13683	dirty.svg	dirty/soiled	desc
+describe	X_FULL	Full	🈵	भरा हुआ	भरलेले	ભરેલું	14413	full.svg	full	desc
+describe	X_EMPTY	Empty	🫙	खाली	रिकामे	ખાલી	23863	empty.svg	empty	desc
+describe	X_HEAVY	Heavy	🏋️	भारी	जड	ભારે	14698	heavy.svg	heavy	desc
+describe	X_BEAUTIFUL	Beautiful	🌸	सुंदर	सुंदर	સુંદર	12645	beautiful.svg	beautiful/attractive/good-looking/handsome/pretty	desc
+describe	X_EASY	Easy	😌	आसान	सोपे	સહેલું	23861	easy.svg	easy/easily	desc
+describe	X_DIFFICULT	Difficult	😓	मुश्किल	कठीण	મુશ્કેલ	13676	difficult.svg	difficult/hard	desc
+describe	X_LOUD	Loud	📢	तेज़ आवाज़	मोठा आवाज	મોટો અવાજ	15397	loud.svg	loud/noisy	desc
+describe	X_QUIET	Quiet	🤫	चुप	शांतता	ચૂપ	16447	quiet.svg	quiet/quietly	desc
+describe	X_WET	Wet	💦	गीला	ओले	ભીનું	18226	wet.svg	wet/damp/moist/watery	desc
+describe	X_DRY	Dry	🏜️	सूखा	कोरडे	સૂકું	23857	dry.svg	dry	desc
+describe	X_SOFT	Soft	🧸	नरम	मऊ	નરમ	17203	soft.svg	soft	desc
+describe	X_SPICY	Spicy	🌶️	तीखा	तिखट	તીખું	14901	hot.svg	hot/spicy/peppery	desc
+describe	X_MANY	A lot	➕	बहुत	खूप	ઘણું	15671	much.svg	much/many/very	desc
+describe	X_LITTLE	A little	🤏	थोड़ा	थोडे	થોડું	24111	few-24111.svg	few/little	desc
+describe	X_UP	Up	⬆️	ऊपर	वर	ઉપર	17983	up.svg	up/upward	desc
+describe	X_DOWN	Down	⬇️	नीचे	खाली	નીચે	13869	down.svg	down/downward	desc
+describe	X_LEFT	Left	⬅️	बायाँ	डावा	ડાબું	15187	left.svg	left	desc
+describe	X_RIGHTDIR	Right (side)	➡️	दायाँ	उजवा	જમણું	16673	right.svg	right	desc
+describe	X_NEAR	Near	📌	पास	जवळ	નજીક	15697	near.svg	near/almost/close/nearly	desc
+describe	X_FAR	Far	🛣️	दूर	दूर	દૂર	26002	far-26002.svg	far/distant/remote	desc
+food	X_EGG	Egg	🥚	अंडा	अंडे	ઈંડું	13911	egg.svg	egg/ovum (1)	noun
+food	X_VEGETABLE	Vegetable	🥦	सब्ज़ी	भाजी	શાકભાજી	23710	vegetable-s.svg	vegetable(s)	noun
+food	X_POTATO	Potato	🥔	आलू	बटाटा	બટાકા	16230	potato.svg	potato	noun
+food	X_ONION	Onion	🧅	प्याज़	कांदा	ડુંગળી	18006	onion.svg	onion/vegetable (bulb)	noun
+food	X_TOMATO	Tomato	🍅	टमाटर	टोमॅटो	ટામેટું	17749	tomato.svg	tomato	noun
+food	X_BANANA	Banana	🍌	केला	केळे	કેળું	12623	banana.svg	banana	noun
+food	X_APPLE	Apple	🍏	सेब	सफरचंद	સફરજન	12405	apple.svg	apple	noun
+food	X_MANGO	Mango	🥭	आम	आंबा	કેરી	15419	mango.svg	mango	noun
+food	X_ORANGE	Orange (fruit)	🍊	संतरा	संत्रे	સંતરું	15933	orange.svg	orange/citrus fruit	noun
+food	X_GRAPES	Grapes	🍇	अंगूर	द्राक्षे	દ્રાક્ષ	14635	grape.svg	grape/grapes	noun
+food	X_YOGURT	Yogurt	🥣	दही	दही	દહીં	18296	yogurt.svg	yogurt/yoghurt	noun
+food	X_BUTTER	Butter	🧈	मक्खन	लोणी	માખણ	13095	butter.svg	butter	noun
+food	X_CHEESE	Cheese	🧀	चीज़	चीज	ચીઝ	13157	cheese.svg	cheese	noun
+food	X_SUGAR	Sugar	🍬	चीनी	साखर	ખાંડ	17453	sugar.svg	sugar/sweetener	noun
+food	X_SALT	Salt	🧂	नमक	मीठ	મીઠું	26235	salt.svg	salt	noun
+food	X_ICECREAM	Ice cream	🍦	आइसक्रीम	आइस्क्रीम	આઈસ્ક્રીમ	22369	ice-cream.svg	ice cream/sherbet/sorbet	noun
+food	X_CHOCOLATE	Chocolate	🍫	चॉकलेट	चॉकलेट	ચોકલેટ	22905	chocolate-22905.svg	chocolate	noun
+food	X_CAKE	Cake	🍰	केक	केक	કેક	13106	cake.svg	cake/bread with sugar	noun
+food	X_SOUP	Soup	🍲	सूप	सूप	સૂપ	17218	soup.svg	soup/broth	noun
+food	X_SWEET	Sweets	🍮	मिठाई	मिठाई	મીઠાઈ	17479	sweet.svg	sweet/confection	noun
+food	X_COFFEE	Coffee	☕	कॉफ़ी	कॉफी	કૉફી	13373	coffee.svg	coffee	noun
+food	X_LENTILS	Lentils (dal)	🫘	दाल	डाळ	દાળ	24021	bean-dried.svg	bean (dried)/chick-pea/kidney bean/pinto bean	noun
+food	X_BREAKFAST	Breakfast	🥞	नाश्ता	नाश्ता	નાસ્તો	12898	breakfast.svg	breakfast	noun
+food	X_LUNCH	Lunch	🍱	दोपहर का खाना	दुपारचे जेवण	બપોરનું ભોજન	15405	lunch.svg	lunch/dinner	noun
+food	X_DINNER	Dinner	🍛	रात का खाना	रात्रीचे जेवण	રાત્રિભોજન	17468	supper.svg	supper/dinner	noun
+feelings	X_HUNGRY	Hungry	🤤	भूखा	भुकेलेला	ભૂખ્યું	14912	hungry.svg	hungry	desc
+feelings	X_THIRSTY	Thirsty	🥵	प्यासा	तहानलेला	તરસ્યું	17719	thirsty.svg	thirsty	desc
+feelings	X_SLEEPY	Sleepy	😴	नींद में	झोपाळलेला	ઊંઘતું	25373	sleepy.svg	sleepy	desc
+feelings	X_BORED	Bored	😒	ऊबा हुआ	कंटाळलेला	કંટાળેલું	27015	bored.svg	bored	desc
+feelings	X_WORRIED	Worried	😟	चिंतित	काळजीत	ચિંતિત	18280	worry.svg	worry	desc
+feelings	X_SURPRISED	Surprised	😲	हैरान	आश्चर्यचकित	આશ્ચર્યચકિત	23962	surprised.svg	surprised	desc
+feelings	X_PROUD	Proud	😌	गर्वित	अभिमानी	ગર્વિત	16422	proud.svg	proud	desc
+feelings	X_LONELY	Lonely	🥺	अकेला	एकटा	એકલું	15228	lonely.svg	lonely/lonesome	desc
+feelings	X_CONFUSED	Confused	😕	उलझन में	गोंधळलेला	ગૂંચવાયેલું	26149	confusion-feeling.svg	confusion (feeling)	desc
+feelings	X_CALM	Calm	😇	शांत	शांत	શાંત	15982	peaceful.svg	peaceful/serene/calm	desc
+people	X_BABY	Baby	👶	बच्चा	बाळ	બાળક	12603	baby.svg	baby/infant	pron
+people	X_BOY	Boy	👦	लड़का	मुलगा	છોકરો	12888	boy.svg	boy/lad	pron
+people	X_GIRL	Girl	👧	लड़की	मुलगी	છોકરી	14439	girl.svg	girl	pron
+people	X_MAN	Man	👨	आदमी	पुरुष	પુરુષ	15416	man.svg	man/male	pron
+people	X_WOMAN	Woman	👩	महिला	स्त्री	સ્ત્રી	18269	woman.svg	woman/female	pron
+people	X_GRANDMOTHER	Grandmother	👵	दादी / नानी	आजी	દાદી / નાની	14629	grandmother.svg	grandmother/grandma/granny	pron
+people	X_GRANDFATHER	Grandfather	👴	दादा / नाना	आजोबा	દાદા / નાના	14626	grandfather.svg	grandfather/granddad/grandpa	pron
+people	X_UNCLE	Uncle	🧔	अंकल	काका	કાકા	17967	uncle.svg	uncle	pron
+people	X_AUNT	Aunt	👩‍🦱	आंटी	काकू	કાકી	12596	aunt.svg	aunt	pron
+people	X_SON	Son	👦	बेटा	पुत्र	દીકરો	17209	son.svg	son	pron
+people	X_DAUGHTER	Daughter	👧	बेटी	कन्या	દીકરી	13638	daughter.svg	daughter	pron
+people	X_FAMILY	Family	👨‍👩‍👧‍👦	परिवार	कुटुंब	પરિવાર	20572	family-20572.svg	family	pron
+people	X_NURSE	Nurse	👩‍⚕️	नर्स	नर्स	નર્સ	15905	nurse.svg	nurse	pron
+people	X_POLICE	Police	👮	पुलिस	पोलीस	પોલીસ	14146	police-force.svg	police force/police	pron
+people	X_STUDENT	Student	🧑‍🎓	छात्र	विद्यार्थी	વિદ્યાર્થી	17446	student.svg	student/pupil	pron
+places	X_KITCHEN	Kitchen	🍳	रसोई	स्वयंपाकघर	રસોડું	15154	kitchen.svg	kitchen	noun
+places	X_PARK	Park	🌳	पार्क	उद्यान	ઉદ્યાન	15969	park.svg	park	noun
+places	X_GARDEN	Garden	🌷	बगीचा	बाग	બગીચો	14422	garden.svg	garden	noun
+places	X_SHOP	Shop	🏪	दुकान	दुकान	દુકાન	23223	store.svg	store/shop	noun
+places	X_TEMPLE	Temple	🛕	मंदिर	मंदिर	મંદિર	13345	church.svg	church/mosque/temple	noun
+places	X_ROAD	Road	🛣️	सड़क	रस्ता	રસ્તો	16678	road-1.svg	road (1)	noun
+places	X_VILLAGE	Village	🏘️	गाँव	गाव	ગામ	18012	village.svg	village	noun
+places	X_CITY	City	🏙️	शहर	शहर	શહેર	23151	city.svg	city/metropolis	noun
+places	X_OFFICE	Office	🏢	दफ़्तर	कार्यालय	ઓફિસ	15911	office.svg	office	noun
+places	X_BANK	Bank	🏦	बैंक	बँक	બેંક	12626	bank.svg	bank	noun
+places	X_LIBRARY	Library	📚	पुस्तकालय	ग्रंथालय	પુસ્તકાલય	15201	library-building.svg	library (building)	noun
+places	X_RESTAURANT	Restaurant	🍽️	रेस्तरां	हॉटेल	રેસ્ટોરન્ટ	16498	restaurant.svg	restaurant/cafeteria	noun
+places	X_STATION	Station	🚉	स्टेशन	स्टेशन	સ્ટેશન	24284	station.svg	station	noun
+places	X_OUTSIDE	Outside	🌤️	बाहर	बाहेर	બહાર	15942	out.svg	out/exterior/external/outside	noun
+places	X_INSIDE	Inside	🏠	अंदर	आत	અંદર	14932	in.svg	in/inside/interior/internal	noun
+body	X_HEAD	Head	🙂	सिर	डोके	માથું	14689	head.svg	head	noun
+body	X_HAND	Hand	✋	हाथ	हात	હાથ	14667	hand.svg	hand	noun
+body	X_LEG	Leg	🦵	पैर	पाय	પગ	15188	leg.svg	leg	noun
+body	X_FINGER	Finger	☝️	उँगली	बोट	આંગળી	14180	finger.svg	finger	noun
+body	X_MOUTH	Mouth	👄	मुँह	तोंड	મોં	15666	mouth.svg	mouth	noun
+body	X_HAIR	Hair	💇	बाल	केस	વાળ	14660	hair.svg	hair	noun
+body	X_FACE	Face	😀	चेहरा	चेहरा	ચહેરો	14138	face.svg	face	noun
+body	X_STOMACH	Stomach	🤢	पेट	पोट	પેટ	17265	stomach.svg	stomach/abdomen/belly	noun
+body	X_BACK	Back	🔙	पीठ	पाठ	પીઠ	12609	back-body.svg	back (body)	noun
+body	X_NECK	Neck	🦒	गर्दन	मान	ગરદન	15700	neck-body.svg	neck (body)	noun
+body	X_KNEE	Knee	🦿	घुटना	गुडघा	ઘૂંટણ	15157	knee.svg	knee	noun
+body	X_THROAT	Throat	🗣️	गला	घसा	ગળું	26055	throat.svg	throat	noun
+body	X_SKIN	Skin	🖐️	त्वचा	त्वचा	ત્વચા	17001	skin.svg	skin	noun
+body	X_BLOOD	Blood	🩸	खून	रक्त	લોહી	12861	blood.svg	blood	noun
+body	X_FEVER	Fever	🌡️	बुखार	ताप	તાવ	24112	fever.svg	fever/temperature	noun
+body	X_COUGH	Cough	😷	खाँसी	खोकला	ઉધરસ	13420	cough-to.svg	cough-(to)	noun
+chat	X_SORRY	Sorry	🙇	माफ़ कीजिए	माफ करा	માફ કરજો	17214	sorry.svg	sorry	social
+chat	X_GOODMORNING	Good morning	🌅	सुप्रभात	सुप्रभात	સુપ્રભાત	24462	good-morning-hello.svg	good morning (hello)	social
+chat	X_GOODNIGHT	Good night	🌙	शुभ रात्रि	शुभ रात्री	શુભ રાત્રિ	24463	good-night-bye.svg	good night (bye)	social
+chat	X_WELCOME	Welcome	🤗	स्वागत है	स्वागत आहे	સ્વાગત છે	18223	welcome.svg	welcome	social
+chat	X_NAME	Name	🏷️	नाम	नाव	નામ	15691	name.svg	name/label/term/title	social
+chat	X_BIRTHDAY	Birthday	🎂	जन्मदिन	वाढदिवस	જન્મદિવસ	12846	birthday.svg	birthday	social
+emergency	X_EMERGENCY	Emergency	🚨	आपातकाल	आणीबाणी	કટોકટી	13930	emergency.svg	emergency	urgent
+emergency	X_CAREFUL	Careful	⚠️	सावधान	सावध	સાવધાન	13123	careful.svg	careful	urgent
+emergency	X_ACCIDENT	Accident	💥	दुर्घटना	अपघात	અકસ્માત	23801	accident-23801.svg	accident	urgent
+emergency	X_ALLERGY	Allergy	🤧	एलर्जी	ॲलर्जी	એલર્જી	24407	allergy.svg	allergy/hypersensitivity	urgent
+time	X_NOW	Now	⏱️	अभी	आता	હવે	15736	now.svg	now	desc
+time	X_TODAY	Today	🔆	आज	आज	આજે	17744	today.svg	today	desc
+time	X_TOMORROW	Tomorrow	⏭️	आने वाला कल	उद्या	આવતીકાલ	17750	tomorrow.svg	tomorrow	desc
+time	X_YESTERDAY	Yesterday	⏮️	बीता कल	काल	ગઈકાલ	18295	yesterday.svg	yesterday	desc
+time	X_MORNING	Morning	🌄	सुबह	सकाळ	સવાર	15655	morning-before-noon.svg	morning (before noon)	desc
+time	X_AFTERNOON	Afternoon	☀️	दोपहर	दुपार	બપોર	12349	afternoon.svg	afternoon	desc
+time	X_EVENING	Evening	🌇	शाम	संध्याकाळ	સાંજ	13950	evening.svg	evening	desc
+time	X_NIGHT	Night	🌃	रात	रात्र	રાત	15719	night.svg	night	desc
+time	X_DAY	Day	🌞	दिन	दिवस	દિવસ	13639	day.svg	day	desc
+time	X_WEEK	Week	🗓️	सप्ताह	आठवडा	અઠવાડિયું	18217	week.svg	week	desc
+time	X_MONTH	Month	📆	महीना	महिना	મહિનો	15649	month.svg	month	desc
+time	X_YEAR	Year	🎆	साल	वर्ष	વર્ષ	18289	year.svg	year	desc
+time	X_TIME	Time	🕐	समय	वेळ	સમય	17732	time.svg	time	desc
+time	X_EARLY	Early	🐓	जल्दी	लवकर	વહેલું	13896	early.svg	early	desc
+time	X_LATE	Late	🐌	देर	उशीर	મોડું	15177	late.svg	late	desc
+time	X_BEFORE	Before	◀️	पहले	आधी	પહેલાં	12656	before.svg	before/in front of/prior to	desc
+time	X_AFTER	After	▶️	बाद में	नंतर	પછી	12348	after.svg	after/behind	desc
+time	X_ALWAYS	Always	♾️	हमेशा	नेहमी	હંમેશા	12368	always.svg	always/ever/forever	desc
+time	X_NEVER	Never	🚫	कभी नहीं	कधीच नाही	ક્યારેય નહીં	23906	never.svg	never	desc
+time	X_SOON	Soon	🔜	जल्दी ही	लवकरच	જલ્દી	17212	soon.svg	soon	desc
+time	X_MONDAY	Monday	📅	सोमवार	सोमवार	સોમવાર	25113	monday-day1.svg	monday (day1)	desc
+time	X_TUESDAY	Tuesday	📅	मंगलवार	मंगळवार	મંગળવાર	25203	tuesday-day2.svg	tuesday (day2)	desc
+time	X_WEDNESDAY	Wednesday	📅	बुधवार	बुधवार	બુધવાર	25214	wednesday-day3.svg	wednesday (day3)	desc
+time	X_THURSDAY	Thursday	📅	गुरुवार	गुरुवार	ગુરુવાર	25193	thursday-day4.svg	thursday (day4)	desc
+time	X_FRIDAY	Friday	📅	शुक्रवार	शुक्रवार	શુક્રવાર	25064	friday-day5.svg	friday (day5)	desc
+time	X_SATURDAY	Saturday	📅	शनिवार	शनिवार	શનિવાર	25164	saturday-day6.svg	saturday (day6)	desc
+time	X_SUNDAY	Sunday	📅	रविवार	रविवार	રવિવાર	25182	sunday-day7.svg	sunday (day7)	desc
+things	X_BOOK	Book	📕	किताब	पुस्तक	પુસ્તક	12875	book.svg	book	noun
+things	X_PEN	Pen	🖊️	पेन	पेन	પેન	15991	pen.svg	pen/pencil	noun
+things	X_PAPER	Paper	📄	कागज़	कागद	કાગળ	15962	paper.svg	the experiment notes	noun
+things	X_BAG	Bag	🎒	बैग	पिशवी	બેગ	12618	baggage.svg	baggage/bag/luggage/suitcase	noun
+things	X_PHONE	Phone	📱	फ़ोन	फोन	ફોન	23592	mobile-phone.svg	mobile phone/cellphone	noun
+things	X_TV	Television	📺	टीवी	टीव्ही	ટીવી	17519	television.svg	television	noun
+things	X_COMPUTER	Computer	💻	कंप्यूटर	संगणक	કમ્પ્યુટર	23447	computer.svg	computer	noun
+things	X_BED	Bed	🛏️	पलंग	पलंग	પલંગ	12649	bed.svg	bed	noun
+things	X_CHAIR	Chair	💺	कुर्सी	खुर्ची	ખુરશી	13148	chair.svg	chair/seat	noun
+things	X_TABLE	Table	🪵	मेज़	टेबल	ટેબલ	17493	table.svg	table	noun
+things	X_DOOR	Door	🚪	दरवाज़ा	दार	દરવાજો	13866	door.svg	door	noun
+things	X_WINDOW	Window	🪟	खिड़की	खिडकी	બારી	18256	window.svg	window	noun
+things	X_CLOCK	Clock	🕰️	घड़ी	घड्याळ	ઘડિયાળ	13363	clock.svg	clock/timepiece	noun
+things	X_LAMP	Light (lamp)	💡	बत्ती	दिवा	લાઇટ	13919	electric-light.svg	electric light/lamp	noun
+things	X_FAN	Fan	🌀	पंखा	पंखा	પંખો	24104	fan-machine.svg	fan (machine)	noun
+things	X_KEY	Key	🔑	चाबी	चावी	ચાવી	15144	key.svg	key	noun
+things	X_MONEY	Money	💰	पैसे	पैसे	પૈસા	15484	money.svg	money/cash	noun
+things	X_BALL	Ball	⚽	गेंद	चेंडू	બોલ	12621	ball.svg	ball	noun
+things	X_TOY	Toy	🧸	खिलौना	खेळणी	રમકડું	17763	toy.svg	toy	noun
+things	X_GAME	Game	🎲	खेल	खेळ	રમત	14418	game.svg	game	noun
+things	X_CAR	Car	🚗	गाड़ी	गाडी	ગાડી	13121	car.svg	car/automobile/motor vehicle	noun
+things	X_BUS	Bus	🚌	बस	बस	બસ	13089	bus.svg	bus/coach	noun
+things	X_TRAIN	Train	🚆	रेलगाड़ी	रेल्वे	ટ્રેન	17767	train.svg	train	noun
+things	X_BICYCLE	Bicycle	🚲	साइकिल	सायकल	સાયકલ	12834	bicycle.svg	bicycle	noun
+things	X_AEROPLANE	Aeroplane	✈️	हवाई जहाज़	विमान	વિમાન	12357	aeroplane.svg	airplane/aeroplane/plane	noun
+things	X_SPOON	Spoon	🥄	चम्मच	चमचा	ચમચી	17233	spoon.svg	spoon	noun
+things	X_PLATE	Plate	🍽️	थाली	ताट	થાળી	13690	dish.svg	dish/plate/platter	noun
+things	X_GLASSDRINK	Glass (cup)	🥛	गिलास	ग्लास	ગ્લાસ	14442	glass.svg	glass/drinking glass	noun
+things	X_CUP	Cup	🥤	कप	कप	કપ	22578	cup.svg	cup	noun
+things	X_BOWL	Bowl	🥣	कटोरी	वाटी	વાટકી	13403	container.svg	container/bowl/holder/pouch/basket	noun
+things	X_KNIFE	Knife	🔪	चाकू	चाकू	છરી	15159	knife.svg	knife/sword	noun
+things	X_BOTTLE	Bottle	🍼	बोतल	बाटली	બોટલ	12880	bottle.svg	bottle/flask	noun
+things	X_TOWEL	Towel	🧻	तौलिया	टॉवेल	ટુવાલ	24312	towel.svg	towel	noun
+things	X_SOAP	Soap	🧼	साबुन	साबण	સાબુ	17200	soap.svg	soap/detergent	noun
+things	X_TOOTHBRUSH	Toothbrush	🪥	ब्रश	ब्रश	બ્રશ	17756	toothbrush.svg	toothbrush	noun
+things	X_COMB	Comb	💈	कंघी	कंगवा	કાંસકો	13378	comb.svg	comb	noun
+things	X_MIRROR	Mirror	🪞	आईना	आरसा	અરીસો	20527	mirror.svg	mirror	noun
+things	X_UMBRELLA	Umbrella	☂️	छाता	छत्री	છત્રી	17966	umbrella.svg	umbrella	noun
+things	X_SPECTACLES	Glasses	👓	चश्मा	चष्मा	ચશ્મા	14443	glasses.svg	glasses/eyeglasses	noun
+things	X_WHEELCHAIR	Wheelchair	♿	व्हीलचेयर	व्हीलचेअर	વ્હીલચેર	18233	wheelchair.svg	wheelchair	noun
+things	X_BLANKET	Blanket	🛌	कंबल	पांघरूण	ધાબળો	12854	blanket.svg	blanket/duvet/quilt	noun
+things	X_PILLOW	Pillow	😴	तकिया	उशी	ઓશીકું	16177	pillow.svg	pillow/cushion	noun
+things	X_CAMERA	Camera	📷	कैमरा	कॅमेरा	કેમેરા	13111	camera.svg	camera	noun
+things	X_MUSIC	Music	🎵	संगीत	संगीत	સંગીત	15679	music.svg	music	noun
+things	X_PICTURE	Picture	🖼️	चित्र	चित्र	ચિત્ર	16172	picture.svg	picture/image/icon/painting	noun
+things	X_NEWSPAPER	Newspaper	📰	अख़बार	वर्तमानपत्र	અખબાર	15713	newspaper.svg	newsthe experiment notes	noun
+clothes	X_SHIRT	Shirt	👔	शर्ट	शर्ट	શર્ટ	16957	shirt.svg	shirt/blouse	noun
+clothes	X_TROUSERS	Trousers	👖	पतलून	पँट	પેન્ટ	15961	pants.svg	pants/jeans/slacks/trousers	noun
+clothes	X_DRESS	Dress	👗	फ्रॉक	फ्रॉक	ફ્રોક	13876	dress.svg	dress	
+clothes	X_SHOES	Shoes	👟	जूते	बूट	જૂતાં	16959	shoe.svg	shoe	noun
+clothes	X_SOCKS	Socks	🧦	मोज़े	मोजे	મોજાં	17264	stocking-s.svg	stocking(s)/sock(s)/pantyhose/tights	noun
+clothes	X_HAT	Hat	🧢	टोपी	टोपी	ટોપી	14682	hat.svg	hat/cap/hood	noun
+clothes	X_JACKET	Jacket	🧥	जैकेट	जॅकेट	જેકેટ	13371	coat.svg	coat/jacket	noun
+clothes	X_SWEATER	Sweater	🧶	स्वेटर	स्वेटर	સ્વેટર	28080	sweater.svg	sweater/jumper/pullover	noun
+clothes	X_SCARF	Scarf	🧣	स्कार्फ़	स्कार्फ	સ્કાર્ફ	16730	scarf.svg	scarf	noun
+numbers	X_N0	Zero	0️⃣	शून्य	शून्य	શૂન્ય	8496	zero-digit.svg	zero (digit)/0	noun
+numbers	X_N1	One	1️⃣	एक	एक	એક	8497	one-digit.svg	one (digit)/1/modifier (first person)	noun
+numbers	X_N2	Two	2️⃣	दो	दोन	બે	8498	two-digit.svg	two (digit)/2/modifier (second person)	noun
+numbers	X_N3	Three	3️⃣	तीन	तीन	ત્રણ	8499	three-digit.svg	three (digit)/3/modifier (third person)	noun
+numbers	X_N4	Four	4️⃣	चार	चार	ચાર	8500	four-digit.svg	four (digit)/4	noun
+numbers	X_N5	Five	5️⃣	पाँच	पाच	પાંચ	8501	five-digit.svg	five (digit)/5	noun
+numbers	X_N6	Six	6️⃣	छह	सहा	છ	8502	six-digit.svg	six (digit)/6	noun
+numbers	X_N7	Seven	7️⃣	सात	सात	સાત	8503	seven-digit.svg	seven (digit)/7	noun
+numbers	X_N8	Eight	8️⃣	आठ	आठ	આઠ	8504	eight-digit.svg	eight (digit)/8	noun
+numbers	X_N9	Nine	9️⃣	नौ	नऊ	નવ	8505	nine-digit.svg	nine (digit)/9	noun
+numbers	X_RED	Red	🟥	लाल	लाल	લાલ	16474	red-bci.svg	red (bci)	desc
+numbers	X_BLUE	Blue	🟦	नीला	निळा	વાદળી	12864	blue-bci.svg	blue (bci)	desc
+numbers	X_GREEN	Green	🟩	हरा	हिरवा	લીલો	14641	green-bci.svg	green (bci)	desc
+numbers	X_YELLOW	Yellow	🟨	पीला	पिवळा	પીળો	18291	yellow-bci.svg	yellow (bci)	desc
+numbers	X_BLACK	Black	⬛	काला	काळा	કાળો	12849	black-bci.svg	black (bci)	desc
+numbers	X_WHITE	White	⬜	सफ़ेद	पांढरा	સફેદ	18242	white.svg	white	desc
+numbers	X_ORANGECOL	Orange (colour)	🟧	नारंगी	केशरी	કેસરી	15931	orange-bci.svg	orange (bci)	desc
+numbers	X_PINK	Pink	🩷	गुलाबी	गुलाबी	ગુલાબી	16184	pink-bci.svg	pink (bci)	desc
+numbers	X_BROWN	Brown	🟫	भूरा	तपकिरी	બદામી	12910	brown-bci.svg	brown (bci)	desc
+numbers	X_PURPLE	Purple	🟪	बैंगनी	जांभळा	જાંબલી	16436	purple.svg	purple/violet (bci)	desc
+numbers	X_GREY	Grey	🩶	स्लेटी	राखाडी	રાખોડી	14639	gray.svg	gray/grey	desc
+animals	X_DOG	Dog	🐕	कुत्ता	कुत्रा	કૂતરો	12380	dog.svg	dog/canine (animal)/canid	noun
+animals	X_CAT	Cat	🐈	बिल्ली	मांजर	બિલાડી	12383	cat.svg	cat/feline (animal)/felid	noun
+animals	X_COW	Cow	🐄	गाय	गाय	ગાય	13430	cow.svg	cow	noun
+animals	X_HORSE	Horse	🐎	घोड़ा	घोडा	ઘોડો	14897	horse.svg	horse	noun
+animals	X_ELEPHANT	Elephant	🐘	हाथी	हत्ती	હાથી	13923	elephant.svg	elephant	noun
+animals	X_BIRD	Bird	🐦	चिड़िया	पक्षी	પક્ષી	12837	bird.svg	bird	noun
+animals	X_FISH	Fish	🐟	मछली	मासा	માછલી	14188	fish-animal.svg	fish (animal)	noun
+animals	X_LION	Lion	🦁	शेर	सिंह	સિંહ	15217	lion.svg	lion	noun
+animals	X_TIGER	Tiger	🐅	बाघ	वाघ	વાઘ	17731	tiger.svg	tiger	noun
+animals	X_MONKEY	Monkey	🐒	बंदर	माकड	વાંદરો	15485	monkey.svg	monkey/ape/gorilla/primate	noun
+animals	X_GOAT	Goat	🐐	बकरी	शेळी	બકરી	23097	goat.svg	goat	noun
+animals	X_CHICKEN	Hen	🐔	मुर्गी	कोंबडी	મરઘી	25727	hen.svg	hen	noun
+animals	X_DUCK	Duck	🦆	बत्तख	बदक	બતક	12840	duck.svg	duck/bird (water)/waterbird/waterfowl/seabird/seafowl	noun
+animals	X_RABBIT	Rabbit	🐇	खरगोश	ससा	સસલું	16448	rabbit.svg	rabbit/hare	noun
+animals	X_SNAKE	Snake	🐍	साँप	साप	સાપ	17189	snake.svg	snake	noun
+animals	X_MOUSE	Mouse	🐁	चूहा	उंदीर	ઉંદર	15665	mouse.svg	mouse	noun
+animals	X_BUTTERFLY	Butterfly	🦋	तितली	फुलपाखरू	પતંગિયું	13096	butterfly.svg	butterfly/moth	noun
+animals	X_SUN	Sun	☀️	सूरज	सूर्य	સૂર્ય	17462	sun.svg	sun	noun
+animals	X_MOON	Moon	🌙	चाँद	चंद्र	ચંદ્ર	15651	moon.svg	moon	noun
+animals	X_STAR	Star	⭐	तारा	तारा	તારો	17252	star.svg	star	noun
+animals	X_RAIN	Rain	🌧️	बारिश	पाऊस	વરસાદ	16455	rain.svg	rain	noun
+animals	X_WIND	Wind	💨	हवा	वारा	પવન	18255	wind.svg	wind	noun
+animals	X_CLOUD	Cloud	☁️	बादल	ढग	વાદળ	13367	cloud.svg	cloud	noun
+animals	X_TREE	Tree	🌳	पेड़	झाड	ઝાડ	17775	tree.svg	tree	noun
+animals	X_FLOWER	Flower	🌼	फूल	फूल	ફૂલ	14205	flower.svg	flower	noun
+animals	X_RIVER	River	🏞️	नदी	नदी	નદી	16677	river.svg	river/stream/current	noun
+animals	X_MOUNTAIN	Mountain	⛰️	पहाड़	डोंगर	પહાડ	15663	mountain.svg	mountain	noun
+animals	X_SEA	Sea	🌊	समुद्र	समुद्र	સમુદ્ર	15909	ocean.svg	ocean/sea	noun
+animals	X_SNOW	Snow	❄️	बर्फ़	बर्फ	બરફ	17192	snow.svg	snow	noun
+animals	X_WEATHER	Weather	⛅	मौसम	हवामान	હવામાન	18214	weather.svg	weather	noun
