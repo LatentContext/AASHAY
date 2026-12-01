@@ -362,7 +362,7 @@ def predict_next(req: ContextRequest, request: Request):
     # 1) Concept grammar: reacts to every selected word, identical in all four languages.
     context_preds = concept_predict.predict(words, lang, top_k=10)
     # The signed-in user's own data: frequent words, and their spoken sentences + saved phrases -> a small personal model
-    # (predictor_v2.Personal) that learns their words and how their sentences go on (20_nov_changes.md Step 16).
+    # (predictor_v2.Personal) that learns their words and how their sentences go on.
     personalized, history = [], []
     token = request.cookies.get(personal_service.COOKIE)
     if token:

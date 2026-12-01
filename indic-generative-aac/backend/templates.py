@@ -8,7 +8,7 @@ Act and polarity are separate inputs.  When no complete sentence can be composed
     status "ambiguous"   -> no determinate act: the UI asks the user (clarification), `options` lists acts
     status "unsupported" -> determinate act but no frame: a labelled literal preview of the selected symbols
 
-Linguistic status: written by the authoring assistant; **not yet reviewed by native speakers** (see FINAL_CONTEXT.md).
+Linguistic status: **not yet reviewed by native speakers**.
 Gender-neutral constructions are used wherever the speaker's gender would otherwise be marked.
 """
 import re

@@ -1,45 +1,52 @@
 <p align="center">
-  <img src="assets/brand/aashay-loader-v2.gif" width="110" alt="AASHAY animated logo">
-</p>
-
-<h1 align="center">AASHAY</h1>
-
-<p align="center">
-  <b>Augmentative Alternative System for Indic Languages</b><br>
-  👆 choose words &nbsp;→&nbsp; 🔮 get suggestions &nbsp;→&nbsp; ✅ check the sentence &nbsp;→&nbsp; 🔊 speak it
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/aashay-hero-dark-v2.svg">
+    <img src="assets/brand/aashay-hero-light-v2.svg" alt="AASHAY: Augmentative Alternative System for Indic Languages" width="100%">
+  </picture>
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey?style=flat-square"></a>
-  <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white">
-  <img alt="Docker" src="https://img.shields.io/badge/docker-compose-2496ED?style=flat-square&logo=docker&logoColor=white">
-  <img alt="Languages" src="https://img.shields.io/badge/languages-hi%20%C2%B7%20mr%20%C2%B7%20gu-08745D?style=flat-square">
-  <img alt="Access" src="https://img.shields.io/badge/access-tap%20%C2%B7%20scan%20%C2%B7%20dwell-111B2E?style=flat-square">
-  <img alt="Review" src="https://img.shields.io/badge/review-anonymous-6e7781?style=flat-square">
+  <a href="#-quick-start"><b>Quick start</b></a> &nbsp;·&nbsp;
+  <a href="#-python-api">Python API</a> &nbsp;·&nbsp;
+  <a href="docs/ARCHITECTURE.md">Architecture</a> &nbsp;·&nbsp;
+  <a href="docs/API.md">REST API</a> &nbsp;·&nbsp;
+  <a href="MODELS.md">Models</a> &nbsp;·&nbsp;
+  <a href="LICENSE">License</a>
 </p>
+
+<img align="left" width="112" src="assets/brand/aashay-loader-v2.gif" alt="AASHAY">
+
+**An open AAC board for Hindi, Marathi and Gujarati.**<br>
+👆 choose words &nbsp;→&nbsp; 🔮 get suggestions &nbsp;→&nbsp; ✅ check the sentence &nbsp;→&nbsp; 🔊 speak it
+
+[![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey?style=flat-square)](LICENSE)
+![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![Docker](https://img.shields.io/badge/docker-compose-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Languages](https://img.shields.io/badge/languages-hi%20%C2%B7%20mr%20%C2%B7%20gu-08745D?style=flat-square)
+![Access](https://img.shields.io/badge/access-tap%20%C2%B7%20scan%20%C2%B7%20dwell-111B2E?style=flat-square)
+
+<br clear="left">
 
 <p align="center">
-  <img src="assets/readme/concept-strip.png" width="860" alt="Bliss symbols for I, want and water become one sentence in Hindi, Marathi and Gujarati">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/concept-strip.png">
+    <img src="assets/readme/concept-strip.gif" width="860" alt="Bliss symbols for I, want and water become one sentence in Hindi, Marathi and Gujarati">
+  </picture>
 </p>
-
-> 🕶️ **Anonymous submission.** Code and docs only: no manuscript files, models, data, accounts or secrets.
 
 ---
 
 ## 🌟 Highlights
 
-| | Feature | What you get |
-|---|---|---|
-| 🇮🇳 | **3 Indic languages** | Hindi · Marathi · Gujarati, each with its own script, font and voice (+ an English board) |
-| 🔮 | **Next-word prediction** | works on CPU; a language model makes it better |
-| 🔀 | **Word-order repair** | scrambled words → the most likely sentence |
-| ✅ | **Checked sentences** | yes / no is never lost; nothing is spoken by surprise |
-| 🔊 | **Local speech** | IndicF5 voice, personal voice upload, repeat words replay in ≈ 10 ms |
-| ♿ | **Any way to choose** | tap · switch scanning · dwell · adjustable timing |
-| 🔣 | **Bliss symbols** | 6,551 symbols, 312 added words, emoji fallback |
-| 📴 | **Offline pack** | pre-generated phrases and saved audio |
-| 🔒 | **Private** | your own Redis, no analytics, no default account |
-| 🌓 | **Two layouts** | new + classic, one-second switch back (`Ctrl+Alt+U`) |
+- 🇮🇳 **3 Indic languages** — Hindi · Marathi · Gujarati, each with its own script, font and voice (+ an English board)
+- 🔮 **Next-word prediction** — works on CPU; a language model makes it better
+- 🔀 **Word-order repair** — scrambled words → the most likely sentence
+- ✅ **Checked sentences** — yes / no is never lost; nothing is spoken by surprise
+- 🔊 **Local speech** — IndicF5 voice, personal voice upload, repeat words replay in ≈ 10 ms
+- ♿ **Any way to choose** — tap · switch scanning · dwell · adjustable timing
+- 🔣 **Bliss symbols** — 6,551 symbols, 312 added words, emoji fallback
+- 📴 **Offline pack** — pre-generated phrases and saved audio
+- 🔒 **Private** — your own Redis, no analytics, no default account
 
 ## 🏆 Key contributions
 

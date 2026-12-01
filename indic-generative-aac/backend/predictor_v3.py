@@ -1,7 +1,7 @@
 """
 predictor_v3.py - OPT-IN next-word / word-completion predictor (AAC_PREDICTOR=v3).  The default stays predictor_v2.
 
-Same public API as predictor_v2.predict.  Differences (see aashay/aashay_lm/v3.py and aashay/results/BASELINE_FINDINGS.md):
+Same public API as predictor_v2.predict.  Differences (see aashay/aashay_lm/v3.py):
   * the in-domain AAC model (predictor_v2's own) is combined with an interpolated suffix model over the enlarged conversational + general text
     (hierarchical back-off: AAC statistics where they have evidence, the large model where they have none);
   * the candidate pool uses the big vocabulary, so words never seen in AAC training can be suggested after a few letters;

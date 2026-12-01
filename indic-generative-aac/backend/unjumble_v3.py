@@ -34,7 +34,7 @@ GENERAL_CAP = int(os.environ.get("AAC_V3_GENERAL", "100000"))
 COUNT_BEAM = int(os.environ.get("AAC_UNJUMBLE_COUNT_BEAM", "32"))      # dev: +4 to +6 exact match over width 8 for hi/mr/gu; width 64 adds only 0.6 more at twice the time
 NBEST = int(os.environ.get("AAC_UNJUMBLE_NBEST", "4"))                    # neural candidates that are re-scored with the n-gram model
 # weight of the n-gram log-probability when the neural n-best is re-ranked: tuned on dev for the adapters actually loaded (English: first jumble run, Hindi/Marathi/Gujarati: second run), see
-# aashay/results/jumble_combined_mix_beam8.json; AAC_UNJUMBLE_NG_WEIGHT overrides (one value for all languages), 0 turns re-ranking off
+# AAC_UNJUMBLE_NG_WEIGHT overrides (one value for all languages), 0 turns re-ranking off
 NG_WEIGHT = {"en": 0.75, "hi": 0.5, "mr": 0.3, "gu": 0.5}
 if os.environ.get("AAC_UNJUMBLE_NG_WEIGHT"):
     NG_WEIGHT = {k: float(os.environ["AAC_UNJUMBLE_NG_WEIGHT"]) for k in NG_WEIGHT}

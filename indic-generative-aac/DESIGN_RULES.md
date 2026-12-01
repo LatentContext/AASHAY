@@ -46,4 +46,4 @@ Accounts: local + Google sign-in, per-account data.
 
 Checklist for any new page or feature: loads `studio-theme.css` + `studio-core.js`; uses tokens; has the favicon, thumbnail meta (`thumbnail.png`), manifest; works with Calm and reduced motion; targets are at least 44px; strings exist in en/hi/gu/mr.
 
-Phase 1 overrides: communication tiles and the working area have no decorative motion. Speak uses only the visible committed text and its message language; Polish never automatically speaks or commits. See docs/aac-redesign/FINAL_CONTEXT.md at the repository root for scope and evidence.
+Phase 1 overrides: communication tiles and the working area have no decorative motion. Speak uses only the visible committed text and its message language; Polish never automatically speaks or commits.
