@@ -63,15 +63,15 @@
     const ctx = cv.getContext("2d"); if (!ctx) return;
     const WORDS = ["I", "want", "water", "help", "yes", "no", "मैं", "पानी", "मदद", "हाँ", "नहीं", "चाहिए", "मी", "पाणी", "होय", "नाही", "मदत", "हું", "પાણી", "હા", "ના", "મદદ", "જોઈએ", "more", "मुझे", "मला", "મને"];
     const COL = ["8,116,93", "17,27,46", "89,150,130", "239,160,107"];
-    let W = 0, H = 0, dpr = 1, ps = [], mx = .5, my = .5, raf = 0, t0 = performance.now();
+    let W = 0, H = 0, dpr = 1, ps = [], mx = .5, my = .5, raf = 0, t0 = performance.now(), tl = performance.now();
     const rnd = (a, b) => a + Math.random() * (b - a);
     function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.6); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.6); W = document.documentElement.clientWidth || innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + "px"; cv.style.height = H + "px"; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const n = Math.round(cl(W * H / 36000, 14, 44)); ps = [];
-      for (let i = 0; i < n; i++) ps.push({ x: rnd(0, W), y: rnd(0, H), z: rnd(.35, 1), w: WORDS[(Math.random() * WORDS.length) | 0], c: COL[(Math.random() * COL.length) | 0], ph: rnd(0, 6.28), sp: rnd(.012, .04) });
+      for (let i = 0; i < n; i++) ps.push({ x: rnd(0, W), y: rnd(0, H), z: rnd(.35, 1), w: WORDS[(Math.random() * WORDS.length) | 0], c: COL[(Math.random() * COL.length) | 0], ph: rnd(0, 6.28), sp: rnd(5, 11) });
     }
     function draw(ts) {
-      const t = (ts - t0) / 1000; ctx.clearRect(0, 0, W, H);
+      const t = (ts - t0) / 1000, dt = Math.min(.1, Math.max(0, (ts - tl) / 1000)); tl = ts; ctx.clearRect(0, 0, W, H);
       // moving soft light
       const blobs = [[.18, .22, 0, .21, "8,116,93", .10], [.82, .78, 2.1, .26, "239,160,107", .10], [.55, .45, 4.2, .2, "89,211,176", .09]];
       blobs.forEach(([bx, by, ph, r, c, a]) => {
@@ -79,10 +79,10 @@
         const g = ctx.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(1, `rgba(${c},0)`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
       });
       // words
-      const px = (mx - .5) * 26, py = (my - .5) * 18;
+      const px = (mx - .5) * 16, py = (my - .5) * 10;
       ps.forEach(p => {
-        p.y -= p.sp * 60 * p.z * (1 / 60) * 30 * .02 * 60; if (p.y < -40) { p.y = H + 30; p.x = rnd(0, W); }
-        p.sx = p.x + Math.sin(t * .35 + p.ph) * 14 * p.z + px * p.z; p.sy = p.y + py * p.z;
+        p.y -= p.sp * p.z * dt; if (p.y < -40) { p.y = H + 30; p.x = rnd(0, W); }
+        p.sx = p.x + Math.sin(t * .18 + p.ph) * 10 * p.z + px * p.z; p.sy = p.y + py * p.z;
       });
       ctx.lineWidth = 1;
       for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
@@ -103,6 +103,23 @@
     addEventListener("aac-motion-change", () => { if (anim()) start(); else draw(performance.now()); });
     if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('600 24px "AASHAY Noto Sans Devanagari"', "मैं"), document.fonts.load('600 24px "AASHAY Noto Sans Gujarati"', "હું")]).catch(() => 0).then(() => { if (anim()) start(); else draw(performance.now()); });
     else if (anim()) start();
+  }
+
+  /* ------------------------------------------------------------------ speech samples (made with F5-TTS for English and IndicF5 for the others) */
+  const VO = {"en":{"src":"assets/speech/en.wav","dur":860,"env":[0.08,0.41,0.87,0.92,0.69,0.74,1.0,1.0,0.9,0.45,0.15,0.25,0.55,0.73,0.73,0.57,0.34,0.2,0.16,0.13,0.09]},"hi":{"src":"assets/speech/hi.wav","dur":1170,"env":[0.07,0.34,0.76,0.92,0.66,0.63,1.0,0.97,0.46,0.31,0.72,1.0,0.85,0.68,0.85,1.0,0.98,0.48,0.45,0.8,0.88,0.58,0.31,0.3,0.39,0.51,0.66,0.65,0.38]},"mr":{"src":"assets/speech/mr.wav","dur":1170,"env":[0.06,0.26,0.6,0.92,0.99,1.0,1.0,0.95,0.33,0.11,0.43,0.89,0.92,0.62,0.51,0.62,0.69,0.49,0.35,0.54,0.59,0.4,0.35,0.36,0.27,0.27,0.39,0.39,0.24]},"gu":{"src":"assets/speech/gu.wav","dur":1200,"env":[0.07,0.24,0.45,0.62,0.67,0.54,0.28,0.3,0.8,1.0,0.96,0.71,0.63,0.55,0.41,0.39,0.71,1.0,0.97,0.73,0.69,0.81,0.74,0.47,0.41,0.48,0.41,0.41,0.41,0.23]}};
+  const clips = {};
+  function clip(c) { if (!clips[c]) { const a = new Audio(); a.preload = "auto"; a.src = VO[c].src; clips[c] = a; } return clips[c]; }
+  const spkSvg = '<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6l4.9 4V5.5l-4.9 4z"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  function cards() {
+    let busy = null;
+    $$(".lg-card").forEach(b => {
+      b.title = "Click to hear it"; b.insertAdjacentHTML("beforeend", spkSvg);
+      b.addEventListener("click", () => {
+        const c = b.dataset.l, a = clip(c); Object.values(clips).forEach(x => { x.pause(); }); a.currentTime = 0;
+        $$(".lg-card").forEach(x => x.classList.remove("say")); b.classList.add("say"); clearTimeout(busy);
+        a.play().catch(() => 0); busy = setTimeout(() => b.classList.remove("say"), VO[c].dur + 200);
+      });
+    });
   }
 
   /* ------------------------------------------------------------------ interactive walk-through */
@@ -139,6 +156,23 @@
     const frame = $("#demoFrame"), stage = $("#demoStage"); if (!frame || !stage) return;
     let lang = "en", D = DEMO.en, t = 0, playing = false, last = 0, raf = 0, hold = 0, userPaused = false, seqLangs = ORDER;
     const q = id => stage.querySelector("#d_" + id);
+    const SLOT0 = 2300, SLOT = 1700;                         // each language is spoken in its own slot of the voice step
+    let sound = true, blocked = false, now = null, primed = false;
+    function needHint(on) { const sb = $("#demoSound"); if (sb) sb.classList.toggle("need", on); const f = $(".demo-fabs"); if (f) f.classList.toggle("need", on); }
+    function slotOf(t6) { if (t6 < SLOT0) return null; const k = Math.floor((t6 - SLOT0) / SLOT); return k > 3 ? null : { k, c: seqLangs[k], ms: t6 - SLOT0 - k * SLOT }; }
+    function envAt(t6) { const s = slotOf(t6); if (!s || s.ms > VO[s.c].dur) return -1; const e = VO[s.c].env; return e[Math.min(e.length - 1, Math.floor(s.ms / 40))]; }
+    function stopClip() { if (now) { now.pause(); now = null; } }
+    function voiceSync() {
+      if (!playing || !sound || blocked) { stopClip(); return; }
+      const s = slotOf(t - Wn[5][0]); if (!s || s.ms > VO[s.c].dur) { stopClip(); return; }
+      const a = clip(s.c), off = s.ms / 1000;
+      if (now !== a) { stopClip(); try { a.currentTime = off; } catch (e) { } now = a; const r = a.play(); if (r && r.catch) r.catch(() => { now = null; blocked = true; needHint(true); }); }
+      else if (Math.abs(a.currentTime - off) > .25) { try { a.currentTime = off; } catch (e) { } }
+    }
+    function unlock() {
+      needHint(false); blocked = false; if (primed) return; primed = true;
+      ORDER.forEach(c => { const a = clip(c); if (a.paused && a !== now) { a.muted = true; const r = a.play(); if (r && r.then) r.then(() => { a.pause(); a.currentTime = 0; a.muted = false; }).catch(() => { a.muted = false; }); } });
+    }
 
     function build() {
       const l1 = D.l1.map((r, i) => `<div class="sug" id="d_lA${i}" style="top:${74 + i * 84}px"><div class="t">${r[0]}</div><div class="e">${r[1]}</div><div class="bar" style="width:${Math.round(r[2] * 300)}px"></div></div>`).join("");
@@ -198,7 +232,7 @@
           <svg class="abs" style="left:0;top:140px" width="400" height="270" viewBox="0 0 400 270"><path d="M70 270C70 205 125 178 200 178C275 178 330 205 330 270Z" fill="#08745D"/><path d="M170 178L200 214L230 178Z" fill="#E8F7F2"/><rect x="180" y="150" width="40" height="40" rx="14" fill="#E9B88E"/><ellipse cx="200" cy="100" rx="62" ry="70" fill="#F0C29B"/><path d="M138 96C134 38 174 22 206 24C246 26 270 52 262 100C250 70 224 62 196 64C168 66 148 76 138 96Z" fill="#26303F"/><circle cx="176" cy="104" r="6.5" fill="#26303F"/><circle cx="224" cy="104" r="6.5" fill="#26303F"/><ellipse id="d_mouth" cx="200" cy="140" rx="17" ry="3" fill="#8A3A3A"/>
             <path id="d_arc1" d="M290 90C310 104 310 134 290 148" fill="none" stroke="#08745D" stroke-width="6" stroke-linecap="round"/><path id="d_arc2" d="M306 72C340 98 340 142 306 166" fill="none" stroke="#08745D" stroke-width="6" stroke-linecap="round"/><path id="d_arc3" d="M322 56C372 92 372 148 322 184" fill="none" stroke="#08745D" stroke-width="6" stroke-linecap="round"/></svg></div></div>
       <div class="foot" style="left:44px;top:606px">Illustration: the suggestions and the candidate sentences are examples.</div>
-      <div class="foot" style="right:124px;top:608px;font-size:16px">Blissymbols © Blissymbolics Communication International (BCI), CC BY-SA 4.0</div>`;
+      <div class="foot" style="right:262px;top:608px;font-size:16px">Blissymbols © Blissymbolics Communication International (BCI), CC BY-SA 4.0</div>`;
       const ref = q("ref"); if (ref) ref.innerHTML = [...Array(26)].map((_, i) => { const h = 8 + 22 * Math.abs(Math.sin(i * .75) * Math.cos(i * .33)); return `<rect x="${i * 10}" y="${28 - h / 2}" width="6" rx="3" height="${h}" fill="#7FBFAE"/>`; }).join("");
     }
 
@@ -258,32 +292,34 @@
       const li = t6 < 2300 ? 0 : Math.min(3, Math.floor((t6 - 2300) / 1700)), L = seqLangs[li];
       q("tx").textContent = SENT[L]; q("tx").lang = L; q("bub").textContent = t6 >= 2100 ? SENT[L] : ""; q("bub").style.opacity = q("tail").style.opacity = ease(seg(t6, 2100, 2400));
       for (let i = 0; i < 4; i++) { const el = q("tb" + i), on = i === li && t6 >= 600; el.style.background = on ? "#08745D" : "#fff"; el.style.color = on ? "#fff" : "#6B8680"; el.style.borderColor = on ? "#08745D" : "#CDE4DD"; }
-      const speaking = t6 >= 2300, ph = (t6 - 2300) / 110;
-      q("mouth").setAttribute("ry", speaking ? 3 + 11 * Math.abs(Math.sin(ph)) : 3);
-      [["arc1", 0], ["arc2", 1.1], ["arc3", 2.2]].forEach(([id, o]) => q(id).setAttribute("opacity", speaking ? .25 + .75 * Math.max(0, Math.sin((t6 - 2300) / 260 - o)) : .12));
-      const amp = t6 >= 1900 ? (t6 < 2300 ? ease(seg(t6, 1900, 2300)) : 1) : 0, wv = [];
-      for (let i = 0; i < 40; i++) { const h = 6 + amp * (70 * Math.abs(Math.sin(i * .55 + t6 / 160)) * Math.abs(Math.cos(i * .21 + t6 / 420)) + 6); wv.push(`<rect x="${i * 9.8}" y="${60 - h / 2}" width="6" height="${h}" rx="3" fill="#08745D" opacity="${.35 + .65 * amp}"/>`); }
+      const e0 = envAt(t6);
+      q("mouth").setAttribute("ry", 3 + 11 * Math.max(0, e0));
+      [["arc1", .25], ["arc2", .55], ["arc3", .8]].forEach(([id, th]) => q(id).setAttribute("opacity", e0 < 0 ? .12 : Math.min(1, .12 + .88 * Math.max(0, (e0 - th * .6) / (1 - th * .6)))));
+      const wv = [];
+      for (let i = 0; i < 40; i++) { const e = Math.max(0, envAt(t6 - (39 - i) * 40)), h = 6 + 84 * e; wv.push(`<rect x="${i * 9.8}" y="${60 - h / 2}" width="6" height="${h}" rx="3" fill="#08745D" opacity="${.3 + .7 * Math.min(1, e + .2)}"/>`); }
       q("wav").innerHTML = wv.join("");
       // controls
       const bar = $("#demoProg i"); if (bar) bar.style.width = (100 * t / END) + "%";
       $$("#demoSteps button").forEach((b, i) => { b.classList.toggle("on", i === cur); b.classList.toggle("done", i < cur); b.setAttribute("aria-current", i === cur ? "step" : "false"); });
     }
     function fit() { const s = frame.clientWidth / 1400, sc = Math.max(.54, s); stage.style.transform = `scale(${sc})`; frame.style.height = innerWidth <= 760 ? (640 * sc) + "px" : ""; }
-    function setLang(c) { lang = c; D = DEMO[c]; seqLangs = [c, ...ORDER.filter(x => x !== c)]; build(); render(); $$("#demoLang button").forEach(b => { const on = b.dataset.l === c; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }); }
-    function loop(ts) { if (!playing) return; const dt = Math.min(64, ts - last); last = ts; t += dt; if (t >= END) { t = END; hold += dt; if (hold > 1800) { t = 0; hold = 0; } } else hold = 0; render(); raf = requestAnimationFrame(loop); }
+    function setLang(c) { stopClip(); lang = c; D = DEMO[c]; seqLangs = [c, ...ORDER.filter(x => x !== c)]; build(); render(); $$("#demoLang button").forEach(b => { const on = b.dataset.l === c; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }); }
+    function loop(ts) { if (!playing) return; const dt = Math.min(64, ts - last); last = ts; t += dt; if (t >= END) { t = END; hold += dt; if (hold > 1800) { t = 0; hold = 0; } } else hold = 0; render(); voiceSync(); raf = requestAnimationFrame(loop); }
     function sync(on) {
       const b = $("#demoPlay"); if (b) { b.textContent = on ? "Pause" : "Play"; b.setAttribute("aria-pressed", String(on)); }
       const f = $("#demoFab"); if (f) { f.classList.toggle("on", on); f.setAttribute("aria-pressed", String(on)); f.setAttribute("aria-label", on ? "Pause animation" : "Play animation"); }
     }
     function toggle() { if (playing) { userPaused = true; pause(); } else { userPaused = false; play(); } }
     function play() { if (playing) return; playing = true; last = performance.now(); sync(true); raf = requestAnimationFrame(loop); }
-    function pause() { playing = false; cancelAnimationFrame(raf); sync(false); }
+    function pause() { playing = false; cancelAnimationFrame(raf); stopClip(); sync(false); }
 
     $$("#demoLang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
-    $$("#demoSteps button").forEach((b, i) => b.addEventListener("click", () => { t = Wn[i][0] + (i === 0 ? 300 : 450); hold = 0; render(); }));
-    $("#demoPlay").addEventListener("click", toggle);
+    $$("#demoSteps button").forEach((b, i) => b.addEventListener("click", () => { t = Wn[i][0] + (i === 0 ? 300 : 450); hold = 0; stopClip(); render(); voiceSync(); }));
     const fab = $("#demoFab"); if (fab) fab.addEventListener("click", toggle);
-    $("#demoRestart").addEventListener("click", () => { t = 0; hold = 0; render(); userPaused = false; play(); });
+    $("#demoRestart").addEventListener("click", () => { stopClip(); t = 0; hold = 0; render(); userPaused = false; if (playing) voiceSync(); else play(); });
+    const sb = $("#demoSound"); if (sb) sb.addEventListener("click", () => { sound = !sound; sb.classList.toggle("muted", !sound); sb.setAttribute("aria-pressed", String(sound)); sb.setAttribute("aria-label", sound ? "Sound on" : "Sound off"); needHint(false); if (sound) { blocked = false; unlock(); } voiceSync(); });
+    ORDER.forEach(clip);
+    const wrap = frame.parentElement; wrap.addEventListener("pointerdown", unlock, { passive: true }); wrap.addEventListener("keydown", unlock);
     new ResizeObserver(fit).observe(frame);
     setLang("en"); fit();
     if (!anim()) { t = Wn[4][1] - 700; render(); }
@@ -292,6 +328,6 @@
     addEventListener("aac-motion-change", () => { if (!anim()) pause(); });
   }
 
-  function boot() { reveal(); hero(); background(); demo(); }
+  function boot() { reveal(); hero(); background(); demo(); cards(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
