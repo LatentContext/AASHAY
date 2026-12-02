@@ -19,7 +19,7 @@ authors chose; check the upstream project for the current terms before redistrib
 | Whisper (large-v3-turbo) | optional speech input | MIT |
 | `indic-generative-aac/backend/reference_audio/` | one short reference voice clip per language used for synthesis | the licence of the public recording it comes from (see the README in that folder) |
 
-`indic-generative-aac/frontend/speech/` holds four short speech samples (the sentence "I want water" in English, Hindi, Marathi and Gujarati) for the welcome page. They were made with the models listed above (F5-TTS for English, IndicF5 for the others), so the terms of those models apply; the Gujarati voice follows the FLEURS clip described in the README of `reference_audio/`.
+`indic-generative-aac/frontend/speech/` holds short speech samples for the welcome page: the sentences "I want water" and "I want food" in English, Hindi, Marathi and Gujarati, and the single words and the checked sentences of the two walk-through examples (English and Hindi). They were made with the models listed above (F5-TTS for English, IndicF5 for the others), so the terms of those models apply; the Gujarati voice follows the FLEURS clip described in the README of `reference_audio/`.
 
 `assets/readme/concept-strip.png` shows three of these Bliss symbols unmodified (credit printed in the image); `assets/readme/gallery-*.png` are screenshots of the application.
 

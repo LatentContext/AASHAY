@@ -96,6 +96,11 @@ html[data-motion=off] .bn-tick{animation:none;stroke-dashoffset:0}
 .demo-bar .ctl{margin-left:auto;display:flex;gap:8px}
 .demo-bar .steps button{padding:9px 14px;font-size:14px}
 .demo-bar .steps button.done{border-color:#9ad3be;color:var(--wp-jade)}
+.demo-bar .steps button.on,.demo-bar .steps button.on:hover{background:var(--surface,#fff);border-color:var(--wp-jade);color:var(--wp-jade);box-shadow:inset 0 0 0 1px var(--wp-jade)}
+.demo-bar .seg{display:inline-flex;padding:4px;gap:2px;border-radius:99px;border:1px solid var(--line-strong,#d5e1df);background:var(--surface,#fff)}
+.demo-bar .seg button{border:0;padding:10px 22px;font-size:16px;background:transparent;transition:background .25s,color .25s}
+.demo-bar .seg button:hover{transform:none}
+.demo-bar .seg button.on{background:var(--wp-jade);color:#fff;box-shadow:0 4px 12px rgba(8,116,93,.28)}
 .demo-frame{position:relative;width:100%;aspect-ratio:1400/640;overflow:hidden;border-radius:26px;border:1px solid var(--line);box-shadow:var(--shadow-m);background:#f1f8f5}
 .demo-wrap{position:relative}
 .demo-fabs{position:absolute;right:14px;bottom:12px;z-index:5;display:flex;align-items:center;gap:10px}
@@ -127,10 +132,9 @@ html[data-motion=off] .demo-fab::after{animation:none;display:none}
 .demo-stage *{box-sizing:border-box}
 .demo-stage .g{position:absolute;left:0;top:0;width:1400px;height:640px}
 .demo-stage .abs{position:absolute}
-.demo-stage .step{position:absolute;top:16px;height:46px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:28px;color:#9db5ae}
-.demo-stage .step b{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:#dce9e5;color:#7f9a93}
-.demo-stage .step.on{color:#111b2e}.demo-stage .step.on b{background:#08745d;color:#fff}.demo-stage .step.done{color:#08745d}.demo-stage .step.done b{background:#bfe3d8;color:#08745d}
-.demo-stage .sub{position:absolute;left:44px;top:72px;font-size:26px;color:#41536a}
+.demo-stage .sub{position:absolute;left:44px;top:46px;font-size:28px;font-weight:600;color:#41536a}
+.demo-stage .say{position:absolute;right:44px;top:34px;display:flex;align-items:center;gap:10px;height:52px;padding:0 22px 0 16px;border-radius:26px;background:#fff;border:2px solid #bfe3d8;color:#08745d;font-weight:700;font-size:24px;opacity:0;transition:opacity .2s;box-shadow:0 6px 16px rgba(17,27,46,.08);white-space:nowrap}
+.demo-stage .say svg{width:28px;height:28px;fill:currentColor}
 .demo-stage .tile{position:absolute;width:150px;height:206px;border-radius:24px;text-align:center;border:3px solid rgba(8,116,93,.4);background:rgba(255,255,255,.35)}
 .demo-stage .tile .in{opacity:.22;filter:grayscale(1)}
 .demo-stage .tile img{width:74px;height:74px;margin-top:22px}
