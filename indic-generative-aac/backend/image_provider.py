@@ -15,7 +15,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(os.environ.get("AASHAY_HOME") or Path(__file__).resolve().parents[2])
 SECRETS = Path(os.environ.get("AAC_SECRETS_DIR") or (ROOT / ".runtime" / "secrets"))
 KEY_FILE = SECRETS / "openai_api_key"
 IMAGES_URL = os.environ.get("OPENAI_IMAGES_URL", "https://api.openai.com/v1/images/generations")

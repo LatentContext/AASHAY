@@ -16,7 +16,7 @@ POST /predict_next      {"context": "", "current_words": ["मुझे"], "lang
   -> {"suggestions": [{"word": "पानी", ...}, ...]}                      languages: hi, mr, gu, en
 
 POST /api/unjumble      {"context": "", "current_words": ["पानी", "चाहिए", "मुझे"], "language": "hi"}
-  -> {"unjumbled": ["मुझे", "पानी", "चाहिए"], "score": -6.5, ...}
+  -> {"status": "suggested", "unjumbled": [the words in sentence order], "sentence": "...", "score": ..., "order": [...]}
 ```
 
 ## Speech

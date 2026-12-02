@@ -52,7 +52,7 @@
 - 🔊 **Local speech:** IndicF5 voices and offline phrases; repeated words replay instantly
 - ♿ **Open access:** tap, switch scanning, dwell and adjustable timing
 - 🔣 **Bliss symbols:** the BCI Authorized Vocabulary, plus added everyday words
-- 🔒 **Private and reproducible:** your own Redis, no analytics; Python client, REST API, Docker
+- 🔒 **Private and reproducible:** your own Redis, no analytics; Python package, REST API, Docker
 
 ## 🧩 Architecture
 
@@ -181,7 +181,8 @@ AASHAY/
 │   ├── scripts/                              # Board and template builders, speech setup, headless page checks
 │   └── tests/                                # Tests that need no server
 ├── aashay/
-│   ├── aashay_lm/              # Dependency-free core: suffix index, KSR harness, word-order search, client, CLI
+│   ├── aashay_lm/              # Dependency-free core: suffix index, KSR harness, word-order search, client, CLI, start command
+│   ├── aashay_app/             # Empty here; the package build puts the server and the page in it
 │   ├── lm_scoring/             # Word scoring with any causal language model
 │   ├── jumble/                 # Word-order data and evaluation
 │   ├── bloom_improve/          # Shortlists, re-ranker training and evaluation
@@ -208,7 +209,22 @@ cd AASHAY
 docker compose up --build          # → http://localhost:8000
 ```
 
-### 💻 Option B: Local, step by step
+### 📦 Option B: pip package
+
+```bash
+python3 -m pip install build
+bash aashay/build_package.sh                                         # Wheel and source archive in dist/
+python3 -m pip install "dist/aashay-0.3.0-py3-none-any.whl[app]"     # The board and the libraries it needs
+aashay start                                                         # → http://127.0.0.1:8000
+```
+
+- 🗄️ **Redis:** `aashay start` launches a private one when `redis-server` is installed. To use your own: `aashay start --redis-url redis://HOST:6379/0`.
+- ⬇️ **First start** downloads the sentence model (about 1 GB) once.
+- 📁 **All data** is kept in `~/.aashay` (`--home DIR` or `AASHAY_HOME` to change it).
+- 🛑 `aashay status` shows whether it runs; `aashay stop` stops it and saves the data.
+- 💡 Without a GPU, add `--extra-index-url https://download.pytorch.org/whl/cpu` to the install for the smaller CPU build of PyTorch.
+
+### 💻 Option C: Local, step by step
 
 **a. Get the code**
 
@@ -247,7 +263,7 @@ python3 indic-generative-aac/backend/run_local.py start      # App + Redis, log 
 python3 indic-generative-aac/backend/run_local.py status     # Health check
 ```
 
-**f. Open** <http://localhost:8000>. You are sent to `/welcome`; create an account on `/signup`. There is no default account.
+**f. Open** <http://localhost:8000>. Without an account you land on the sign-in page; create one on `/signup`. There is no default account.
 
 **g. Stop**
 
@@ -269,6 +285,8 @@ To run the server in the foreground instead: `cd indic-generative-aac/backend &&
 | `AAC_REDIS_URL` | Redis for accounts and personal lists (`redis://127.0.0.1:6380/0`) |
 | `AAC_DEVICE` · `AAC_LLM_DEVICE` · `AAC_TTS_DEVICE` | `cpu` or `cuda`: all models, or the sentence model and speech separately |
 | `AAC_SECRETS_DIR` | Folder for the optional picture-provider key (never shown again) |
+| `AASHAY_HOME` | Folder for the speech cache, personal voices and other state (`aashay start`: `~/.aashay`; otherwise the repository folder) |
+| `AASHAY_REDIS_SERVER` · `AASHAY_APP_DIR` | Path of `redis-server` for `aashay start` · folder that holds `indic-generative-aac/` |
 
 **Prediction**
 
@@ -325,11 +343,11 @@ c = AashayClient("http://localhost:8000")
 c.sign_in("my-username", "my-password")                 # Or AASHAY_USER / AASHAY_PASSWORD
 
 c.predict_next(["मुझे"], "hi")                          # Next words, e.g. ['लगता', 'आशा', 'मैं', 'पानी', ...]
-c.unjumble(["पानी", "चाहिए", "मुझे"], "hi")["words"]    # Word order: ['मुझे', 'पानी', 'चाहिए']
+c.unjumble(["पानी", "चाहिए", "मुझे"], "hi")["words"]    # Word order: the words arranged as a sentence
 c.speak("पानी चाहिए", "hi", path="water.wav")           # Speech; repeats come from the cache
 ```
 
-- 📦 **Install** from the repository with `pip install -e aashay`. **Build** a wheel and a source archive with `bash aashay/build_package.sh` (into `dist/`).
+- 📦 **Install** from the repository with `pip install -e aashay`. **Build** a wheel and a source archive with `bash aashay/build_package.sh` (into `dist/`); the wheel also carries the board, started with `aashay start` (see Option B).
 - 💻 **Command line**, on a model bundle built with `aashay/phone/build_bundle.py`:
 
 ```bash
@@ -433,11 +451,12 @@ The image is CPU only. A GPU needs a CUDA build of PyTorch, which is not part of
 |---|---|
 | `audio_datastore/cache/<sha256>.wav` | Speech clips (bounded; least recently used dropped first) |
 | `.runtime/` | Local Redis, log files and `voice_profiles/<owner>/<id>.wav` (personal voices, file mode 0600) |
+| `~/.aashay/` | With `aashay start`, the same things in one folder: `redis/`, `audio_datastore/`, `.runtime/voice_profiles/`, `server.log`, `server.json` |
 
 ## 🧪 Tests and checks
 
 ```bash
-python3 -I aashay/tests/run_all.py                                # Research core and client, CPU, seconds
+python3 -I aashay/tests/run_all.py                                # Research core, client and start command, CPU, seconds
 python3 -I indic-generative-aac/tests/test_audio_cache_limits.py  # Server audio-cache limits
 python3 -I aashay/tools/make_vocabulary_extra.py --check          # Vocabulary and symbol files agree
 python3 scripts/check_release.py                                  # Secrets, personal paths, oversized files
@@ -453,6 +472,8 @@ Backend tests (`indic-generative-aac/backend/test_*.py`) cover accounts, session
 - 🔑 **401 "Sign in to continue":** the call has no valid session cookie. Sign in again; scripts can use the Python client.
 - 🚦 **429 on sign-in:** more than 20 attempts in 10 minutes. Wait 10 minutes.
 - 🔊 **503 "IndicF5 speech unavailable":** the checkpoint was not found. See `INDICF5_LOCAL_SETUP.md` or set `AAC_INDICF5_CHECKPOINT`.
+- 📦 **`aashay start` reports missing libraries or no Redis:** install the extra (`[app]`), then either install `redis-server` or pass `--redis-url`.
+- ⬇️ **First `aashay start` takes minutes:** the sentence model (about 1 GB) downloads once; `aashay status` and `~/.aashay/server.log` show progress.
 - ⏳ **First word or sentence is slow:** models load on first use. `GET /api/health` shows `tts_ready`; the log is `.runtime/aac-server.log`.
 - 🖥️ **Page looks old after an update:** hard-reload once (`Ctrl+Shift+R`) or clear the site data to renew the offline pack.
 - 🐳 **Docker build fails:** check that the Docker daemon runs and that `download.pytorch.org` is reachable.

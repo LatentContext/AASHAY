@@ -11,7 +11,7 @@ import unicodedata
 import uuid
 from typing import Literal
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(os.environ.get('AASHAY_HOME') or Path(__file__).resolve().parents[2])   # AASHAY_HOME: where an installed package keeps accounts' files (set by `aashay start`)
 sys.path.insert(0, str(ROOT / '.runtime/python'))
 import redis
 from fastapi import APIRouter, Depends, HTTPException, Request, Response

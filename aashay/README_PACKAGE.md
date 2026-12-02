@@ -1,22 +1,36 @@
 # aashay
 
-Dependency-free core of **AASHAY** (Augmentative Alternative System for Indic Languages): a suffix index, the keystroke-saving
-(KSR@5) harness, n-gram word-order search, a command line, and a Python client for a running AASHAY server. It runs on the CPU with
-the Python standard library only (Python 3.10 or newer).
+**An open AAC board for Hindi, Marathi and Gujarati, started with one command.**
 
-The web app, the language-model adapters, the speech engine and the training code are **not** in this package; they live in the
-repository: <https://github.com/LatentContext/AASHAY>
+👆 Choose words → 🔮 Get suggestions → ✅ Check the sentence → 🔊 Speak it
 
-## Install
+## Install and start
 
 ```
-pip install aashay              # command line, suffix index, KSR harness, word-order search, client
-pip install "aashay[ranker]"    # adds numpy, needed only by aashay_lm.stack_predictor (the learned re-ranker)
+pip install "aashay[app]"      # the board and the libraries it needs
+aashay start                   # opens on http://127.0.0.1:8000; create an account on first use
 ```
 
-## Command line
+- 🗄️ **Redis** keeps accounts and personal lists. `aashay start` launches a private one when `redis-server` is installed (Debian or Ubuntu: `sudo apt install redis-server`; macOS: `brew install redis`). To use your own: `aashay start --redis-url redis://HOST:6379/0`.
+- ⬇️ **First start** downloads the sentence model (about 1 GB, from Hugging Face) once.
+- 📁 **One folder** holds all state: `~/.aashay` (change it with `--home DIR` or `AASHAY_HOME`).
+- 🔒 The board listens on this computer only (`--host 127.0.0.1`).
+- 🛑 `aashay status` shows whether it runs; `aashay stop` stops it and saves the data.
+- 🔊 **Speech** needs the IndicF5 checkpoint, which is not in the package. Without it the board works and Speak shows a message.
+- 🧠 The language-model adapters are not in the package. Without them the count models rank the next words.
+- 💡 Smaller install without a GPU: `pip install "aashay[app]" --extra-index-url https://download.pytorch.org/whl/cpu`
 
-The commands work on a model bundle (an `index/` and a `data/` folder, built with `aashay/phone/build_bundle.py` in the repository).
+More options: `aashay start --help`. Source, setup guide and the full README: <https://github.com/LatentContext/AASHAY>
+
+## The core alone
+
+`pip install aashay` (no extras) installs only the dependency-free core: a suffix index, the keystroke-saving (KSR@5) harness, n-gram word-order search, a command line and a Python client. It runs on the CPU with the standard library only (Python 3.10 or newer).
+
+```
+pip install "aashay[ranker]"    # adds numpy, needed only for the learned re-ranker
+```
+
+The commands below work on a model bundle (an `index/` and a `data/` folder, built with `aashay/phone/build_bundle.py` in the repository). `--lang` is one of `en`, `hi`, `mr`, `gu`.
 
 ```
 aashay info     --bundle DIR
@@ -24,10 +38,6 @@ aashay predict  --bundle DIR --lang hi --context "मुझे पानी" --t
 aashay unjumble --bundle DIR --lang en --chips water want I
 aashay ksr      --bundle DIR --lang hi --file messages.txt
 ```
-
-`--lang` is one of `en`, `hi`, `mr`, `gu`.
-
-## Python
 
 ```python
 from aashay_lm.client import AashayClient
@@ -39,4 +49,4 @@ client.predict_next(["मुझे"], language="hi")
 
 ## Licence
 
-CC BY-NC-SA 4.0 (non-commercial, share alike). Third-party components keep their own licences; see `NOTICE.md` in the repository.
+CC BY-NC-SA 4.0 (non-commercial, share alike). The package also carries third-party material under its own licences: Blissymbols (CC BY-SA 4.0, © Blissymbolics Communication International) and fonts. See `NOTICE.md`.

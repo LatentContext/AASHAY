@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,json,os,tempfile,unicodedata
 import numpy as np
 import soundfile as sf
-ROOT=Path(__file__).resolve().parents[2]/'audio_datastore'
+ROOT=Path(os.environ.get('AASHAY_HOME') or Path(__file__).resolve().parents[2])/'audio_datastore'
 CACHE=ROOT/'cache'
 # every word of the board in four languages plus sentences must fit (about 50 KB a clip): 30,000 clips is roughly 1.5 GB; the least recently used are dropped first
 MAX_FILES=int(os.environ.get('AAC_AUDIO_CACHE_MAX','30000'))

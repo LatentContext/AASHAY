@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aashay"
-version = "0.2.0"
-description = "Next-word prediction (KSR@5), n-gram word-order solving and benchmarking for Indic AAC (English, Hindi, Marathi, Gujarati); CPU only, standard library only (numpy for the optional learned re-ranker)"
+version = "0.3.0"
+description = "AASHAY, an open AAC board for Hindi, Marathi and Gujarati that starts with one command, with a dependency-free core for next-word prediction (KSR@5), word ordering and benchmarking"
 readme = "README_PACKAGE.md"
 requires-python = ">=3.10"
 license = "CC-BY-NC-SA-4.0"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "NOTICE.md"]
 keywords = ["aac", "augmentative-alternative-communication", "accessibility", "indic", "hindi", "marathi", "gujarati", "next-word-prediction", "keystroke-savings", "word-order"]
 dependencies = []
 classifiers = [
@@ -20,6 +20,8 @@ classifiers = [
     "Natural Language :: English",
     "Natural Language :: Hindi",
     "Natural Language :: Marathi",
+    "Natural Language :: Gujarati",
+    "Topic :: Communications",
 ]
 
 [project.urls]
@@ -29,6 +31,11 @@ Documentation = "https://github.com/LatentContext/AASHAY#readme"
 Issues = "https://github.com/LatentContext/AASHAY/issues"
 
 [project.optional-dependencies]
+app = [                               # the web board: `aashay start` (it also needs a Redis server, see the README)
+    "fastapi>=0.110", "uvicorn>=0.29", "pydantic>=2", "python-multipart>=0.0.9", "redis>=5",
+    "numpy>=1.26", "scipy>=1.11", "soundfile>=0.12", "torch>=2.4", "transformers>=4.45,<5",
+]
+google = ["google-auth>=2.40,<3"]     # optional Google sign-in
 ranker = ["numpy"]                    # aashay_lm.stack_predictor (the learned re-ranker)
 neural = ["torch", "transformers"]
 
@@ -36,4 +43,7 @@ neural = ["torch", "transformers"]
 aashay = "aashay_lm.cli:main"
 
 [tool.setuptools]
-packages = ["aashay_lm"]
+packages = ["aashay_lm", "aashay_app"]
+
+[tool.setuptools.package-data]
+aashay_app = ["indic-generative-aac/**/*"]    # the server and the page, copied in by build_package.sh
