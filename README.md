@@ -182,8 +182,6 @@ Full steps: [`REPRODUCE.md`](REPRODUCE.md).
 ## ⚠️ Limitations
 
 - 🧪 Research prototype, not a medical device.
-- 🗣️ Hindi, Marathi and Gujarati labels were prepared with machine help and still need review by native speakers and AAC professionals.
-- 🔊 Synthetic speech can mispronounce, so the sentence is always shown before it is spoken.
 
 ## 📄 License
 
