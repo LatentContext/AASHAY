@@ -25,6 +25,7 @@
 **An open AAC board for Hindi, Marathi and Gujarati.**<br>
 👆 Choose words &nbsp;→&nbsp; 🔮 Get suggestions &nbsp;→&nbsp; ✅ Check the sentence &nbsp;→&nbsp; 🔊 Speak it
 
+[![PyPI](https://img.shields.io/pypi/v/aashay-aac?style=flat-square&color=08745D&label=pypi)](https://pypi.org/project/aashay-aac/)
 [![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey?style=flat-square)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Docker](https://img.shields.io/badge/docker-compose-2496ED?style=flat-square&logo=docker&logoColor=white)
@@ -202,29 +203,30 @@ AASHAY/
 - 🌐 A current browser; no Node.js or npm is needed
 - 🎮 Optional: a GPU for faster speech and language-model re-ranking
 
-### 🐳 Option A: Docker
-
-```bash
-git clone https://github.com/LatentContext/AASHAY.git
-cd AASHAY
-docker compose up --build          # → http://localhost:8000
-```
-
-### 📦 Option B: pip package
+### 📦 Option A: pip package
 
 ```bash
 pip install aashay_aac      # The board and every library it needs
 aashay start                # → http://127.0.0.1:8000
 ```
 
-To build the package yourself: `python3 -m pip install build`, then `bash aashay/build_package.sh` (wheel and source archive in `dist/`), then `pip install dist/aashay_aac-0.1.1-py3-none-any.whl`.
-
-
+- 📦 **Package:** [`aashay-aac` on PyPI](https://pypi.org/project/aashay-aac/). `pip install aashay_aac` always installs the newest release; no version number is needed. `aashay_aac` and `aashay-aac` are the same name to pip.
 - 🗄️ **Redis:** `aashay start` launches a private one when `redis-server` is installed. To use your own: `aashay start --redis-url redis://HOST:6379/0`.
 - ⬇️ **First start** downloads the sentence model (about 1 GB) once.
 - 📁 **All data** is kept in `~/.aashay` (`--home DIR` or `AASHAY_HOME` to change it).
 - 🛑 `aashay status` shows whether it runs; `aashay stop` stops it and saves the data.
+- 🔄 **Update:** `pip install --upgrade aashay_aac`.
 - 💡 Without a GPU, add `--extra-index-url https://download.pytorch.org/whl/cpu` to the `pip install` for the smaller CPU build of PyTorch.
+- 🧪 **Research core only** (standard library, no board): `pip install aashay_aac --no-deps`.
+- 🔧 **Build it yourself:** `python3 -m pip install build`, then `bash aashay/build_package.sh` (wheel and source archive in `dist/`), then `pip install dist/aashay_aac-0.1.1-py3-none-any.whl`.
+
+### 🐳 Option B: Docker
+
+```bash
+git clone https://github.com/LatentContext/AASHAY.git
+cd AASHAY
+docker compose up --build          # → http://localhost:8000
+```
 
 ### 💻 Option C: Local, step by step
 
@@ -338,7 +340,7 @@ More: [`docs/ACCOUNTS.md`](docs/ACCOUNTS.md).
 ## 🐍 Python API and command line
 
 ```python
-# pip install -e aashay        (standard library only)
+# pip install aashay_aac --no-deps     (the client needs the standard library only)
 from aashay_lm.client import AashayClient
 
 c = AashayClient("http://localhost:8000")
@@ -349,7 +351,7 @@ c.unjumble(["पानी", "चाहिए", "मुझे"], "hi")["words"]  
 c.speak("पानी चाहिए", "hi", path="water.wav")           # Speech; repeats come from the cache
 ```
 
-- 📦 **Install** from the repository with `pip install -e aashay`. **Build** a wheel and a source archive with `bash aashay/build_package.sh` (into `dist/`); the wheel also carries the board, started with `aashay start` (see Option B).
+- 📦 **Install** from PyPI with `pip install aashay_aac` (see Option A). To work on the code, use `pip install -e aashay` from a clone.
 - 💻 **Command line**, on a model bundle built with `aashay/phone/build_bundle.py`:
 
 ```bash
@@ -474,7 +476,8 @@ Backend tests (`indic-generative-aac/backend/test_*.py`) cover accounts, session
 - 🔑 **401 "Sign in to continue":** the call has no valid session cookie. Sign in again; scripts can use the Python client.
 - 🚦 **429 on sign-in:** more than 20 attempts in 10 minutes. Wait 10 minutes.
 - 🔊 **503 "IndicF5 speech unavailable":** the checkpoint was not found. See `INDICF5_LOCAL_SETUP.md` or set `AAC_INDICF5_CHECKPOINT`.
-- 📦 **`aashay start` reports missing libraries or no Redis:** install the extra (`[app]`), then either install `redis-server` or pass `--redis-url`.
+- 📦 **`aashay start` reports missing libraries:** run `pip install --upgrade aashay_aac` (a `--no-deps` install leaves them out).
+- 🗄️ **`aashay start` finds no Redis:** install `redis-server`, or pass `--redis-url`.
 - ⬇️ **First `aashay start` takes minutes:** the sentence model (about 1 GB) downloads once; `aashay status` and `~/.aashay/server.log` show progress.
 - ⏳ **First word or sentence is slow:** models load on first use. `GET /api/health` shows `tts_ready`; the log is `.runtime/aac-server.log`.
 - 🖥️ **Page looks old after an update:** hard-reload once (`Ctrl+Shift+R`) or clear the site data to renew the offline pack.
