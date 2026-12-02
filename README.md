@@ -212,17 +212,18 @@ docker compose up --build          # → http://localhost:8000
 ### 📦 Option B: pip package
 
 ```bash
-python3 -m pip install build
-bash aashay/build_package.sh                                         # Wheel and source archive in dist/
-python3 -m pip install "dist/aashay-0.3.0-py3-none-any.whl[app]"     # The board and the libraries it needs
-aashay start                                                         # → http://127.0.0.1:8000
+pip install "aashay_aac[app]"      # The board and the libraries it needs
+aashay start                       # → http://127.0.0.1:8000
 ```
+
+To build the package yourself: `python3 -m pip install build`, then `bash aashay/build_package.sh` (wheel and source archive in `dist/`), then `pip install "dist/aashay_aac-0.3.0-py3-none-any.whl[app]"`.
+
 
 - 🗄️ **Redis:** `aashay start` launches a private one when `redis-server` is installed. To use your own: `aashay start --redis-url redis://HOST:6379/0`.
 - ⬇️ **First start** downloads the sentence model (about 1 GB) once.
 - 📁 **All data** is kept in `~/.aashay` (`--home DIR` or `AASHAY_HOME` to change it).
 - 🛑 `aashay status` shows whether it runs; `aashay stop` stops it and saves the data.
-- 💡 Without a GPU, add `--extra-index-url https://download.pytorch.org/whl/cpu` to the install for the smaller CPU build of PyTorch.
+- 💡 Without a GPU, add `--extra-index-url https://download.pytorch.org/whl/cpu` to the `pip install` for the smaller CPU build of PyTorch.
 
 ### 💻 Option C: Local, step by step
 

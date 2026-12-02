@@ -3,7 +3,7 @@
    aashay predict  --bundle DIR --lang hi --context "मुझे पानी" [--prefix च] [--top 5]
    aashay unjumble --bundle DIR --lang en --chips water want I [--beam 32] [--keep-delta 1.0]
    aashay ksr      --bundle DIR --lang hi --file messages.txt [--limit N]       (one normalised message per line)
-   aashay start | status | stop     the AASHAY board from an installed package (pip install "aashay[app]"; see aashay_lm/serve.py)"""
+   aashay start | status | stop     the AASHAY board from an installed package (pip install "aashay_aac[app]"; see aashay_lm/serve.py)"""
 import argparse, json, sys
 from . import __version__
 from .bundle import Bundle

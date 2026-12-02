@@ -110,7 +110,7 @@ def test_start_names_missing_libraries():
                                                                     redis_port=6380, foreground=False, open=False, wait=0))
     finally:
         serve.missing_modules = real
-    assert code == 2 and 'pip install "aashay[app]"' in err and "fastapi, torch" in err
+    assert code == 2 and 'pip install "aashay_aac[app]"' in err and "fastapi, torch" in err
 
 
 def test_status_and_stop_when_nothing_runs():

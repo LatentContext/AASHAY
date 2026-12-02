@@ -1,4 +1,4 @@
-# aashay
+# aashay_aac
 
 **An open AAC board for Hindi, Marathi and Gujarati, started with one command.**
 
@@ -7,7 +7,7 @@
 ## Install and start
 
 ```
-pip install "aashay[app]"      # the board and the libraries it needs
+pip install "aashay_aac[app]"      # the board and the libraries it needs
 aashay start                   # opens on http://127.0.0.1:8000; create an account on first use
 ```
 
@@ -18,16 +18,16 @@ aashay start                   # opens on http://127.0.0.1:8000; create an accou
 - 🛑 `aashay status` shows whether it runs; `aashay stop` stops it and saves the data.
 - 🔊 **Speech** needs the IndicF5 checkpoint, which is not in the package. Without it the board works and Speak shows a message.
 - 🧠 The language-model adapters are not in the package. Without them the count models rank the next words.
-- 💡 Smaller install without a GPU: `pip install "aashay[app]" --extra-index-url https://download.pytorch.org/whl/cpu`
+- 💡 Smaller install without a GPU: `pip install "aashay_aac[app]" --extra-index-url https://download.pytorch.org/whl/cpu`
 
-More options: `aashay start --help`. Source, setup guide and the full README: <https://github.com/LatentContext/AASHAY>
+More options: `aashay start --help`. The command is `aashay`. Source, setup guide and the full README: <https://github.com/LatentContext/AASHAY>
 
 ## The core alone
 
-`pip install aashay` (no extras) installs only the dependency-free core: a suffix index, the keystroke-saving (KSR@5) harness, n-gram word-order search, a command line and a Python client. It runs on the CPU with the standard library only (Python 3.10 or newer).
+`pip install aashay_aac` (no extras) installs only the dependency-free core: a suffix index, the keystroke-saving (KSR@5) harness, n-gram word-order search, a command line and a Python client. It runs on the CPU with the standard library only (Python 3.10 or newer).
 
 ```
-pip install "aashay[ranker]"    # adds numpy, needed only for the learned re-ranker
+pip install "aashay_aac[ranker]"    # adds numpy, needed only for the learned re-ranker
 ```
 
 The commands below work on a model bundle (an `index/` and a `data/` folder, built with `aashay/phone/build_bundle.py` in the repository). `--lang` is one of `en`, `hi`, `mr`, `gu`.
