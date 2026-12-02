@@ -1,0 +1,92 @@
+/* Sign-in, sign-up and welcome pages, "pro" interface (2026-12-01). Every rule needs html[data-ui="pro"]; Classic gives the old pages back. */
+
+/* the animated mark (brand/aashay-loader-v2.gif, loops without end) replaces the still marks; brand-anim.js shows the still one only for "reduce motion" */
+.brand-anim { display: none; }
+html[data-ui="pro"] .brand-anim { display: block; width: var(--logo, 40px); height: var(--logo, 40px); box-sizing: border-box; padding: 0; border-radius: 12px; background: none; }
+html[data-ui="pro"] .brand-anim-host > .brand-mark, html[data-ui="pro"] .brand-anim-host .brand-mark { display: none !important; }
+html[data-ui="pro"] .auth-mark.brand-anim-host { width: auto; height: auto; background: none; border: 0; box-shadow: none; padding: 0; display: inline-flex; align-items: center; }
+html[data-ui="pro"] .auth-mark .brand-anim { --logo: 48px; }
+html[data-ui="pro"] .footer-brand .brand-anim { --logo: 36px; }
+
+/* sign-in and sign-up never scroll: the page is exactly one screen; auth-fit.js scales the whole composition if the screen is too small */
+html[data-ui="pro"]:has(body[data-mode]) { height: 100%; overflow: hidden !important; }
+html[data-ui="pro"] body[data-mode] {
+  height: 100dvh !important; min-height: 0 !important; overflow: hidden !important; padding: 12px 20px !important;
+  display: grid !important; place-items: center !important;
+}
+html[data-ui="pro"] body[data-mode] .auth-layout {
+  height: auto !important; min-height: 0 !important; max-height: none !important; margin: 0 !important;
+  grid-template-rows: none !important; align-items: center !important; transform-origin: center center;
+}
+html[data-ui="pro"] body[data-mode] .auth-intro { align-self: center !important; gap: 24px !important; }
+@media (max-height: 760px) {
+  html[data-ui="pro"] body[data-mode] .card { padding: 20px 24px !important; }
+  html[data-ui="pro"] body[data-mode] .auth-visual .expression-scene { height: 300px !important; }
+  html[data-ui="pro"] body[data-mode] .auth-visual h2 { font-size: 34px !important; margin-bottom: 12px !important; }
+}
+@media (max-height: 640px) {
+  html[data-ui="pro"] body[data-mode] .auth-visual { display: none !important; }
+  html[data-ui="pro"] body[data-mode] .auth-layout { grid-template-columns: minmax(0, 440px) !important; justify-content: center; }
+}
+
+/* a compact form card: fields keep a 44 px tap height; the status line takes no room until it has a message */
+html[data-ui="pro"] body[data-mode] .card { padding: 22px 28px !important; }
+html[data-ui="pro"] body[data-mode] .card p.error:empty { display: none !important; }
+html[data-ui="pro"] body[data-mode] .card h1 { font-size: 28px !important; margin-bottom: 4px !important; }
+html[data-ui="pro"] body[data-mode] .card > p { margin: 4px 0 8px !important; }
+html[data-ui="pro"] body[data-mode] .card form { margin-top: 8px !important; }
+html[data-ui="pro"] body[data-mode] .card label { margin: 8px 0 3px !important; }
+html[data-ui="pro"] body[data-mode] .card input { min-height: 44px !important; padding-top: 6px !important; padding-bottom: 6px !important; }
+html[data-ui="pro"] body[data-mode] .card form button[type="submit"], html[data-ui="pro"] body[data-mode] .card button.google { min-height: 44px !important; margin-top: 10px !important; }
+html[data-ui="pro"] body[data-mode] .card small { margin-top: 3px !important; }
+
+/* shorter windows: drop the optional lines first so the page stays at 100 % scale; auth-fit.js scales only when even this does not fit */
+@media (max-height: 700px) {
+  html[data-ui="pro"] body[data-mode] .card > p.brand, html[data-ui="pro"] body[data-mode] .card > h1 + p, html[data-ui="pro"] body[data-mode] .card > small { display: none !important; }
+  html[data-ui="pro"] body[data-mode] .card { padding: 18px 24px !important; }
+  html[data-ui="pro"] body[data-mode] .auth-layout { gap: 8px 40px !important; }
+  html[data-ui="pro"] body[data-mode] .auth-intro { padding: 0 !important; gap: 12px !important; }
+}
+@media (max-height: 620px) {
+  html[data-ui="pro"] body[data-mode] .auth-mark .brand-anim { --logo: 36px; }
+  html[data-ui="pro"] body[data-mode] .card label { margin-top: 6px !important; }
+  html[data-ui="pro"] body[data-mode] .card form small { display: none !important; }
+}
+@media (max-height: 540px) {
+  html[data-ui="pro"] body[data-mode] .card form small { display: none !important; }
+  html[data-ui="pro"] body[data-mode] .card { padding: 14px 20px !important; }
+  html[data-ui="pro"] body[data-mode] .card h1 { font-size: 24px !important; }
+}
+
+/* header row of sign-in and sign-up: logo on the left, "Back to home" as a pill and the theme toggle together on the right */
+.bh-icon { display: none; }
+html[data-ui="pro"] body[data-mode] .auth-intro {
+  grid-column: 1 / -1; display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
+  align-items: center !important; justify-content: flex-start !important; gap: 10px !important; width: 100%; padding: 0 !important;
+}
+html[data-ui="pro"] body[data-mode] .auth-intro .auth-brand { margin-right: auto; min-width: 0; }
+html[data-ui="pro"] body[data-mode] .auth-intro .back-home {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px 0 12px; border-radius: 999px;
+  background: var(--surface, #fff); border: 1px solid var(--line, #d8e8e5); color: var(--violet, #08745d);
+  font: 650 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif; white-space: nowrap; text-decoration: none;
+  transition: background .15s ease, border-color .15s ease;
+}
+html[data-ui="pro"] body[data-mode] .auth-intro .back-home:hover, html[data-ui="pro"] body[data-mode] .auth-intro .back-home:focus-visible { background: var(--violet-soft, #e6f4f0); border-color: var(--violet, #08745d); }
+html[data-ui="pro"] body[data-mode] .auth-intro .back-home .bh-arrow { display: none; }
+html[data-ui="pro"] body[data-mode] .auth-intro .back-home .bh-icon { display: block; flex: 0 0 auto; }
+html[data-ui="pro"] body[data-mode] .auth-intro .theme-picker { position: static !important; margin: 0 !important; flex: 0 0 auto; }
+@media (max-width: 380px) {
+  html[data-ui="pro"] body[data-mode] .auth-intro .auth-brand > span:last-child { display: none; }
+  html[data-ui="pro"] body[data-mode] .auth-intro .back-home { padding: 0 14px 0 8px; }
+}
+
+/* welcome header: the animated mark and the full word AASHAY (the old picture lockup spelled the name as mark + "ASHAY") */
+.logo-word { display: none; }
+html[data-ui="pro"] .site-header .logo { gap: 12px; }
+html[data-ui="pro"] .site-header .logo .brand-anim { --logo: 44px; }
+html[data-ui="pro"] .site-header .logo .logo-word { display: inline; font-weight: 800; font-size: 24px; line-height: 1; letter-spacing: .02em; color: var(--ink, #111b2e); }
+html[data-ui="pro"] .site-header .brand-lockup, html[data-ui="pro"] .site-header .logo-compact { display: none !important; }
+html[data-ui="pro"] .mini-mark.brand-anim-host .brand-anim { --logo: 22px; border-radius: 6px; }
+html[data-ui="pro"] .mini-mark.brand-anim-host { display: inline-flex; align-items: center; }
+@media (max-width: 480px) { html[data-ui="pro"] .site-header .logo .logo-word { font-size: 20px; } html[data-ui="pro"] .site-header .logo .brand-anim { --logo: 38px; } }
+

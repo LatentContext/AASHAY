@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title description">
+<title id="title">AASHAY</title>
+<desc id="description">A monogram with an AAC concept tile and a verification check as the crossbar.</desc>
+<path fill="#FBFCFE" d="M18.7 84.4 47.7 27.6C51.9 19.3 57.5 16.6 63.3 16.6C69.5 16.6 75.6 20.3 79 27.6L112.5 97.5C114.7 102.1 112.5 106 107.3 106H98.7C95.2 106 92.8 104.2 91.1 100.4L65.6 46.8C64.4 44.2 61.5 44.1 60.1 46.8L35.9 94.1C33.7 88.3 29.8 86.3 23.9 86.3H19.8C18.7 86.3 18.2 85.4 18.7 84.4Z"/>
+<rect x="12.4" y="88.7" width="17.3" height="17.3" rx="4" fill="#4EE2B6"/>
+<path d="M48 65 59 76 81 55" fill="none" stroke="#4EE2B6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

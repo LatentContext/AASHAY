@@ -1,0 +1,10 @@
+/* additions for the static project site (GitHub Pages) */
+.wl-code{margin:1.4rem 0 1rem;max-width:34rem}
+.wl-code pre{margin:0;padding:1.1rem 1.3rem;border-radius:14px;background:#111b2e;color:#e9f3f0;overflow-x:auto;font:500 1.02rem/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;box-shadow:0 10px 30px rgba(17,27,46,.18)}
+.wl-code .wl-prompt{color:#59d3b0;margin-right:.7rem;user-select:none}
+.wl-notes{margin:1.2rem 0 0;padding-left:1.2rem;max-width:44rem;line-height:1.65;opacity:.9}
+.wl-notes li{margin:.3rem 0}
+.wl-notes code{padding:.1rem .4rem;border-radius:6px;background:rgba(8,116,93,.12);font-size:.92em}
+.wl-links{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0 0}
+.wl-links a{padding:.5rem 1rem;border:1px solid rgba(8,116,93,.35);border-radius:999px;text-decoration:none;font-weight:600}
+.wl-links a:hover,.wl-links a:focus-visible{background:rgba(8,116,93,.12)}

@@ -1,0 +1,244 @@
+/* ==========================================================================
+   AASHAY BRAND THEME v2  (docs/brand-guidelines.md, assets/brand/aashay-theme.css)
+   Loaded LAST on every page. Ink navy #111B2E, Jade #08745D, Mint #4EE2B6.
+   The kit's --aac-* tokens are defined here and mapped onto the app's design tokens (studio-theme.css),
+   so every screen follows the brand in light and dark mode (html.dark or data-theme="dark").
+   ========================================================================== */
+
+/* 1. FONTS: Noto Sans, Noto Sans Devanagari, Noto Sans Gujarati (bundled subsets, SIL OFL, see assets/fonts/LICENSE-NOTO.txt) */
+@font-face{font-family:"AASHAY Noto Sans";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/noto-sans-400.woff2) format("woff2")}
+@font-face{font-family:"AASHAY Noto Sans";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/noto-sans-700.woff2) format("woff2")}
+@font-face{font-family:"AASHAY Noto Sans Devanagari";font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CFF,U+200C-200D,U+20B9,U+25CC,U+A830-A839;src:url(fonts/noto-sans-devanagari-400.woff2) format("woff2")}
+@font-face{font-family:"AASHAY Noto Sans Devanagari";font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CFF,U+200C-200D,U+20B9,U+25CC,U+A830-A839;src:url(fonts/noto-sans-devanagari-700.woff2) format("woff2")}
+@font-face{font-family:"AASHAY Noto Sans Gujarati";font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC;src:url(fonts/noto-sans-gujarati-400.woff2) format("woff2")}
+@font-face{font-family:"AASHAY Noto Sans Gujarati";font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC;src:url(fonts/noto-sans-gujarati-700.woff2) format("woff2")}
+
+/* 2. TOKENS ---------------------------------------------------------------- */
+:root{
+  color-scheme:light;
+  --aac-brand-ink:#111b2e; --aac-brand-jade:#08745d; --aac-brand-mint:#4ee2b6;
+  --aac-background:#f6faf9; --aac-surface:#ffffff; --aac-text:#111b2e; --aac-muted:#41536a;
+  --aac-action:#08745d; --aac-on-action:#ffffff; --aac-selected:#e0f7ef;
+  --aac-negation:#9a431e; --aac-negation-surface:#fff0e4;
+  --aac-border:#718396; --aac-divider:#d5e1df; --aac-focus:var(--aac-action);
+  --aac-font:"AASHAY Noto Sans","AASHAY Noto Sans Devanagari","AASHAY Noto Sans Gujarati","Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --aac-target:48px;
+  /* the app's tokens, mapped to the brand */
+  --paper:var(--aac-background); --surface:var(--aac-surface); --subtle:#eef6f4; --line:var(--aac-divider); --line-strong:#7f91a5;
+  --ink:var(--aac-text); --muted:var(--aac-muted);
+  --violet:var(--aac-action); --violet-press:#065a48; --violet-soft:var(--aac-selected); --violet-on:var(--aac-on-action);
+  --peach:#d9843f; --peach-soft:var(--aac-negation-surface); --sage:#3f9c86; --sage-soft:#e0f7ef;
+  --danger:#b3261e; --danger-soft:#fbe9e7;
+  --edge-violet:#08745d; --edge-sage:#3f9c86; --edge-peach:#2f9e8f; --edge-sky:#3b82b6; --edge-rose:#08745d;
+  --wc-neg:var(--aac-negation);
+  --radius-s:10px; --radius-m:14px; --radius-l:20px;
+  --shadow-s:0 1px 2px #111b2e0d,0 4px 14px #111b2e0a; --shadow-m:0 1px 2px #111b2e0d,0 18px 44px #111b2e12;
+}
+html.dark,:root[data-theme=dark]{
+  color-scheme:dark;
+  --aac-background:#0e1727; --aac-surface:#18263b; --aac-text:#fbfcfe; --aac-muted:#c9d6e3;
+  --aac-action:#4ee2b6; --aac-on-action:#111b2e; --aac-selected:#173d36;
+  --aac-negation:#ffd2b0; --aac-negation-surface:#462b20; --aac-divider:#34465c; --aac-border:#8da0b5;
+  --subtle:#1f3047; --line-strong:#5b708a; --edge-violet:#4ee2b6; --edge-sage:#86e0c7; --edge-peach:#4ee2b6; --edge-sky:#6db3e8; --edge-rose:#4ee2b6; --violet-press:#36c9a0; --peach-soft:#462b20; --sage-soft:#173d36; --danger-soft:#4a2320;
+  --shadow-s:none; --shadow-m:0 18px 44px #00000052;
+}
+
+/* 3. BASE ------------------------------------------------------------------ */
+body,.aac-app,.aac-shell{font-family:var(--aac-font)!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background:var(--paper)!important;color:var(--ink)}
+h1,h2,h3{letter-spacing:-.01em}
+::selection{background:var(--aac-selected);color:var(--aac-text)}
+:where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--aac-focus);outline-offset:3px}
+meta[name=theme-color]{color:#111b2e}
+
+/* 4. BRAND MARK AND HEADER ------------------------------------------------- */
+.brand-mark{display:block;width:36px;height:36px;flex:none}
+.brand-mark-dark{display:none}
+html.dark .brand-mark-light,:root[data-theme=dark] .brand-mark-light{display:none}
+html.dark .brand-mark-dark,:root[data-theme=dark] .brand-mark-dark{display:block}
+.brand-lockup{display:block;height:44px;width:auto;max-width:100%}
+.brand-lockup-dark{display:none}
+html.dark .brand-lockup-light,:root[data-theme=dark] .brand-lockup-light{display:none}
+html.dark .brand-lockup-dark,:root[data-theme=dark] .brand-lockup-dark{display:block}
+.aac-app header,.glass-nav{background:color-mix(in srgb,var(--surface) 94%,transparent)!important;border-bottom:1px solid var(--line)!important;box-shadow:0 1px 0 color-mix(in srgb,var(--aac-brand-mint) 18%,transparent)}
+.aac-app .app-logo{background:transparent!important;box-shadow:none!important;width:auto;height:auto;border-radius:0;padding:0}
+.app-brand{gap:10px}
+.app-brand-name{font-weight:800!important;letter-spacing:.02em!important;color:var(--ink)!important;font-size:clamp(16px,2.4vw,21px)!important}
+.dark .app-brand-name{color:var(--ink)!important}
+.live-clock{border-left:2px solid var(--aac-brand-mint)!important}
+.aac-app header .header-controls>button,.aac-app header .language-select,.aac-app header .account-dropdown summary,.connection-trigger{border-radius:12px!important;border-color:var(--line-strong)!important;font-weight:600}
+.aac-app header .header-controls>button:hover,.aac-app header .language-select:hover,.aac-app header .account-dropdown summary:hover{border-color:var(--aac-action)!important}
+
+/* 5. ACTIONS: Speak is jade (mint in dark) with the brand's on-colour ----- */
+.aac-app button.primary-action,.aac-app button.primary-action:hover{background:var(--aac-action)!important;color:var(--aac-on-action)!important;border-color:var(--aac-action)!important;border-radius:12px!important;
+  box-shadow:0 1px 2px #111b2e22,0 8px 18px color-mix(in srgb,var(--aac-action) 26%,transparent)!important;font-weight:700;letter-spacing:.01em}
+.aac-app button.primary-action:hover{filter:brightness(1.06)}
+.aac-app button.primary-action:active{transform:translateY(1px);box-shadow:0 1px 2px #111b2e22!important}
+.aac-app button.primary-action:disabled{opacity:.5;box-shadow:none!important}
+.aac-app .support-btn{border-radius:12px!important;border:1px solid var(--line-strong)!important;font-weight:600}
+.aac-app .support-btn[data-tone=stop]{color:var(--aac-negation)!important;border-color:var(--aac-negation)!important}
+
+/* 6. SURFACES -------------------------------------------------------------- */
+.aac-app .composer-panel,.aac-app .intended-panel,.aac-app #symbolBoard,.aac-app .core-panel{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:var(--radius-l)!important;box-shadow:var(--shadow-m)!important}
+.aac-app .composer-panel{border-width:1px!important}
+.aac-app .sentence-strip{background:var(--subtle)!important;border:1px solid var(--line)!important;border-radius:14px!important}
+.aac-app .sentence-strip:focus-within{border-color:var(--aac-action)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--aac-action) 22%,transparent)}
+.aac-app .intended-message{background:var(--aac-selected)!important;border:1px solid color-mix(in srgb,var(--aac-action) 45%,transparent)!important;color:var(--ink)!important;border-radius:14px!important}
+.aac-app .quick-express{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:var(--radius-l)!important;box-shadow:var(--shadow-s)}
+
+/* 7. WORD GRID: category tabs use the brand's selected state; tiles stay colour-coded by word type ---- */
+.category-tabs button{border-radius:12px!important;font-weight:700;border:1px solid var(--line-strong)!important;background:var(--surface)!important;color:var(--ink)!important}
+.category-tabs button[aria-pressed="true"]{background:var(--aac-action)!important;border-color:var(--aac-action)!important;color:var(--aac-on-action)!important;box-shadow:0 6px 14px color-mix(in srgb,var(--aac-action) 28%,transparent)}
+.category-tabs button[aria-pressed="true"] .category-label{color:var(--aac-on-action)!important}
+.symbol-grid .symbol-card{background:var(--surface)!important;border-radius:14px!important;box-shadow:0 1px 2px #111b2e0d;transition:transform var(--t-fast,160ms) var(--ease,ease),box-shadow var(--t-fast,160ms) var(--ease,ease)}
+.symbol-grid .symbol-card:hover{box-shadow:0 8px 20px #111b2e18}
+.symbol-grid .symbol-card:active{transform:scale(.97)}
+.symbol-card .card-label{font-weight:700;color:var(--ink)}
+/* negation (No, Not, Stop...) carries the brand's negation colours so a refusal is never mistaken for a choice */
+.symbol-card[data-wc="neg"]{background:var(--aac-negation-surface)!important;border-color:var(--aac-negation)!important}
+.symbol-card[data-wc="neg"] .card-label{color:var(--aac-negation)}
+[data-wc="neg"]::before{background:var(--aac-negation)!important}
+.aac-control[aria-pressed="true"]{border-color:var(--aac-action);background-color:var(--aac-selected);color:var(--aac-action)}
+
+/* 8. BOOT SPLASH AND LOADING STATUS (brand loader, 2.4 s loop; the still image when motion is reduced) ---- */
+.aac-boot{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;background:var(--aac-background);color:var(--aac-muted);font-family:var(--aac-font)}
+.aac-boot img{display:block;width:96px;height:96px}
+.aac-boot strong{display:block;font-size:22px;letter-spacing:.06em;color:var(--aac-text)}
+.aac-boot span{font-size:15px}
+.aac-loading-status{display:flex;align-items:center;gap:.5rem;color:var(--aac-muted)}
+.aac-loading-status img{display:block;width:64px;height:64px}
+#speech-status:not(:empty)::before{content:"";display:inline-block;width:22px;height:22px;margin-right:8px;vertical-align:-6px;background:url(brand/aashay-loader-v2.gif) center/contain no-repeat}
+@media (prefers-reduced-motion:reduce){#speech-status:not(:empty)::before{background-image:url(brand/aashay-loader-still-v2.png)}}
+html[data-motion=off] #speech-status:not(:empty)::before{background-image:url(brand/aashay-loader-still-v2.png)}
+
+/* 9. DECORATION: calmer, brand-coloured background orbs ------------------- */
+.live-orb{opacity:.35}
+.live-orb-purple{background:radial-gradient(circle,#4ee2b633,transparent 65%)!important}
+.live-orb-sage{background:radial-gradient(circle,#08745d26,transparent 65%)!important}
+.live-ring{border-color:#08745d1f!important}
+.live-spark{color:var(--aac-brand-mint)!important}
+
+/* 10. PUBLIC PAGES (welcome, sign in, create account) ------------------------ */
+.auth-mark,.mini-mark,.logo-mark{background:transparent!important;box-shadow:none!important;padding:0!important;width:auto!important;height:auto!important;border-radius:0!important;display:inline-flex}
+.auth-mark img{width:42px;height:42px}.mini-mark img{width:22px;height:22px}
+.auth-brand span:last-child,.footer-brand span{font-weight:800;letter-spacing:.02em}
+.site-header .logo{display:flex;align-items:center}
+.site-nav{display:flex;align-items:center;gap:6px}
+.site-nav a{padding:10px 14px;border-radius:10px;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;transition:background-color var(--t-fast,160ms) ease,color var(--t-fast,160ms) ease}
+.site-nav a:hover{background:var(--aac-selected);color:var(--aac-action)}
+.site-nav .nav-signin{border:1px solid var(--line-strong)}
+.site-nav .nav-cta{background:var(--aac-action);color:var(--aac-on-action);margin-left:4px;box-shadow:0 6px 16px color-mix(in srgb,var(--aac-action) 24%,transparent)}
+.site-nav .nav-cta:hover{background:var(--aac-action);color:var(--aac-on-action);filter:brightness(1.06)}
+.hero-actions .primary-cta,.auth-submit{background:var(--aac-action)!important;color:var(--aac-on-action)!important;border-radius:12px!important;box-shadow:0 1px 2px #111b2e22,0 10px 22px color-mix(in srgb,var(--aac-action) 26%,transparent)!important}
+.hero-actions .secondary-cta{font-weight:700;color:var(--ink)}
+
+.wl-wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.wl-section{position:relative;z-index:1;padding:92px 0 8px}
+.wl-kicker{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--aac-action)}
+.wl-section h2,.wl-cta h2{margin:0 0 14px;font-size:clamp(28px,3.4vw,42px);line-height:1.15;font-weight:800;letter-spacing:-.015em;color:var(--ink);max-width:26ch}
+.wl-lead{margin:0;font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:60ch}
+.wl-steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:step}
+.wl-steps li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px 28px 32px;box-shadow:var(--shadow-m)}
+.wl-steps li::before{counter-increment:step;content:"0" counter(step);position:absolute;right:22px;top:20px;font-weight:800;font-size:15px;letter-spacing:.08em;color:color-mix(in srgb,var(--aac-action) 55%,transparent)}
+.wl-steps img{display:block;width:96px;height:96px;margin:0 0 18px;border-radius:24px;box-shadow:0 10px 26px #111b2e26}
+.wl-steps h3{margin:0 0 8px;font-size:22px;font-weight:800;color:var(--ink)}
+.wl-steps p{margin:0;font-size:16px;line-height:1.6;color:var(--muted)}
+.wl-banner{position:relative;z-index:1;padding:64px 0 0}
+.brand-hero{display:block;width:100%;height:auto;border-radius:28px;border:1px solid var(--line);box-shadow:var(--shadow-m)}
+.brand-hero-dark{display:none}
+html.dark .brand-hero-light,:root[data-theme=dark] .brand-hero-light{display:none}
+html.dark .brand-hero-dark,:root[data-theme=dark] .brand-hero-dark{display:block}
+.wl-features{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.wl-features li{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 24px 28px;box-shadow:var(--shadow-s);transition:transform var(--t-enter,280ms) var(--ease,ease),box-shadow var(--t-enter,280ms) var(--ease,ease),border-color var(--t-fast,160ms) ease}
+.wl-features li:hover{transform:translateY(-3px);box-shadow:var(--shadow-m);border-color:color-mix(in srgb,var(--aac-action) 45%,var(--line))}
+.wl-features svg{display:block;width:38px;height:38px;margin-bottom:16px;padding:8px;box-sizing:content-box;border-radius:14px;background:var(--aac-selected);fill:none;stroke:var(--aac-action);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wl-features h3{margin:0 0 8px;font-size:19px;font-weight:800;color:var(--ink)}
+.wl-features p{margin:0;font-size:15.5px;line-height:1.6;color:var(--muted)}
+.wl-lang-row{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 0}
+.wl-lang-row span{padding:14px 26px;border-radius:16px;background:var(--surface);border:1px solid var(--line-strong);font-size:clamp(20px,2.4vw,28px);font-weight:700;color:var(--ink);box-shadow:var(--shadow-s)}
+.wl-lang-row span:first-child{background:var(--aac-selected);border-color:var(--aac-action);color:var(--aac-action)}
+.wl-cta{position:relative;z-index:1;margin:88px 0 8px}
+.wl-cta .wl-wrap{max-width:1116px;padding:60px 40px;text-align:center;border-radius:30px;color:#fbfcfe;background:radial-gradient(1200px 380px at 85% -20%,#1f4a47 0%,transparent 60%),#111b2e;box-shadow:var(--shadow-m)}
+.wl-cta h2{color:#fbfcfe;max-width:none;margin-inline:auto}
+.wl-cta p{margin:0 0 26px;font-size:18px;color:#c9d6e3}
+.wl-cta-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
+.wl-cta .primary-cta{background:#4ee2b6!important;color:#111b2e!important;box-shadow:0 10px 24px #4ee2b633!important}
+.wl-cta .secondary-cta{color:#fbfcfe;font-weight:700}
+.wl-footer{max-width:1180px!important;margin:64px auto 0!important;padding:32px!important;display:grid!important;grid-template-columns:1fr auto;gap:12px 28px;align-items:center;border-top:1px solid var(--line);font-size:14px!important;color:var(--muted)}
+.wl-footer-brand p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.wl-footer .footer-brand{display:inline-flex;align-items:center;gap:10px;font-size:19px;color:var(--ink)}
+.wl-footer .footer-brand img{width:30px;height:30px}
+.wl-credit{grid-column:1/-1;margin:0;font-size:12.5px;color:var(--muted)}
+.wl-footer #motion-toggle{justify-self:end;font-size:13px!important}
+@media (max-width:900px){.wl-section{padding-top:64px}.wl-steps,.wl-features{grid-template-columns:1fr 1fr}.wl-wrap{padding:0 22px}.site-nav a:not(.nav-cta):not(.nav-signin){display:none}.wl-cta .wl-wrap{padding:44px 24px;border-radius:24px}}
+@media (max-width:620px){.wl-steps,.wl-features{grid-template-columns:1fr}.site-nav .nav-signin{display:none}.brand-lockup{height:34px}.wl-footer{grid-template-columns:1fr;padding:24px 20px!important}.wl-footer #motion-toggle{justify-self:start}.wl-lang-row span{padding:10px 18px}}
+@media (min-width:901px){.wl-steps li:not(:last-child)::after{content:"";position:absolute;right:-22px;top:78px;width:22px;height:2px;background:linear-gradient(90deg,var(--aac-brand-mint),transparent)}}
+
+/* the welcome page is a normal scrolling page (welcome.css locked it to one screen before the new sections) */
+html:has(body.welcome-page){height:auto!important;overflow:visible!important;overflow-x:clip!important;scroll-behavior:smooth}
+body.welcome-page{height:auto!important;min-height:100svh;overflow:visible!important;overflow-x:clip!important;display:block!important}
+body.welcome-page main{display:block}
+body.welcome-page .hero{min-height:min(720px,calc(100svh - 96px))}
+body.welcome-page .hero{min-height:auto;padding-top:56px;padding-bottom:36px}
+.wl-cta .primary-cta{font-size:17px;padding:17px 34px;min-height:56px;border-radius:14px!important}
+.wl-cta .secondary-cta{font-size:16px}
+
+
+.logo-compact{display:none;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.02em;color:var(--ink)}
+.site-nav a{white-space:nowrap}
+@media (max-width:900px){body.welcome-page .hero{padding-top:28px;padding-bottom:56px}body.welcome-page .expression-scene{margin-top:48px}}
+@media (max-width:620px){.site-header .brand-lockup{display:none!important}.logo-compact{display:inline-flex}.site-header{padding:16px 18px!important}.site-nav .nav-cta{padding:10px 14px;font-size:14px}}
+@media (max-width:900px){body.welcome-page .hero{padding-bottom:48px}body.welcome-page .expression-scene{height:360px!important}body.welcome-page .wl-section:first-of-type{padding-top:40px}}
+@media (max-width:620px){body.welcome-page .expression-scene{height:300px!important}}
+
+/* 11. PAGE LOADER: the brand animation replaces the old icon (studio-core.js builds the markup) */
+.studio-loader{background:color-mix(in srgb,var(--aac-background) 72%,transparent)!important}
+.ld-card{gap:10px;color:var(--aac-text)!important;font-family:var(--aac-font)!important}
+.ld-brand{display:block;width:96px;height:96px;border-radius:24px;box-shadow:0 14px 34px #111b2e33}
+.ld-name{font-weight:800!important;font-size:20px!important;letter-spacing:.08em!important}
+.ld-status{font-size:14px;color:var(--aac-muted)}
+html[data-comfort=calm] .ld-brand,html[data-motion=off] .ld-brand{content:url(brand/aashay-loader-still-v2.png)}
+
+/* 12. ONE SPEAK / STOP BUTTON: two columns instead of three; Stop uses the brand's negation colours so the state is unmistakable */
+.reference-communicator .intended-panel .composer-actions{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important}
+#speech-status:empty{display:none}
+@media (min-width:901px){#speech-status:not(:empty){grid-column:1/-1}}
+.aac-app button.primary-action[data-state="stop"],.aac-app button.primary-action[data-state="stop"]:hover{background:var(--aac-negation)!important;border-color:var(--aac-negation)!important;color:var(--aac-negation-surface)!important;
+  box-shadow:0 1px 2px #111b2e22,0 8px 18px color-mix(in srgb,var(--aac-negation) 26%,transparent)!important}
+.speech-toggle-icon{flex:none}
+
+/* 13. MENU ITEMS: a line icon in a tinted tile (the button's thumbnail) beside every label */
+.menu-icon{flex:none;width:30px;height:30px;padding:6px;box-sizing:border-box;border-radius:10px;background:var(--aac-selected);color:var(--aac-action);stroke:currentColor}
+button:has(>.menu-icon){display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.account-menu{width:280px!important;max-width:calc(100vw - 20px)!important;padding:8px!important;border-radius:16px!important;background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow-m)!important}
+.account-menu-head{display:flex;align-items:center;gap:12px;padding:8px 8px 12px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.account-menu-avatar{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;object-fit:cover;background:var(--aac-action);color:var(--aac-on-action);font-weight:800;font-size:20px;text-transform:uppercase}
+.account-menu-head strong{display:block;font-size:16px;line-height:1.25;color:var(--ink)}
+.account-menu-head p{margin:2px 0 0!important;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.account-menu button.account-menu-item{display:flex!important;align-items:center;justify-content:flex-start!important;gap:12px;width:100%;min-height:52px;padding:8px 10px!important;margin:0!important;border:0!important;border-radius:12px!important;background:transparent!important;color:var(--ink)!important;font-size:15px!important;font-weight:600;text-align:left}
+.account-menu button.account-menu-item:hover,.account-menu button.account-menu-item:focus-visible{background:var(--aac-selected)!important;transform:none!important}
+.account-menu-signout .menu-icon{background:var(--aac-negation-surface)!important;color:var(--aac-negation)!important}
+.account-menu-signout:hover{background:var(--aac-negation-surface)!important}
+.settings-tab{display:inline-flex!important;align-items:center;justify-content:center;gap:8px}
+.settings-tab .menu-icon{width:28px;height:28px;padding:6px;border-radius:8px}
+.settings-tab.is-active .menu-icon{background:var(--aac-action);color:var(--aac-on-action)}
+.connection-mode-buttons button .menu-icon{width:30px;height:30px;padding:6px;border-radius:9px}
+.connection-mode-buttons button[aria-pressed="true"] .menu-icon{background:var(--aac-action);color:var(--aac-on-action)}
+.connection-window button:has(>.menu-icon){min-height:48px}
+
+/* 14. WINDOW WIDTHS: Settings and Accessibility are separate, compact windows (they were 780 px wide) */
+.settings-drawer.settings-window{width:min(500px,calc(100vw - 32px))!important}
+.settings-drawer.settings-window[data-view="access"]{width:min(420px,calc(100vw - 32px))!important}
+/* the floating Access button never floats above a window, on any screen size */
+body:has(.settings-overlay,.connection-overlay,.profile-overlay,.phrase-window-overlay,.studio-scrim) .aac-access-btn{visibility:hidden}
+
+/* 15. ONE TILE STYLE FOR EVERY BUTTON: inline menu icons, data-ic icons and the glyphs of existing icon buttons share the same tile */
+.account-menu button.account-menu-item{min-height:50px}
+.settings-tab .menu-icon{width:26px;height:26px;padding:5px}
+.connection-mode-buttons button .menu-icon{width:28px;height:28px;padding:5px}
+.support-btn>svg:first-child{flex:none;box-sizing:content-box;width:18px;height:18px;padding:6px;border-radius:9px;background:var(--aac-selected);color:var(--aac-action)}
+.support-btn[data-tone="calm"]>svg:first-child{background:var(--aac-selected)}
+.support-btn{gap:10px}
+button[data-ic]{min-height:44px}
+.mywords-done[data-ic],.ai-key-save[data-ic]{justify-content:center}
+@media (min-width:901px){.settings-window .settings-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}}

@@ -8,6 +8,7 @@
 <br>
 
 <p align="center">
+  <a href="https://latentcontext.github.io/AASHAY/"><b>Website</b></a> &nbsp;·&nbsp;
   <a href="#-quick-start"><b>Quick start</b></a> &nbsp;·&nbsp;
   <a href="#-architecture">Architecture</a> &nbsp;·&nbsp;
   <a href="#-python-api-and-command-line">Python API</a> &nbsp;·&nbsp;
@@ -155,7 +156,7 @@ AASHAY/
 ├── assets/
 │   ├── brand/                  # Marks, animated loader, banners, theme tokens, brand guide
 │   └── readme/                 # Figures used by this README
-├── docs/                       # ARCHITECTURE · API · ACCOUNTS · UI_REDESIGN
+├── docs/                       # ARCHITECTURE · API · ACCOUNTS · UI_REDESIGN · index.html and assets/ (the website)
 ├── examples/quickstart.py      # The Python client in a dozen lines
 ├── indic-generative-aac/
 │   ├── backend/
@@ -486,6 +487,8 @@ AASHAY requires user-specific manual calibration to match target use cases and i
 
 ## 🔗 Relevant links
 
+- 🌐 Website: <https://latentcontext.github.io/AASHAY/>
+- 📦 Package: <https://pypi.org/project/aashay-aac/>
 - 📘 Documentation: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/API.md`](docs/API.md) · [`docs/ACCOUNTS.md`](docs/ACCOUNTS.md) · [`MODELS.md`](MODELS.md) · [`REPRODUCE.md`](REPRODUCE.md)
 - 🔣 W3C AAC Symbol Registry: <https://www.w3.org/TR/aac-registry/>
 - 🧩 Blissymbolics: <https://www.blissymbolics.org/>
