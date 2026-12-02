@@ -5,11 +5,25 @@
    Settings are kept per device in localStorage. No dependencies; works on the live React page. */
 (function () {
   'use strict';
-  var KEY = 'aac_access_v1';
+  // Own storage key. 'aac_access_v1' also holds the online / offline choice of offline-speech.js, and each script wrote its own "mode" into it:
+  // choosing Offline switched scanning off after the next reload, and choosing scanning changed the connection mode. The old key is read once.
+  var KEY = 'aac_access_methods_v1', OLD_KEY = 'aac_access_v1';
   var GROUPS = ['.prediction-shelf', '.draft-actions', '.composer-actions', '.category-tabs', '.symbol-grid', '.quick-express'];
   var S = { mode: 'off', speed: 1200, dwell: 1000, colours: true, twoSwitch: false };
-  try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  function pick(o) {                                   // the access-method fields of a stored object, valid values only
+    var r = {}; if (!o || typeof o !== 'object') return r;
+    if (o.mode === 'off' || o.mode === 'scan' || o.mode === 'dwell') r.mode = o.mode;
+    ['speed', 'dwell'].forEach(function (k) { if (typeof o[k] === 'number' && o[k] >= 300 && o[k] <= 10000) r[k] = o[k]; });
+    ['colours', 'twoSwitch'].forEach(function (k) { if (typeof o[k] === 'boolean') r[k] = o[k]; });
+    return r;
+  }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  try {
+    var raw = localStorage.getItem(KEY), migrate = false;
+    if (raw === null) { raw = localStorage.getItem(OLD_KEY); migrate = raw !== null; }
+    Object.assign(S, pick(JSON.parse(raw || '{}')));
+    if (migrate) save();                               // copy now, so a later change of the old key cannot reach the access settings
+  } catch (e) {}
 
   function visible(el) { var r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; }
   function buttons(root) { return Array.prototype.filter.call(root.querySelectorAll('button:not([disabled]),[role="button"]'), visible); }

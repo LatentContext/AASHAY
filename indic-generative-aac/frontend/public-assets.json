@@ -1,5 +1,5 @@
 {
-  "version": 22,
+  "version": 23,
   "assets": [
     "/",
     "/static/index.html",
@@ -36,7 +36,7 @@
     "/static/photos/fruit.jpg",
     "/static/photos/water.jpg",
     "/static/vnext-media.js?v=1.2",
-    "/static/offline-speech.js?v=2",
+    "/static/offline-speech.js?v=3",
     "/static/vnext-media.js?v=storage-1",
     "/static/communicator-layout.css?v=2",
     "/static/workspace.css?v=split-1",
@@ -46,7 +46,7 @@
     "/static/bliss.js?v=3",
     "/static/vocabulary-extra.js?v=1",
     "/static/aac-standard.css?v=aashay-1",
-    "/static/aac-access.js?v=aashay-2",
+    "/static/aac-access.js?v=aashay-3",
     "/static/mobile.css?v=m18",
     "/static/mobile.js?v=m3",
     "/static/brand-theme.css?v=brand-5",
