@@ -5,6 +5,8 @@
   </picture>
 </p>
 
+<br>
+
 <p align="center">
   <a href="#-quick-start"><b>Quick start</b></a> &nbsp;·&nbsp;
   <a href="#-architecture">Architecture</a> &nbsp;·&nbsp;
@@ -14,6 +16,8 @@
   <a href="#-troubleshooting">Troubleshooting</a> &nbsp;·&nbsp;
   <a href="LICENSE">License</a>
 </p>
+
+<br>
 
 <img align="left" width="112" src="assets/brand/aashay-loader-v2.gif" alt="AASHAY">
 
@@ -28,6 +32,8 @@
 
 <br clear="left">
 
+<br>
+
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/concept-strip.png">
@@ -39,13 +45,13 @@
 
 ## 🌟 Highlights
 
-- 🇮🇳 **Three Indic languages:** Hindi, Marathi and Gujarati, plus an English board
+- 🇮🇳 **Indic languages:** Hindi, Marathi and Gujarati; easy to extend to others in the same script
 - 🔮 **Next-word prediction:** count models on any CPU, refined by a language model on a GPU
 - 🔀 **Word ordering:** scrambled words become the most likely sentence, using exactly the words chosen
 - ✅ **Checked sentences:** yes and no are verified before anything is spoken
-- 🔊 **Local speech:** IndicF5 voices, offline phrases, repeated words replay in about 10 ms
+- 🔊 **Local speech:** IndicF5 voices and offline phrases; repeated words replay instantly
 - ♿ **Open access:** tap, switch scanning, dwell and adjustable timing
-- 🔣 **Bliss symbols:** 6,551 symbols and 312 added words with BCI-AV numbers
+- 🔣 **Bliss symbols:** the BCI Authorized Vocabulary, plus added everyday words
 - 🔒 **Private and reproducible:** your own Redis, no analytics; Python client, REST API, Docker
 
 ## 🧩 Architecture
@@ -71,38 +77,32 @@
 ## 🔍 How it works
 
 ### 🔮 Next-word prediction
-- 1️⃣ **Count models** propose the shortlist: word and character n-grams and a suffix index with a context cap. CPU only.
-- 2️⃣ **Language model** (optional): BLOOM-560m with a per-language LoRA adapter scores the top 50 words (`AAC_LM_K`). The final order is 0.1 × count model + 0.9 × language model (`AAC_LM_W`).
-- 3️⃣ **Learned re-ranker** (opt-in v3 stack): a small numpy model, included in `rankers_proposed/`, replaces the fixed mixture.
-- 🧠 Each layer is optional. Without the language model, the count models rank the words.
-- 🎮 The language model needs a CUDA GPU and the adapters listed in [`MODELS.md`](MODELS.md), which are not part of this repository.
-- 📜 The original HMM path stays selectable with `AAC_PREDICTOR=legacy`; its model file is not included.
+- 📊 **Count models** (word and character n-grams, a suffix index) suggest the likely next words on any CPU.
+- 🧠 An optional **language model** with a small adapter per language re-ranks the shortlist; the v3 stack adds a learned re-ranker.
 - 🙋 The board also learns the person's own words and phrases.
+- 🎮 The language model needs a GPU and the adapters listed in [`MODELS.md`](MODELS.md), which are not part of this repository. Without them, the count models rank the words.
 
 ### 🔀 Word ordering
-- Up to 24 chips are ordered by beam search over permutations that keep exactly the same words: none added, dropped or repeated.
-- The v3 solver uses a count-model beam of 32. With an adapter, a neural beam of 8 proposes 4 candidates, which the n-gram model re-scores.
-- A sentence that is already in order is kept unless the new order is clearly better (`AAC_UNJUMBLE_KEEP_DELTA`).
-- Opt in with `AAC_UNJUMBLE=v3`; the default solver remains available.
+- 🧩 Scrambled words are arranged into the most likely sentence.
+- 🔎 **Key idea:** a beam search over orderings that use exactly the chosen words, so none is added, dropped or repeated.
+- 📊 N-gram models score the orderings; an optional language model suggests better candidates.
+- ✋ A sentence that is already in order is kept unless a new order is clearly better.
 
 ### ✅ Checked sentences
-- Each tile stands for a concept. A request carries the chosen concepts, the kind of message (request, question, …) and yes or no.
-- Templates in each language come first; a small instruction model can rephrase when it is loaded.
-- A meaning check compares the sentence with the selection, including yes and no. It is approximate, not a proof.
-- If no sentence can be built, the chosen symbols are shown as a labelled preview.
-- Nothing is spoken until the person chooses it: Speak uses the visible text only.
+- 🧩 Each tile stands for a concept. The chosen concepts, the kind of message and yes or no form the request.
+- 📝 Templates in each language build the sentence; a small instruction model can rephrase it when loaded.
+- 🔍 A meaning check compares the sentence with the selection, including yes and no. It is approximate, not a proof.
+- 🛑 Nothing is spoken until the person chooses it. Speak uses only the visible text.
 
 ### 🔊 Speech and caches
-- **IndicF5** speaks Hindi, Marathi and Gujarati; the English-trained **F5-TTS** speaks English. Each voice follows a short reference recording (a Gujarati FLEURS clip is bundled; Hindi and Marathi use the prompt recording that comes with IndicF5, see [`INDICF5_LOCAL_SETUP.md`](INDICF5_LOCAL_SETUP.md)).
-- A **personal voice** can be uploaded per account and language.
-- **Three layers:** server audio cache (up to 30,000 clips, least recently used dropped first) → browser store (IndexedDB) → background download of the words on screen while the person is idle.
-- Background downloads run at low priority; the server declines them (HTTP 429) while the person's own speech is playing.
-- A saved clip is replayed only for the voice that made it. Changing the personal voice clears that language's clips.
-- If synthesis fails, the board shows the error. No substitute voice is used.
+- 🗣️ **IndicF5** speaks Hindi, Marathi and Gujarati; the English-trained **F5-TTS** speaks English. Each follows a short reference recording (see [`INDICF5_LOCAL_SETUP.md`](INDICF5_LOCAL_SETUP.md)).
+- 🎙️ A **personal voice** can be uploaded per account and language; saved clips match the voice that made them.
+- ⚡ **Three layers** keep speech fast: a server audio cache, a browser store and a background download of the words on screen, which always yields to the person's own speech.
+- 🛡️ If synthesis fails, the board shows the error. No substitute voice is used.
 
 ### 📴 Offline
-- A service worker caches the public pack. **Set up offline phrases** copies 80 ready-made sentences (20 per language) and 16 quick phrases (4 per language) into the browser store.
-- Offline mode uses checked templates and saved audio. New speech needs Online mode, and the board says so.
+- 📦 A service worker keeps the public pack. **Set up offline phrases** stores ready-made sentences and quick phrases in the browser.
+- 📴 Offline mode uses checked templates and saved audio. New speech needs Online mode, and the board says so.
 
 ## ♿ Ways to choose a button
 
