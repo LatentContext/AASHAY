@@ -4,6 +4,12 @@
 
 👆 Choose words → 🔮 Get suggestions → ✅ Check the sentence → 🔊 Speak it
 
+AASHAY keeps what you meant, including a clear yes or no, before it speaks.
+
+- 👆 **Select:** tap symbols or words in हिन्दी, मराठी or ગુજરાતી, or type them. The next word is suggested as you go.
+- ✅ **Verify:** AASHAY checks the selected concepts and their polarity, then proposes a sentence you can read and edit.
+- 🔊 **Voice:** hear the message in a clear Indic voice, or in your own voice if you choose to add it.
+
 ## Install and start
 
 ```
@@ -20,7 +26,7 @@ aashay start                   # opens on http://127.0.0.1:8000; create an accou
 - 🧠 Optional improvements to the next-word suggestions are not part of the package; suggestions work without them.
 - 💡 No graphics card? Add `--extra-index-url https://download.pytorch.org/whl/cpu` to the install command for a lighter download.
 
-More options: `aashay start --help`. The command is `aashay`. Source, setup guide and the full README: <https://github.com/LatentContext/AASHAY>
+Data and metrics: <https://github.com/LatentContext/AASHAY/blob/main/docs/DATA.md>. More options: `aashay start --help`. The command is `aashay`. Source, setup guide and the full README: <https://github.com/LatentContext/AASHAY>
 
 ## The core alone
 

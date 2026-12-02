@@ -56,6 +56,14 @@
 - 🔣 **Bliss symbols:** the BCI Authorized Vocabulary, plus added everyday words
 - 🔒 **Private and reproducible:** your own Redis, no analytics; Python package, REST API, Docker
 
+## 🧭 Select, verify, voice
+
+AASHAY keeps what you meant, including a clear yes or no, before it speaks.
+
+- 👆 **Select:** tap symbols or words in हिन्दी, मराठी or ગુજરાતી, or type them. The next word is suggested as you go.
+- ✅ **Verify:** AASHAY checks the selected concepts and their polarity, then proposes a sentence you can read and edit.
+- 🔊 **Voice:** hear the message in a clear Indic voice, or in your own voice if you choose to add it.
+
 ## 🧩 Architecture
 
 <p align="center">
@@ -157,7 +165,7 @@ AASHAY/
 ├── assets/
 │   ├── brand/                  # Marks, animated loader, banners, theme tokens, brand guide
 │   └── readme/                 # Figures used by this README
-├── docs/                       # ARCHITECTURE · API · ACCOUNTS · UI_REDESIGN · index.html and assets/ (the website)
+├── docs/                       # ARCHITECTURE · API · ACCOUNTS · UI_REDESIGN · DATA · index.html and assets/ (the website)
 ├── examples/quickstart.py      # The Python client in a dozen lines
 ├── indic-generative-aac/
 │   ├── backend/
@@ -490,9 +498,10 @@ AASHAY requires user-specific manual calibration to match target use cases and i
 
 ## 🔗 Relevant links
 
+- 📊 Data, metrics (KSR, MOS) and references: [`docs/DATA.md`](docs/DATA.md)
 - 🌐 Website: <https://latentcontext.github.io/AASHAY/>
 - 📦 Package: <https://pypi.org/project/aashay-aac/>
-- 📘 Documentation: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/API.md`](docs/API.md) · [`docs/ACCOUNTS.md`](docs/ACCOUNTS.md) · [`MODELS.md`](MODELS.md) · [`REPRODUCE.md`](REPRODUCE.md)
+- 📘 Documentation: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/API.md`](docs/API.md) · [`docs/ACCOUNTS.md`](docs/ACCOUNTS.md) · [`docs/DATA.md`](docs/DATA.md) · [`MODELS.md`](MODELS.md) · [`REPRODUCE.md`](REPRODUCE.md)
 - 🔣 W3C AAC Symbol Registry: <https://www.w3.org/TR/aac-registry/>
 - 🧩 Blissymbolics: <https://www.blissymbolics.org/>
 
