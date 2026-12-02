@@ -20,7 +20,6 @@ classifiers = [
     "Natural Language :: English",
     "Natural Language :: Hindi",
     "Natural Language :: Marathi",
-    "Natural Language :: Gujarati",
     "Topic :: Communications",
 ]
 
