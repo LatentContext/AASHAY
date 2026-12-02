@@ -11,14 +11,14 @@ pip install aashay_aac         # the board and every library it needs
 aashay start                   # opens on http://127.0.0.1:8000; create an account on first use
 ```
 
-- 🗄️ **Redis** keeps accounts and personal lists. `aashay start` launches a private one when `redis-server` is installed (Debian or Ubuntu: `sudo apt install redis-server`; macOS: `brew install redis`). To use your own: `aashay start --redis-url redis://HOST:6379/0`.
-- ⬇️ **First start** downloads the sentence model (about 1 GB, from Hugging Face) once.
-- 📁 **One folder** holds all state: `~/.aashay` (change it with `--home DIR` or `AASHAY_HOME`).
+- 🗄️ **Storage:** accounts are kept in Redis. `aashay start` runs it for you when it is installed (Debian or Ubuntu: `sudo apt install redis-server`; macOS: `brew install redis`). To use your own: `aashay start --redis-url redis://HOST:6379/0`.
+- ⏱️ **First start** can take a few minutes while the board downloads what it needs; later starts are quick.
+- 📁 **One folder** holds all your data: `~/.aashay` (change it with `--home DIR` or `AASHAY_HOME`).
 - 🔒 The board listens on this computer only (`--host 127.0.0.1`).
-- 🛑 `aashay status` shows whether it runs; `aashay stop` stops it and saves the data.
-- 🔊 **Speech** needs the IndicF5 checkpoint, which is not in the package. Without it the board works and Speak shows a message.
-- 🧠 The language-model adapters are not in the package. Without them the count models rank the next words.
-- 💡 Smaller install without a GPU: `pip install aashay_aac --extra-index-url https://download.pytorch.org/whl/cpu`
+- 🛑 `aashay status` shows whether it runs; `aashay stop` stops it and saves your data.
+- 🔊 **Speech** needs a voice file that is not part of the package. Without it the board works and Speak shows a message.
+- 🧠 Optional improvements to the next-word suggestions are not part of the package; suggestions work without them.
+- 💡 No graphics card? Add `--extra-index-url https://download.pytorch.org/whl/cpu` to the install command for a lighter download.
 
 More options: `aashay start --help`. The command is `aashay`. Source, setup guide and the full README: <https://github.com/LatentContext/AASHAY>
 

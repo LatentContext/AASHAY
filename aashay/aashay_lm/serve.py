@@ -254,7 +254,7 @@ def start(a):
     if a.host not in ("127.0.0.1", "localhost", "::1"):
         print(f"Note: --host {a.host} makes the board reachable from other computers, and anyone who can reach it can create an account.")
     if not sentence_model_on_disk(root):
-        print(f"First start: the sentence model ({LLM_REPO}, about 1 GB) is downloaded once from Hugging Face; later starts reuse it.")
+        print("First start: the board downloads the files it needs, once. This can take a few minutes; later starts are quick.")
     log = home / "server.log"
     if a.foreground:
         proc = subprocess.Popen(cmd, cwd=backend, env=env)
@@ -300,7 +300,7 @@ def start(a):
         return 0
     print(f"Ready: {shown}   (data in {home})")
     if not health.get("tts_ready"):
-        print("Speech is not set up (no IndicF5 checkpoint found): the board works, and Speak shows a message. See INDICF5_LOCAL_SETUP.md in the repository.")
+        print("Speech is not set up yet (a voice file is missing). The board works, and Speak shows a message. See INDICF5_LOCAL_SETUP.md in the repository.")
     if a.open:
         import webbrowser
         webbrowser.open(shown)

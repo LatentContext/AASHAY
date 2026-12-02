@@ -211,14 +211,14 @@ aashay start                # → http://127.0.0.1:8000
 ```
 
 - 📦 **Package:** [`aashay-aac` on PyPI](https://pypi.org/project/aashay-aac/). `pip install aashay_aac` always installs the newest release; no version number is needed. `aashay_aac` and `aashay-aac` are the same name to pip.
-- 🗄️ **Redis:** `aashay start` launches a private one when `redis-server` is installed. To use your own: `aashay start --redis-url redis://HOST:6379/0`.
-- ⬇️ **First start** downloads the sentence model (about 1 GB) once.
+- 🗄️ **Storage:** accounts are kept in Redis. `aashay start` runs it for you when it is installed. To use your own: `aashay start --redis-url redis://HOST:6379/0`.
+- ⏱️ **First start** can take a few minutes while the board downloads what it needs; later starts are quick.
 - 📁 **All data** is kept in `~/.aashay` (`--home DIR` or `AASHAY_HOME` to change it).
 - 🛑 `aashay status` shows whether it runs; `aashay stop` stops it and saves the data.
 - 🔄 **Update:** `pip install --upgrade aashay_aac`.
-- 💡 Without a GPU, add `--extra-index-url https://download.pytorch.org/whl/cpu` to the `pip install` for the smaller CPU build of PyTorch.
+- 💡 No graphics card? Add `--extra-index-url https://download.pytorch.org/whl/cpu` to the install command for a lighter download.
 - 🧪 **Research core only** (standard library, no board): `pip install aashay_aac --no-deps`.
-- 🔧 **Build it yourself:** `python3 -m pip install build`, then `bash aashay/build_package.sh` (wheel and source archive in `dist/`), then `pip install dist/aashay_aac-0.1.1-py3-none-any.whl`.
+- 🔧 **Build it yourself:** `python3 -m pip install build`, then `bash aashay/build_package.sh` (wheel and source archive in `dist/`), then `pip install dist/aashay_aac-0.1.2-py3-none-any.whl`.
 
 ### 🐳 Option B: Docker
 
@@ -478,7 +478,7 @@ Backend tests (`indic-generative-aac/backend/test_*.py`) cover accounts, session
 - 🔊 **503 "IndicF5 speech unavailable":** the checkpoint was not found. See `INDICF5_LOCAL_SETUP.md` or set `AAC_INDICF5_CHECKPOINT`.
 - 📦 **`aashay start` reports missing libraries:** run `pip install --upgrade aashay_aac` (a `--no-deps` install leaves them out).
 - 🗄️ **`aashay start` finds no Redis:** install `redis-server`, or pass `--redis-url`.
-- ⬇️ **First `aashay start` takes minutes:** the sentence model (about 1 GB) downloads once; `aashay status` and `~/.aashay/server.log` show progress.
+- ⏱️ **First `aashay start` takes minutes:** the board downloads what it needs once; `aashay status` and `~/.aashay/server.log` show progress.
 - ⏳ **First word or sentence is slow:** models load on first use. `GET /api/health` shows `tts_ready`; the log is `.runtime/aac-server.log`.
 - 🖥️ **Page looks old after an update:** hard-reload once (`Ctrl+Shift+R`) or clear the site data to renew the offline pack.
 - 🐳 **Docker build fails:** check that the Docker daemon runs and that `download.pytorch.org` is reachable.
