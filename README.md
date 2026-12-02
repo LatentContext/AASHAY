@@ -39,7 +39,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/concept-strip.png">
-    <img src="assets/readme/concept-strip.gif" width="860" alt="Select the words I, want and water. AASHAY checks each candidate sentence against the act (request) and the polarity (yes): wrong ones turn red, the right one turns green and is spoken in Hindi, Marathi and Gujarati">
+    <img src="assets/readme/concept-strip.gif" width="860" alt="Animated walk-through: the words I, want and water are chosen with next-word suggestions; AASHAY reads the act and the polarity, puts the words in order, sets the word forms, checks the candidate sentences (red wrong, green right), writes the sentence in Hindi, Marathi and Gujarati, and a person speaks it">
   </picture>
 </p>
 
