@@ -4,14 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aashay-aac"
-version = "0.1.0"
-description = "AASHAY, an open AAC board for Hindi, Marathi and Gujarati that starts with one command, with a dependency-free core for next-word prediction (KSR@5), word ordering and benchmarking"
+version = "0.1.1"
+description = "AASHAY, an open AAC board for Indic languages, e.g., Hindi, Marathi and Gujarati (easy to extend to other Indic languages)"
 readme = "README_PACKAGE.md"
 requires-python = ">=3.10"
 license = "CC-BY-NC-SA-4.0"
 license-files = ["LICENSE", "NOTICE.md"]
 keywords = ["aac", "augmentative-alternative-communication", "accessibility", "indic", "hindi", "marathi", "gujarati", "next-word-prediction", "keystroke-savings", "word-order"]
-dependencies = []
+dependencies = [                      # everything `aashay start` needs; `pip install aashay_aac` is enough
+    "fastapi>=0.110", "uvicorn>=0.29", "pydantic>=2", "python-multipart>=0.0.9", "redis>=5",
+    "numpy>=1.26", "scipy>=1.11", "soundfile>=0.12", "torch>=2.4", "transformers>=4.45,<5",
+]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Programming Language :: Python :: 3",
@@ -30,13 +33,8 @@ Documentation = "https://github.com/LatentContext/AASHAY#readme"
 Issues = "https://github.com/LatentContext/AASHAY/issues"
 
 [project.optional-dependencies]
-app = [                               # the web board: `aashay start` (it also needs a Redis server, see the README)
-    "fastapi>=0.110", "uvicorn>=0.29", "pydantic>=2", "python-multipart>=0.0.9", "redis>=5",
-    "numpy>=1.26", "scipy>=1.11", "soundfile>=0.12", "torch>=2.4", "transformers>=4.45,<5",
-]
+app = []                              # kept empty so that "aashay_aac[app]" (version 0.1.0) still installs
 google = ["google-auth>=2.40,<3"]     # optional Google sign-in
-ranker = ["numpy"]                    # aashay_lm.stack_predictor (the learned re-ranker)
-neural = ["torch", "transformers"]
 
 [project.scripts]
 aashay = "aashay_lm.cli:main"

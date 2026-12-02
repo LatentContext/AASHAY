@@ -212,11 +212,11 @@ docker compose up --build          # → http://localhost:8000
 ### 📦 Option B: pip package
 
 ```bash
-pip install "aashay_aac[app]"      # The board and the libraries it needs
-aashay start                       # → http://127.0.0.1:8000
+pip install aashay_aac      # The board and every library it needs
+aashay start                # → http://127.0.0.1:8000
 ```
 
-To build the package yourself: `python3 -m pip install build`, then `bash aashay/build_package.sh` (wheel and source archive in `dist/`), then `pip install "dist/aashay_aac-0.1.0-py3-none-any.whl[app]"`.
+To build the package yourself: `python3 -m pip install build`, then `bash aashay/build_package.sh` (wheel and source archive in `dist/`), then `pip install dist/aashay_aac-0.1.1-py3-none-any.whl`.
 
 
 - 🗄️ **Redis:** `aashay start` launches a private one when `redis-server` is installed. To use your own: `aashay start --redis-url redis://HOST:6379/0`.

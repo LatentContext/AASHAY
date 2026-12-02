@@ -8,7 +8,7 @@
 Everything the board writes (the private Redis files, the speech cache, personal voices, the log, the process record) lives in one folder:
 --home, else the environment variable AASHAY_HOME, else ~/.aashay. Redis comes from --redis-url / AAC_REDIS_URL, or a `redis-server`
 program found on the PATH is started privately (localhost only, own password, own port).
-This module uses the standard library only; the board itself needs the extra:  pip install "aashay_aac[app]"."""
+This module uses the standard library only; the board's libraries come with the package (pip install aashay_aac)."""
 import argparse
 import importlib.util
 import json
@@ -227,11 +227,11 @@ def _stop_redis_if_own(home, state):
 def start(a):
     miss = missing_modules()
     if miss:
-        print('The board needs more libraries: pip install "aashay_aac[app]"\n  missing: ' + ", ".join(miss), file=sys.stderr)
+        print('The board needs more libraries: pip install aashay_aac\n  missing: ' + ", ".join(miss), file=sys.stderr)
         return 2
     root = app_root()
     if root is None:
-        print("The web app was not found in this installation. Install the full package (pip install \"aashay_aac[app]\") or set AASHAY_APP_DIR to the "
+        print("The web app was not found in this installation. Install the full package (pip install aashay_aac) or set AASHAY_APP_DIR to the "
               "folder that holds indic-generative-aac/.", file=sys.stderr)
         return 2
     home = home_dir(a.home)
@@ -345,7 +345,7 @@ def stop(a):
 
 # ---------------------------------------------------------------------------------------------------------------- command line
 def add_arguments(sub):
-    p = sub.add_parser("start", help="start the AASHAY board (needs: pip install \"aashay_aac[app]\")")
+    p = sub.add_parser("start", help="start the AASHAY board (needs: pip install aashay_aac)")
     p.add_argument("--port", type=int, default=DEFAULT_PORT)
     p.add_argument("--host", default="127.0.0.1", help="127.0.0.1 keeps the board on this computer (default)")
     p.add_argument("--redis-url", default=None, help="use this Redis instead of starting one (or set AAC_REDIS_URL)")
