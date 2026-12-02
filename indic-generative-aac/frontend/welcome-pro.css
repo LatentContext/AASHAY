@@ -1,0 +1,141 @@
+/* AASHAY welcome page, second layer: rotating languages, branded board preview, live background, reveal motion, banner, interactive walk-through.
+   White is the default theme. Every motion respects html[data-motion=off] (the page's own switch and prefers-reduced-motion). */
+:root{--wp-jade:#08745d;--wp-mint:#59d3b0;--wp-ok:#16883f;--wp-bad:#d23b3b;--wp-peach:#efa06b}
+body.welcome-page{background:#fff}
+#bgfx{position:absolute;inset:0;width:100%;height:100%;display:block}
+em{font-style:italic}
+.wl-features em,.wl-steps em,.wl-lead em,.wl-banner em,.lg-card em,.wl-section h2 em{font-style:italic;font-weight:600;color:var(--aac-action,#08745d)}
+
+/* ---- reveal on scroll ---- */
+html[data-motion=on] .rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease,ease),transform .7s var(--ease,ease);transition-delay:var(--d,0ms)}
+html[data-motion=on] .rv.in{opacity:1;transform:none}
+
+/* ---- rotating hero copy ---- */
+.rot{display:grid}
+.rot .ri{grid-area:1/1;opacity:0;transform:translateY(16px);filter:blur(5px);transition:opacity .7s var(--ease,ease),transform .7s var(--ease,ease),filter .7s var(--ease,ease);pointer-events:none}
+.rot .ri.on{opacity:1;transform:none;filter:none;pointer-events:auto}
+html[data-motion=off] .rot .ri{transition:none}
+h1.rot .ri[lang=hi],h1.rot .ri[lang=mr],h1.rot .ri[lang=gu]{font-size:.8em;line-height:1.2}
+h1.rot .ri .expressed em{font-style:italic}
+.rot .ri:not(.on) .expressed>svg{animation:none;stroke-dashoffset:530}
+.rot .ri.on .expressed>svg{animation:draw 1.2s var(--ease,ease) .25s both}
+.eyebrow.rot-eyebrow .rot-stack{display:grid;width:auto;height:auto;border-radius:0;background:none}
+.eyebrow.rot-eyebrow .ri{font-size:13px;letter-spacing:.04em;white-space:nowrap}
+.eyebrow.rot-eyebrow>.dot{width:8px;height:8px;border-radius:50%;background:#668065;flex:none}
+.hero .languages{gap:8px}
+.hero .languages .lg{font:600 14px/1 inherit;font-family:inherit;padding:8px 16px;border:1px solid var(--line);border-radius:100px;background:#ffffffb8;color:var(--ink);cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.hero .languages .lg:hover{transform:translateY(-2px);border-color:var(--wp-jade)}
+.hero .languages .lg.on{background:var(--wp-jade);border-color:var(--wp-jade);color:#fff;box-shadow:0 8px 18px #08745d33}
+.hero .languages .lg:focus-visible{outline:3px solid #59d3b0;outline-offset:2px}
+
+/* ---- board preview with the AASHAY name ---- */
+.preview-top{justify-content:flex-start;gap:10px}
+.floating-bubble.feeling{margin:20px 0 0 -92px}
+.preview-top .bp-name{font-weight:800;font-size:19px;letter-spacing:.03em;color:var(--ink)}
+.preview-top .bp-lang{margin-left:auto;font-size:12px;font-weight:700;color:var(--wp-jade);background:#e3f3ee;border-radius:99px;padding:4px 11px;transition:opacity .3s}
+.preview-top .preview-dot{margin-left:0}
+.message-preview #bpMsg{display:inline}
+.word-tile .wt{transition:opacity .35s,transform .35s}
+.word-tile.swap .wt{opacity:0;transform:translateY(6px)}
+.word-tile.hit{animation:tile-hit .7s var(--ease,ease)}
+@keyframes tile-hit{40%{transform:scale(1.07);box-shadow:0 10px 24px #08745d33}}
+.preview-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px}
+.bp-ok{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--wp-ok);background:#e7f6ec;border-radius:99px;padding:5px 12px 5px 8px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.bp-ok.show{opacity:1;transform:none}
+.bp-ok svg{width:16px;height:16px;stroke:var(--wp-ok);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.message-cursor{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---- steps and features: motion on hover ---- */
+.wl-steps li{transition:transform .35s var(--ease,ease),box-shadow .35s var(--ease,ease)}
+.wl-steps li:hover{transform:translateY(-4px)}
+.wl-features li svg{transition:transform .5s var(--ease,ease)}
+.wl-features li:hover svg{transform:rotate(-6deg) scale(1.08)}
+
+/* ---- the same sentence in each script ---- */
+.lg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:30px 0 0}
+.lg-card{position:relative;background:var(--surface,#fff);border:1px solid var(--line-strong,#d5e1df);border-radius:20px;padding:20px 20px 22px;box-shadow:var(--shadow-s,0 6px 16px #111b2e12);text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .35s var(--ease,ease),border-color .3s,box-shadow .35s}
+.lg-card:hover,.lg-card.on{transform:translateY(-4px);border-color:var(--wp-jade);box-shadow:0 14px 30px #08745d22}
+.lg-card .nm{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:800;color:var(--wp-jade);line-height:1.2}
+.lg-card .sn{display:block;margin-top:10px;font-size:clamp(16px,1.6vw,20px);font-weight:600;line-height:1.45;color:var(--ink)}
+.lg-card .tk{position:absolute;right:16px;top:16px;width:24px;height:24px;opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s}
+.lg-card.on .tk{opacity:1;transform:none}
+
+/* ---- the banner: logo, then the name AASHAY ---- */
+.wl-banner .bn{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:20px;border-radius:30px;border:1px solid var(--line);background:linear-gradient(135deg,#f9fdfb,#e8f4ef);box-shadow:var(--shadow-m);overflow:hidden;padding:44px 48px}
+.bn-brand{display:flex;align-items:center;gap:18px}
+.bn-brand .brand-anim{--logo:84px;width:84px;height:84px;border-radius:20px}
+.bn-word{font-size:clamp(48px,6.4vw,84px);font-weight:800;line-height:1;letter-spacing:.015em;color:var(--ink)}
+.bn-tag{margin:18px 0 0;font-size:clamp(17px,1.9vw,23px);line-height:1.4;color:var(--muted)}
+.bn-tag b{color:var(--wp-jade);font-weight:800}
+.bn-langs{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0}
+.bn-langs span{font-size:15px;font-weight:600;padding:6px 14px;border:1px solid var(--line-strong,#d5e1df);border-radius:99px;background:#ffffffb0}
+.bn-art svg{display:block;width:100%;height:auto;overflow:visible}
+.bn-ring{transform-origin:260px 150px;animation:bn-spin 46s linear infinite}
+.bn-ring2{transform-origin:260px 150px;animation:bn-spin 70s linear infinite reverse}
+.bn-lab{transform-box:fill-box;transform-origin:center;animation:bn-spin 46s linear infinite reverse}
+@keyframes bn-spin{to{transform:rotate(360deg)}}
+.bn-core{transform-origin:260px 150px;animation:bn-pulse 3.2s ease-in-out infinite}
+@keyframes bn-pulse{50%{transform:scale(1.05)}}
+.bn-bar{transform-box:fill-box;transform-origin:center;animation:bn-bar 1.3s ease-in-out infinite}
+@keyframes bn-bar{50%{transform:scaleY(.35)}}
+.bn-tick{stroke-dasharray:30;stroke-dashoffset:30;animation:bn-tick 4.8s ease-in-out infinite}
+@keyframes bn-tick{0%{stroke-dashoffset:30}14%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:30}}
+.bn-flow{stroke-dasharray:6 8;animation:bn-dash 2.2s linear infinite}
+@keyframes bn-dash{to{stroke-dashoffset:-28}}
+html[data-motion=off] .bn-ring,html[data-motion=off] .bn-ring2,html[data-motion=off] .bn-lab,html[data-motion=off] .bn-core,html[data-motion=off] .bn-bar,html[data-motion=off] .bn-flow{animation:none}
+html[data-motion=off] .bn-tick{animation:none;stroke-dashoffset:0}
+
+/* ---- interactive walk-through ---- */
+.demo-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:30px 0 16px}
+.demo-bar .grp{display:flex;flex-wrap:wrap;gap:8px}
+.demo-bar button{font:600 15px/1 inherit;font-family:inherit;padding:10px 16px;border-radius:99px;border:1px solid var(--line-strong,#d5e1df);background:var(--surface,#fff);color:var(--ink);cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.demo-bar button:hover{transform:translateY(-2px);border-color:var(--wp-jade)}
+.demo-bar button.on{background:var(--wp-jade);border-color:var(--wp-jade);color:#fff}
+.demo-bar button:focus-visible{outline:3px solid #59d3b0;outline-offset:2px}
+.demo-bar .ctl{margin-left:auto;display:flex;gap:8px}
+.demo-bar .steps button{padding:9px 14px;font-size:14px}
+.demo-bar .steps button.done{border-color:#9ad3be;color:var(--wp-jade)}
+.demo-frame{position:relative;width:100%;aspect-ratio:1400/640;overflow:hidden;border-radius:26px;border:1px solid var(--line);box-shadow:var(--shadow-m);background:#f1f8f5}
+.demo-prog{height:4px;border-radius:2px;background:#dcebe6;margin:12px 4px 0;overflow:hidden}
+.demo-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#08745d,#59d3b0)}
+.demo-note{margin:12px 4px 0;font-size:14px;color:var(--muted)}
+.demo-stage{position:absolute;left:0;top:0;width:1400px;height:640px;transform-origin:0 0;background:linear-gradient(135deg,#f7fcfa 0%,#e6f2ee 100%);color:#111b2e;font-family:"AASHAY Noto Sans","AASHAY Noto Sans Devanagari","AASHAY Noto Sans Gujarati",sans-serif;text-align:left}
+.demo-stage *{box-sizing:border-box}
+.demo-stage .g{position:absolute;left:0;top:0;width:1400px;height:640px}
+.demo-stage .abs{position:absolute}
+.demo-stage .step{position:absolute;top:16px;height:46px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:28px;color:#9db5ae}
+.demo-stage .step b{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:#dce9e5;color:#7f9a93}
+.demo-stage .step.on{color:#111b2e}.demo-stage .step.on b{background:#08745d;color:#fff}.demo-stage .step.done{color:#08745d}.demo-stage .step.done b{background:#bfe3d8;color:#08745d}
+.demo-stage .sub{position:absolute;left:44px;top:72px;font-size:26px;color:#41536a}
+.demo-stage .tile{position:absolute;width:150px;height:206px;border-radius:24px;text-align:center;border:3px solid rgba(8,116,93,.4);background:rgba(255,255,255,.35)}
+.demo-stage .tile .in{opacity:.22;filter:grayscale(1)}
+.demo-stage .tile img{width:74px;height:74px;margin-top:22px}
+.demo-stage .tile .w{font-weight:700;font-size:36px;margin-top:10px;line-height:1.25}
+.demo-stage .tile .gl{font-size:22px;color:#41536a;margin-top:2px;min-height:28px}
+.demo-stage .panel{position:absolute;border-radius:28px;background:#fff;border:2px solid #cde4dd;box-shadow:0 14px 34px rgba(17,27,46,.10)}
+.demo-stage .hd{position:absolute;left:24px;top:16px;white-space:nowrap;display:flex;align-items:center;gap:12px;font-weight:800;font-size:32px}
+.demo-stage .hd img{width:42px;height:42px;border-radius:10px}
+.demo-stage .hd small{font-weight:400;font-size:20px;color:#41536a;margin-left:4px}
+.demo-stage .sug{position:absolute;left:24px;width:632px;height:70px;border-radius:18px;border:2px solid #cde4dd;background:#fff;display:flex;align-items:center;padding:0 20px;gap:14px}
+.demo-stage .sug .t{font-weight:700;font-size:34px;width:170px;white-space:nowrap}.demo-stage .sug .e{font-size:22px;color:#41536a;width:90px}
+.demo-stage .sug .bar{height:16px;border-radius:8px;background:linear-gradient(90deg,#08745d,#59d3b0);margin-left:auto}
+.demo-stage .pill{position:absolute;height:48px;border-radius:24px;border:2px solid #cde4dd;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:25px;color:#6b8680}
+.demo-stage .lab{position:absolute;font-weight:700;font-size:28px}
+.demo-stage .cap{position:absolute;font-size:20px;color:#41536a}
+.demo-stage .chip{position:absolute;height:64px;border-radius:16px;background:#e3f3ee;color:#08745d;font-weight:700;font-size:32px;display:flex;align-items:center;justify-content:center;padding:0 18px;white-space:nowrap}
+.demo-stage .cand{position:absolute;left:20px;width:460px;height:84px;border-radius:18px;border:2px solid #cde4dd;background:#fff;opacity:0}
+.demo-stage .cand .s{position:absolute;left:18px;top:8px;font-weight:700;font-size:29px;white-space:nowrap}
+.demo-stage .cand .r{position:absolute;left:18px;top:50px;font-size:19px;color:#41536a;white-space:nowrap}
+.demo-stage .cand .ic{position:absolute;right:16px;top:18px;width:46px;height:46px}
+.demo-stage .row{position:absolute;left:990px;width:370px;height:84px;border-radius:20px;background:#fff;border:2px solid #cde4dd;box-shadow:0 6px 16px rgba(17,27,46,.07);opacity:0}
+.demo-stage .row .l{position:absolute;left:18px;top:6px;font-weight:700;font-size:20px;color:#08745d}
+.demo-stage .row .s{position:absolute;left:18px;top:32px;font-weight:700;font-size:30px;white-space:nowrap}
+.demo-stage .row .ck{position:absolute;right:12px;top:10px;width:30px;height:30px;opacity:0}
+.demo-stage .wide{position:absolute;border-radius:20px;background:#fff;border:2px solid #cde4dd;box-shadow:0 6px 16px rgba(17,27,46,.06)}
+.demo-stage svg.arr{position:absolute;overflow:visible}
+.demo-stage .tab{position:absolute;top:70px;height:44px;border-radius:22px;border:2px solid #cde4dd;font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center;color:#6b8680;background:#fff}
+.demo-stage .foot{position:absolute;font-size:17px;color:#41536a}
+@media (max-width:760px){.demo-frame{aspect-ratio:auto;height:350px;overflow-x:auto;overflow-y:hidden}.demo-stage{transform:scale(.54)}.demo-bar .ctl{margin-left:0}}
+@media (max-width:900px){.lg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wl-banner .bn{grid-template-columns:1fr;padding:32px 26px}}
+@media (max-width:900px){.floating-bubble.feeling{margin:34px 0 0 0}}
