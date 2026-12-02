@@ -39,7 +39,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/concept-strip.png">
-    <img src="assets/readme/concept-strip.gif" width="860" alt="Bliss symbols for I, want and water become one sentence in Hindi, Marathi and Gujarati">
+    <img src="assets/readme/concept-strip.gif" width="860" alt="Select the words I, want and water. AASHAY checks each candidate sentence against the act (request) and the polarity (yes): wrong ones turn red, the right one turns green and is spoken in Hindi, Marathi and Gujarati">
   </picture>
 </p>
 
