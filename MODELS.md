@@ -16,7 +16,8 @@ python3 scripts/fetch_pretrained_models.py --all      # also the models used as 
 | facebook/opt-350m | English control model | OPT licence (research) |
 | Qwen/Qwen2.5-0.5B-Instruct | sentence generator | Apache-2.0 |
 | charactr/vocos-mel-24khz | vocoder of the speech engine | MIT |
-| ai4bharat/IndicF5 | speech engine (`INDICF5_LOCAL_SETUP.md`) | MIT |
+| ai4bharat/IndicF5 | speech engine for Hindi, Marathi, Gujarati (`INDICF5_LOCAL_SETUP.md`) | MIT as listed on its model page |
+| SWivid/F5-TTS (`F5TTS_Base`) | English speech (`.runtime/models/f5-english/F5TTS_Base`) | code MIT, weights CC-BY-NC |
 | openai/whisper-large-v3-turbo | optional speech input | MIT |
 
 ## 2. Adapters trained for this project (not in this repository)

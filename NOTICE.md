@@ -13,7 +13,8 @@ authors chose; check the upstream project for the current terms before redistrib
 | PyTorch, Transformers, Tokenizers, Safetensors, Accelerate | language models | BSD-3-Clause / Apache-2.0 |
 | bigscience/bloom-560m | base language model that the adapters modify | BigScience RAIL licence |
 | Qwen/Qwen2.5-0.5B-Instruct | sentence generator | Apache-2.0 |
-| ai4bharat/IndicF5 and F5-TTS | speech synthesis | MIT |
+| ai4bharat/IndicF5 | speech synthesis for Hindi, Marathi and Gujarati | MIT as listed on its model page (the page asks you to accept access terms; check it for current terms) |
+| F5-TTS (SWivid/F5-TTS) | English speech synthesis and the base of IndicF5 | code MIT; the released English weights (`F5TTS_Base`) CC-BY-NC, because of their training data |
 | charactr/vocos-mel-24khz | vocoder | MIT |
 | Whisper (large-v3-turbo) | optional speech input | MIT |
 | `indic-generative-aac/backend/reference_audio/` | one short reference voice clip per language used for synthesis | the licence of the public recording it comes from (see the README in that folder) |

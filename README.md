@@ -452,6 +452,7 @@ python3 -I aashay/tests/run_all.py                                # research cor
 python3 -I indic-generative-aac/tests/test_audio_cache_limits.py  # server audio-cache limits
 python3 -I aashay/tools/make_vocabulary_extra.py --check          # vocabulary and symbol files agree
 python3 scripts/check_release.py                                  # secrets, personal paths, oversized files
+AAC_TEST_USER=... AAC_TEST_PASSWORD=... python3 -I indic-generative-aac/scripts/check_access_storage.py   # needs the app running: access settings and online / offline stay apart
 ```
 
 Backend tests (`indic-generative-aac/backend/test_*.py`) cover accounts, sessions, predictors, word order and speech errors; the account tests need a Redis. Full steps: [`REPRODUCE.md`](REPRODUCE.md).
@@ -485,6 +486,51 @@ Backend tests (`indic-generative-aac/backend/test_*.py`) cover accounts, session
 - 🔮 [BLOOM-560m](https://huggingface.co/bigscience/bloom-560m) · [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct)
 - 🖥️ [FastAPI](https://fastapi.tiangolo.com/) · [Redis](https://redis.io/) · [React](https://react.dev/) · [Noto fonts](https://fonts.google.com/noto)
 - 🎙️ [FLEURS](https://huggingface.co/datasets/google/fleurs) (the bundled Gujarati reference clip, CC BY 4.0)
+
+## 🙏 Acknowledgements
+
+AASHAY exists because other people shared their work openly. Thank you to:
+
+### 🔊 F5-TTS
+- 👥 **Yushen Chen, Zhikang Niu, Ziyang Ma, Keqi Deng, Chunhui Wang, Jian Zhao, Kai Yu and Xie Chen**
+- 📄 *F5-TTS: A Fairytaler that Fakes Fluent and Faithful Speech with Flow Matching*, arXiv:2410.06885 (2024) · [abstract](https://arxiv.org/abs/2410.06885) · [PDF](https://arxiv.org/pdf/2410.06885) · [code](https://github.com/SWivid/F5-TTS)
+- 🎯 In AASHAY: the English voice, and the model that IndicF5 is built on. The code is MIT; the released English weights are CC-BY-NC.
+
+### 🗣️ IndicF5
+- 👥 **Praveen S V, Srija Anand, Soma Siddhartha and Mitesh M. Khapra** (AI4Bharat)
+- 📄 *IndicF5: High-Quality Text-to-Speech for Indian Languages* (2025). The authors released it as a project, not as a paper, and ask to cite the project page: [code and citation](https://github.com/AI4Bharat/IndicF5) · [model](https://huggingface.co/ai4bharat/IndicF5)
+- 🎯 In AASHAY: the Hindi, Marathi and Gujarati voice. The authors trained it on 1,417 hours of speech in 11 Indian languages.
+
+### 🔣 Blissymbolics
+- 👥 Created by **Charles K. Bliss** (1897 – 1985); kept alive and published by **Blissymbolics Communication International (BCI)**
+- 📄 *Semantography* by Charles K. Bliss (first published 1949), the book that introduced the language · [BCI](https://www.blissymbolics.org/) · [W3C AAC Symbol Registry](https://www.w3.org/TR/aac-registry/)
+- 🎯 In AASHAY: all 6,551 symbols (BCI Authorized Vocabulary, used unmodified, CC BY-SA 4.0) and the BCI-AV numbers behind the 312 added words. BCI is not responsible for this application.
+
+<details>
+<summary>📎 How to cite</summary>
+
+```bibtex
+@article{chen-etal-2024-f5tts,
+  title   = {F5-TTS: A Fairytaler that Fakes Fluent and Faithful Speech with Flow Matching},
+  author  = {Yushen Chen and Zhikang Niu and Ziyang Ma and Keqi Deng and Chunhui Wang and Jian Zhao and Kai Yu and Xie Chen},
+  journal = {arXiv preprint arXiv:2410.06885},
+  year    = {2024},
+  url     = {https://arxiv.org/abs/2410.06885}
+}
+
+@misc{AI4Bharat_IndicF5_2025,
+  author = {Praveen S V and Srija Anand and Soma Siddhartha and Mitesh M. Khapra},
+  title  = {IndicF5: High-Quality Text-to-Speech for Indian Languages},
+  year   = {2025},
+  url    = {https://github.com/AI4Bharat/IndicF5}
+}
+```
+
+Both entries are the ones the authors publish in their own repositories. Blissymbols: credit Blissymbolics Communication International (<https://www.blissymbolics.org/>).
+
+</details>
+
+Every other component and its licence is listed in [`NOTICE.md`](NOTICE.md).
 
 ## 📄 License
 
