@@ -8,7 +8,7 @@ All endpoints except `/api/health` and `/api/auth/*` need a signed-in session co
 POST /api/auth/signup   {"name": "...", "username": "...", "password": "..."}
 POST /api/auth/login    {"username": "...", "password": "..."}        -> sets the aac_session cookie
 ```
-Usernames: 3–64 characters from `a-z 0-9 . _ @ + -`; passwords at least 8 characters. Repeated attempts are throttled.
+Usernames: 3–64 characters from `a-z 0-9 . _ @ + -`; passwords at least 8 characters. More than 20 attempts from one address within 10 minutes are answered with `429`.
 
 ## Prediction and word order
 ```

@@ -18,7 +18,7 @@ Official model documentation: https://github.com/AI4Bharat/IndicF5 . Its inferen
 
 Static interface translations are in `indic-generative-aac/frontend/locales.js`. A language switch changes interface labels, symbol labels, known selected board words, predictions and document language, and discards old generated text/audio. User-authored personal names/words are preserved; saved phrases are shown only in their saved language. These are not automatically machine-translated. The existing Roman-to-native input control remains available for typed text.
 
-The existing prediction corpus contains English and Hindi, not trained Gujarati/Marathi language models. Predictions are localized through board concepts and filtered to native script, with board-word suggestions when no suitable prediction exists. This does not create a trained Gujarati/Marathi predictor. Existing HMM pickle files in this checkout are Git LFS pointers; loading them fails and the existing HMM fallback remains in use.
+Next-word prediction exists for all four languages: per-language count models built from `indic-generative-aac/backend/predictor_data/<lang>.txt` (`predictor_v2`), optionally re-ranked by the language-model adapters listed in `MODELS.md`. Predictions are filtered to the native script, with board-word suggestions when no suitable prediction exists. The original HMM path (`AAC_PREDICTOR=legacy`) needs a model file that is not part of the public repository.
 
 Regression checks:
 
