@@ -18,7 +18,7 @@
 <img align="left" width="112" src="assets/brand/aashay-loader-v2.gif" alt="AASHAY">
 
 **An open AAC board for Hindi, Marathi and Gujarati.**<br>
-👆 choose words &nbsp;→&nbsp; 🔮 get suggestions &nbsp;→&nbsp; ✅ check the sentence &nbsp;→&nbsp; 🔊 speak it
+👆 Choose words &nbsp;→&nbsp; 🔮 Get suggestions &nbsp;→&nbsp; ✅ Check the sentence &nbsp;→&nbsp; 🔊 Speak it
 
 [![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey?style=flat-square)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
@@ -39,108 +39,94 @@
 
 ## 🌟 Highlights
 
-- 🇮🇳 **3 Indic languages** — Hindi · Marathi · Gujarati, each with its own script, font and voice (+ an English board)
-- 🔮 **Next-word prediction** — works on CPU; a language model makes it better
-- 🔀 **Word-order repair** — scrambled words → the most likely sentence
-- ✅ **Checked sentences** — yes / no is never lost; nothing is spoken by surprise
-- 🔊 **Local speech** — IndicF5 voice, personal voice upload, repeat words replay in ≈ 10 ms
-- ♿ **Any way to choose** — tap · switch scanning · dwell · adjustable timing
-- 🔣 **Bliss symbols** — 6,551 symbols, 312 added words, emoji fallback
-- 📴 **Offline pack** — pre-generated phrases and saved audio
-- 🔒 **Private** — your own Redis, no analytics, no default account
-
-## 🏆 Key contributions
-
-1. 🧭 **Open AAC for three Indic languages** — board, Bliss symbols, voices and typing in one free system.
-   - 📍 `indic-generative-aac/`
-2. ✅ **Concept → checked sentence** — the chosen concepts and their polarity (yes / no) are verified before anything is spoken; the person always sees the sentence first.
-   - 📍 `backend/pipeline.py` · `semantic.py` · `templates.py`
-3. 🔮 **Prediction that never breaks** — count models → language-model re-ranking (top 50) → learned re-ranker; every layer falls back to the one below.
-   - 📍 `backend/predictor_v2.py` · `predictor_v3.py` · `lm_rerank.py` · `aashay/aashay_lm/`
-4. 🔀 **Word-order solver** — beam search over orderings that keep exactly the chosen words, scored by n-grams (and an optional adapter).
-   - 📍 `backend/unjumble_v3.py` · `aashay/aashay_lm/jumble.py`
-5. ⚡ **Latency by design** — server audio cache + browser clip store + a background download that always yields to the person (HTTP 429); a repeated word replays in ≈ 10 ms, a new one takes ≈ 3.5 s on a 12 GB GPU.
-   - 📍 `backend/audio_cache.py` · `frontend/offline-speech.js`
-6. ♿ **Switch access built in** — group → row → button scanning with one or two switches, dwell, timing, word-type colours, 44 px targets.
-   - 📍 `frontend/aac-access.js`
-7. 🔣 **Grounded symbols** — 6,551 Bliss SVGs; 312 added words linked to the W3C AAC Registry (BCI-AV) numbers.
-   - 📍 `frontend/bliss/` · `frontend/vocabulary-extra.js` · `aashay/tools/`
-8. 🧪 **Reproducible and deployable** — dependency-free research core, Python client, installable package, REST API, Docker, tests.
-   - 📍 `aashay/` · `examples/` · `Dockerfile`
+- 🇮🇳 **Three Indic languages:** Hindi, Marathi and Gujarati, plus an English board
+- 🔮 **Next-word prediction:** count models on any CPU, refined by a language model on a GPU
+- 🔀 **Word ordering:** scrambled words become the most likely sentence, using exactly the words chosen
+- ✅ **Checked sentences:** yes and no are verified before anything is spoken
+- 🔊 **Local speech:** IndicF5 voices, offline phrases, repeated words replay in about 10 ms
+- ♿ **Open access:** tap, switch scanning, dwell and adjustable timing
+- 🔣 **Bliss symbols:** 6,551 symbols and 312 added words with BCI-AV numbers
+- 🔒 **Private and reproducible:** your own Redis, no analytics; Python client, REST API, Docker
 
 ## 🧩 Architecture
 
 <p align="center">
-  <img src="assets/readme/architecture.png" width="900" alt="Architecture: the browser talks JSON to five endpoints behind an account gate; each endpoint uses its own optional models and stores">
+  <img src="assets/readme/architecture.png" width="900" alt="Architecture: the browser sends JSON requests through an account check to four services, each with its own optional models and stores">
 </p>
 
-<p align="center"><sub><b>Architecture.</b> The browser holds the board, the ways to choose and a local store. Every request passes the account gate and reaches one of four endpoints (prediction, word order, sentences, speech). Each endpoint has its own optional models, so a missing model never stops the board.</sub></p>
+<p align="center"><sub><b>Figure 1.</b> System architecture. The browser holds the board, the access methods and a local store. Each request passes the account check and reaches one of four services: prediction, word ordering, sentences or speech. Every service has its own optional models, so a missing model does not stop the board.</sub></p>
 
-| | Component | What it does | Where |
-|---|---|---|---|
-| 🧩 | **Board and interface** | React page served as static files: word tiles, sentence strip, My Words, quick phrases, account pages | `indic-generative-aac/frontend/` |
-| 🔐 | **Accounts and storage** | local accounts, optional Google sign-in, cookie sessions, personal lists, personal voices (Redis) | `backend/personal_service.py` · `local_accounts.py` · `voice_profiles.py` |
-| 🔮 | **Next-word prediction** | count models, suffix index, optional adapters and learned re-ranker | `backend/predictor_v2.py` · `predictor_v3.py` · `lm_rerank.py` |
-| 🔀 | **Word-order solver** | orders scrambled chips | `backend/unjumble_v3.py` · `word_order.py` |
-| ✅ | **Sentences and semantic gate** | concepts → templates / small instruction model → check | `backend/pipeline.py` · `semantic.py` · `templates.py` · `llm.py` |
-| 🔊 | **Speech and caches** | IndicF5 synthesis, personal voices, audio cache, browser store | `backend/tts.py` · `audio_cache.py` · `frontend/offline-speech.js` |
-| ♿ | **Access layer** | scanning, dwell, Access settings panel | `frontend/aac-access.js` |
-| 🐍 | **Core, client and CLI** | suffix index, keystroke-saving harness, jumble search, Python client | `aashay/aashay_lm/` |
+| Component | Role | Location |
+|---|---|---|
+| 🧩 Board and interface | Static React page: word tiles, sentence strip, My Words, quick phrases, account pages | `indic-generative-aac/frontend/` |
+| 🔐 Accounts and storage | Local accounts, optional Google sign-in, cookie sessions, personal lists and voices (Redis) | `backend/personal_service.py` · `local_accounts.py` · `voice_profiles.py` |
+| 🔮 Next-word prediction | Count models, suffix index, optional language-model adapters and a learned re-ranker | `backend/predictor_v2.py` · `predictor_v3.py` · `lm_rerank.py` |
+| 🔀 Word ordering | Beam search over orderings that keep exactly the chosen words | `backend/unjumble_v3.py` · `word_order.py` |
+| ✅ Sentence construction | Concepts, then templates or a small instruction model, then a meaning check | `backend/pipeline.py` · `semantic.py` · `templates.py` · `llm.py` |
+| 🔊 Speech and caches | IndicF5 synthesis, personal voices, server audio cache, browser store | `backend/tts.py` · `audio_cache.py` · `frontend/offline-speech.js` |
+| ♿ Access layer | Switch scanning, dwell and the Access settings panel | `frontend/aac-access.js` |
+| 🔣 Symbols | 6,551 Bliss SVGs and 312 added words | `frontend/bliss/` · `frontend/vocabulary-extra.js` · `aashay/tools/` |
+| 🐍 Research core and client | Suffix index, keystroke-saving harness, word-order search, Python client | `aashay/aashay_lm/` |
 
 ## 🔍 How it works
 
 ### 🔮 Next-word prediction
-- 1️⃣ **Count models** propose a shortlist: word and character n-grams and a suffix index with a context cap. CPU only. The original HMM path is still selectable with `AAC_PREDICTOR=legacy` (its model file is not included).
-- 2️⃣ An optional **language model** (default `bigscience/bloom-560m`) with a per-language **LoRA adapter** scores the top 50 candidates (`AAC_LM_K`). The final order is a fixed mixture (0.1 × count model + 0.9 × language model, `AAC_LM_W`) or, in the opt-in v3 stack, a small **learned re-ranker** (numpy, included in `rankers_proposed/`). This layer needs a CUDA GPU and the adapters listed in [`MODELS.md`](MODELS.md), which are not part of this repository.
-- 3️⃣ **Fallbacks:** ranker error → fixed mixture · language model unavailable → count-model order · v3 unavailable → v2 → original HMM · neural word-order solver unavailable → n-gram solver.
-- 🧠 The board also learns the person's own words and phrases (`predictor_v2.Personal`).
+- 1️⃣ **Count models** propose the shortlist: word and character n-grams and a suffix index with a context cap. CPU only.
+- 2️⃣ **Language model** (optional): BLOOM-560m with a per-language LoRA adapter scores the top 50 words (`AAC_LM_K`). The final order is 0.1 × count model + 0.9 × language model (`AAC_LM_W`).
+- 3️⃣ **Learned re-ranker** (opt-in v3 stack): a small numpy model, included in `rankers_proposed/`, replaces the fixed mixture.
+- 🧠 Each layer is optional. Without the language model, the count models rank the words.
+- 🎮 The language model needs a CUDA GPU and the adapters listed in [`MODELS.md`](MODELS.md), which are not part of this repository.
+- 📜 The original HMM path stays selectable with `AAC_PREDICTOR=legacy`; its model file is not included.
+- 🙋 The board also learns the person's own words and phrases.
 
-### 🔀 Word-order repair
-- The chips in the sentence strip (up to 24) are ordered by a beam search over **permutations that keep exactly the same words**: none added, dropped or repeated.
-- Count-model beam of 32; with an adapter, a neural beam of 8 proposes 4 candidates that are re-scored with the n-gram model.
+### 🔀 Word ordering
+- Up to 24 chips are ordered by beam search over permutations that keep exactly the same words: none added, dropped or repeated.
+- The v3 solver uses a count-model beam of 32. With an adapter, a neural beam of 8 proposes 4 candidates, which the n-gram model re-scores.
 - A sentence that is already in order is kept unless the new order is clearly better (`AAC_UNJUMBLE_KEEP_DELTA`).
-- Opt in with `AAC_UNJUMBLE=v3`; the default solver stays available.
+- Opt in with `AAC_UNJUMBLE=v3`; the default solver remains available.
 
 ### ✅ Checked sentences
-- Every tile carries a **concept id**; a request holds the concepts, the act (request, question, …) and the **polarity**.
-- Deterministic **templates** per language come first; a small instruction model can rephrase when it is loaded.
-- A **semantic gate** compares the sentence with the selection, including yes / no. It is a heuristic, not a proof. When a sentence cannot be built, a labelled literal preview of the chosen symbols is shown.
-- **Nothing is spoken until the person chooses it:** Speak uses the visible text only.
+- Each tile stands for a concept. A request carries the chosen concepts, the kind of message (request, question, …) and yes or no.
+- Templates in each language come first; a small instruction model can rephrase when it is loaded.
+- A meaning check compares the sentence with the selection, including yes and no. It is approximate, not a proof.
+- If no sentence can be built, the chosen symbols are shown as a labelled preview.
+- Nothing is spoken until the person chooses it: Speak uses the visible text only.
 
 ### 🔊 Speech and caches
-- **IndicF5** speaks Hindi, Marathi and Gujarati and the English-trained **F5-TTS** speaks English, each conditioned on a short reference recording (a Gujarati clip from FLEURS is bundled; Hindi and Marathi use the prompt recording that comes with IndicF5, see `INDICF5_LOCAL_SETUP.md`). A **personal voice** can be uploaded per account and language.
-- **Three layers:** server audio cache (≤ 30,000 clips, least recently used dropped first) → browser store (IndexedDB) → background download of the words on screen while the person is idle.
-- The background download uses `priority: "low"`; the server refuses it (HTTP 429) while the person's own speech is running.
-- A saved clip is replayed only for the voice that made it; changing the personal voice drops that language's generated clips.
-- If synthesis fails the board shows the error; it does not switch to the browser's own voice.
+- **IndicF5** speaks Hindi, Marathi and Gujarati; the English-trained **F5-TTS** speaks English. Each voice follows a short reference recording (a Gujarati FLEURS clip is bundled; Hindi and Marathi use the prompt recording that comes with IndicF5, see [`INDICF5_LOCAL_SETUP.md`](INDICF5_LOCAL_SETUP.md)).
+- A **personal voice** can be uploaded per account and language.
+- **Three layers:** server audio cache (up to 30,000 clips, least recently used dropped first) → browser store (IndexedDB) → background download of the words on screen while the person is idle.
+- Background downloads run at low priority; the server declines them (HTTP 429) while the person's own speech is playing.
+- A saved clip is replayed only for the voice that made it. Changing the personal voice clears that language's clips.
+- If synthesis fails, the board shows the error. No substitute voice is used.
 
 ### 📴 Offline
-- A service worker caches the public pack; **Set up offline phrases** copies 80 pre-generated sentences (20 per language) and 16 quick phrases (4 per language) into the browser store.
-- Offline mode uses checked templates and saved audio; new speech needs Online mode, and the board says so.
+- A service worker caches the public pack. **Set up offline phrases** copies 80 ready-made sentences (20 per language) and 16 quick phrases (4 per language) into the browser store.
+- Offline mode uses checked templates and saved audio. New speech needs Online mode, and the board says so.
 
 ## ♿ Ways to choose a button
 
-| Mode | How it works | Keys · timing |
+| Mode | How it works | Keys and timing |
 |---|---|---|
-| 👆 **Tap or click** | the default | — |
-| 🔁 **Switch scanning** | highlights **groups**, then **rows**, then **buttons**; the chosen button is pressed and scanning restarts from the top | one switch: auto-advance, scan speed 0.8 · 1.2 · 1.6 · 2.2 · 3 s (default 1.2 s), `Space` or `Enter` chooses |
-| 🔀 **Two switches** | one switch moves, the other chooses | `Space` moves · `Enter` chooses · `Esc` back to the top |
-| ⏱️ **Dwell** | hold the pointer still on a button; move off and back to press it again | dwell time 0.6 · 1 · 1.5 · 2 · 3 s (default 1 s) |
-| 🎨 **Word-type colours** | on or off | green actions · orange things and places · blue describing words · yellow people · pink social words · red no and urgent |
+| 👆 Tap or click | The default | None |
+| 🔁 Switch scanning | Highlights groups, then rows, then buttons; the chosen button is pressed and scanning restarts from the top | One switch, automatic advance; scan speed 0.8 · 1.2 · 1.6 · 2.2 · 3 s (default 1.2 s); `Space` or `Enter` chooses |
+| 🔀 Two switches | One switch moves, the other chooses | `Space` moves · `Enter` chooses · `Esc` returns to the top |
+| ⏱️ Dwell | Hold the pointer still on a button; move off and back to press it again | Dwell time 0.6 · 1 · 1.5 · 2 · 3 s (default 1 s) |
+| 🎨 Word-type colours | On or off | Green actions · orange things and places · blue describing words · yellow people · pink social words · red no and urgent |
 
-- 🛡️ A held switch counts once (tremor guard); an optional tap guard ignores accidental touches.
-- 🔎 Text size 85 – 150 %, night mode, grayscale, high contrast, playback speed, comfort profiles (standard · calm · focus · large), animation on / off and speed.
-- 🎯 Suggestion, category and composer buttons are at least 44 px high; icon buttons carry a name for screen readers and a tooltip.
+- 🛡️ A held switch counts once (tremor guard). An optional tap guard ignores accidental touches.
+- 🔎 Text size 85–150 %, night mode, grayscale, high contrast, playback speed, comfort profiles (standard · calm · focus · large), animation on or off and its speed.
+- 🎯 Suggestion, category and composer buttons are at least 44 px high. Icon buttons have a name for screen readers and a tooltip.
 
-| Header button | What it opens |
+| Header button | Opens |
 |---|---|
-| language letter (A · अ · ગ · म) | the language list |
-| Wi-Fi | **Communication mode**: online / offline, offline phrases, saving options |
-| pin | **My Words**: your own words, phrases and pictures |
-| speaker | toggle: speak each word as soon as it is chosen |
-| figure | **Accessibility options**: text size, day / night mode, grayscale, high contrast, speech speed |
-| pointer | **Access settings**: tap · scanning · dwell · timing · colours |
-| gear | **Preferences** (three tabs): layout, button colours, symbol appearance, animation · **Voice controls** · **History** |
+| Language letter (A · अ · ગ · म) | The language list |
+| Wi-Fi | **Communication mode**: online or offline, offline phrases, saving options |
+| Pin | **My Words**: your own words, phrases and pictures |
+| Speaker | A toggle: speak each word as soon as it is chosen |
+| Figure | **Accessibility options**: text size, day or night mode, grayscale, high contrast, speech speed |
+| Pointer | **Access settings**: tap · scanning · dwell · timing · colours |
+| Gear | **Preferences** (layout, button colours, symbol appearance, animation), **Voice controls** and **History** |
 
 ## 📸 Screenshots
 
@@ -151,13 +137,13 @@
   </picture>
 </p>
 
-<p align="center"><sub>Hindi shown. Core page: words of one colour form one block (answers · pronouns · verbs · describing words).</sub></p>
+<p align="center"><sub><b>Figure 2.</b> The board on a laptop and a phone (Hindi). On the core page, words of one colour form one block: answers, pronouns, verbs and describing words.</sub></p>
 
 <p align="center">
   <img src="assets/readme/interfaces.png" width="900" alt="Sign-in page, the Access settings panel and the Communication mode window">
 </p>
 
-<p align="center"><sub>Left to right: sign-in · Access settings panel · Communication mode (online / offline, offline phrases).</sub></p>
+<p align="center"><sub><b>Figure 3.</b> Sign-in page, Access settings panel and Communication mode window, from left to right.</sub></p>
 
 ## 📁 Folder structure
 
@@ -167,41 +153,41 @@ AASHAY/
 ├── Dockerfile · docker-compose.yml · requirements.txt
 ├── INDICF5_LOCAL_SETUP.md · PERSONAL_SERVICE_SETUP.md
 ├── assets/
-│   ├── brand/                  # marks, animated loader, banners, theme tokens, brand guide
-│   └── readme/                 # figures used by this README
+│   ├── brand/                  # Marks, animated loader, banners, theme tokens, brand guide
+│   └── readme/                 # Figures used by this README
 ├── docs/                       # ARCHITECTURE · API · ACCOUNTS · UI_REDESIGN
-├── examples/quickstart.py      # the Python client in a dozen lines
+├── examples/quickstart.py      # The Python client in a dozen lines
 ├── indic-generative-aac/
 │   ├── backend/
-│   │   ├── app.py              # FastAPI entry point, routes, account gate
-│   │   ├── run_local.py        # start / stop / status (app + local Redis)
-│   │   ├── personal_service.py · local_accounts.py · voice_profiles.py   # accounts, sessions, personal data
-│   │   ├── predictor_v2.py · predictor_v3.py · lm_rerank.py · concept_predict.py   # next-word prediction
-│   │   ├── unjumble_v3.py · word_order.py    # word-order repair
-│   │   ├── pipeline.py · semantic.py · templates.py · llm.py · aac_lexicon.py   # concepts → checked sentence
-│   │   ├── tts.py · audio_cache.py           # speech and the server audio cache
-│   │   ├── image_provider.py                 # optional pictures for My Words
+│   │   ├── app.py              # FastAPI entry point, routes, account check
+│   │   ├── run_local.py        # Start / stop / status (app + local Redis)
+│   │   ├── personal_service.py · local_accounts.py · voice_profiles.py   # Accounts, sessions, personal data
+│   │   ├── predictor_v2.py · predictor_v3.py · lm_rerank.py · concept_predict.py   # Next-word prediction
+│   │   ├── unjumble_v3.py · word_order.py    # Word ordering
+│   │   ├── pipeline.py · semantic.py · templates.py · llm.py · aac_lexicon.py   # Concepts to checked sentence
+│   │   ├── tts.py · audio_cache.py           # Speech and the server audio cache
+│   │   ├── image_provider.py                 # Optional pictures for My Words
 │   │   ├── predictor_data/ · rankers_proposed/ · reference_audio/ · board_concepts.json
-│   │   └── test_*.py                         # backend tests
+│   │   └── test_*.py                         # Backend tests
 │   ├── frontend/
-│   │   ├── index.html                        # the board (React in the browser, no build step)
-│   │   ├── welcome.html · login.html · signup.html   # public pages
-│   │   ├── aac-access.js                     # switch scanning, dwell, Access settings panel
-│   │   ├── offline-speech.js · aac-sw.js · offline-adapter.js   # browser store, service worker, offline pack
-│   │   ├── bliss.js · bliss/ · vocabulary-extra.js · all_emojis.js   # symbols and added words
-│   │   ├── locales.js · locales-pro.js       # interface strings (hi, mr, gu)
-│   │   ├── brand-theme.css · studio-theme.css · pro-ui.css · mobile.css · …   # styles
+│   │   ├── index.html                        # The board (React in the browser, no build step)
+│   │   ├── welcome.html · login.html · signup.html   # Public pages
+│   │   ├── aac-access.js                     # Switch scanning, dwell, Access settings panel
+│   │   ├── offline-speech.js · aac-sw.js · offline-adapter.js   # Browser store, service worker, offline pack
+│   │   ├── bliss.js · bliss/ · vocabulary-extra.js · all_emojis.js   # Symbols and added words
+│   │   ├── locales.js · locales-pro.js       # Interface strings (hi, mr, gu)
+│   │   ├── brand-theme.css · studio-theme.css · pro-ui.css · mobile.css · …   # Styles
 │   │   └── fonts/ · brand/ · demo/ · audio/ · vendor/ · photos/
-│   ├── scripts/                              # board and template builders, speech setup, headless page checks
-│   └── tests/                                # tests that need no server
+│   ├── scripts/                              # Board and template builders, speech setup, headless page checks
+│   └── tests/                                # Tests that need no server
 ├── aashay/
-│   ├── aashay_lm/              # dependency-free core: suffix index, KSR harness, jumble search, client, CLI
-│   ├── lm_scoring/             # word scoring with any causal language model
-│   ├── jumble/                 # word-order data and evaluation
-│   ├── bloom_improve/          # shortlists, re-ranker training and evaluation
-│   ├── train/                  # adapter training, job queue
+│   ├── aashay_lm/              # Dependency-free core: suffix index, KSR harness, word-order search, client, CLI
+│   ├── lm_scoring/             # Word scoring with any causal language model
+│   ├── jumble/                 # Word-order data and evaluation
+│   ├── bloom_improve/          # Shortlists, re-ranker training and evaluation
+│   ├── train/                  # Adapter training, job queue
 │   ├── phone/ · tools/ · data/ · tests/
-│   └── pyproject.toml · README_PACKAGE.md · MANIFEST.in · build_package.sh   # the installable package
+│   └── pyproject.toml · README_PACKAGE.md · MANIFEST.in · build_package.sh   # The installable package
 └── scripts/                    # fetch_pretrained_models.py · check_release.py
 ```
 
@@ -209,10 +195,10 @@ AASHAY/
 
 **Prerequisites**
 
-- 🐍 **Python 3.10 or newer**
-- 🗄️ **Redis** (accounts and personal lists): started for you by the steps below, or your own server, or Docker
-- 🌐 a current browser; **no Node.js or npm** is needed, the board is served as static files
-- 🎮 optional: a GPU for faster speech and language-model re-ranking
+- 🐍 Python 3.10 or newer
+- 🗄️ Redis for accounts and personal lists: started by the steps below, or use your own server or Docker
+- 🌐 A current browser; no Node.js or npm is needed
+- 🎮 Optional: a GPU for faster speech and language-model re-ranking
 
 ### 🐳 Option A: Docker
 
@@ -238,18 +224,18 @@ python3 -m venv venv && . venv/bin/activate
 pip install -r requirements.txt
 ```
 
-**c. Start Redis** (Debian / Ubuntu: fetches Redis and the account service's Python packages into `.runtime/`; nothing is installed system-wide)
+**c. Start Redis.** On Debian or Ubuntu this fetches Redis and the account service's Python packages into `.runtime/`; nothing is installed system-wide.
 
 ```bash
 bash indic-generative-aac/scripts/setup_personal_storage.sh
 ```
 
-> Other systems: run any Redis (for example `docker run -p 6380:6379 redis:7`) and set `AAC_REDIS_URL=redis://127.0.0.1:6380/0`.
+> On other systems, run any Redis (for example `docker run -p 6380:6379 redis:7`) and set `AAC_REDIS_URL=redis://127.0.0.1:6380/0`.
 
-**d. Models (optional)**: prediction and word order work without them.
+**d. Models (optional).** Prediction and word ordering work without them.
 
 ```bash
-python3 scripts/fetch_pretrained_models.py      # language models, about 3.5 GB (MODELS.md)
+python3 scripts/fetch_pretrained_models.py      # Language models, about 3.5 GB (see MODELS.md)
 ```
 
 Speech needs the IndicF5 checkpoint: follow [`INDICF5_LOCAL_SETUP.md`](INDICF5_LOCAL_SETUP.md).
@@ -257,74 +243,75 @@ Speech needs the IndicF5 checkpoint: follow [`INDICF5_LOCAL_SETUP.md`](INDICF5_L
 **e. Start the app**
 
 ```bash
-python3 indic-generative-aac/backend/run_local.py start      # app + Redis, log in .runtime/aac-server.log
-python3 indic-generative-aac/backend/run_local.py status     # health check
+python3 indic-generative-aac/backend/run_local.py start      # App + Redis, log in .runtime/aac-server.log
+python3 indic-generative-aac/backend/run_local.py status     # Health check
 ```
 
-**f. Open** <http://localhost:8000> (you are sent to `/welcome`) and create an account on **`/signup`**. There is no default account.
+**f. Open** <http://localhost:8000>. You are sent to `/welcome`; create an account on `/signup`. There is no default account.
 
 **g. Stop**
 
 ```bash
-python3 indic-generative-aac/backend/run_local.py stop       # Redis keeps running so sessions and data survive
+python3 indic-generative-aac/backend/run_local.py stop       # Redis keeps running, so sessions and data survive
 ```
 
 To run the server in the foreground instead: `cd indic-generative-aac/backend && PORT=8000 python3 app.py`.
 
-**Opt-in model stack:** `bash indic-generative-aac/backend/start_proposed.sh` starts the app with the v3 predictor, the learned re-rankers and the neural word-order solver (needs the adapters of [`MODELS.md`](MODELS.md); every piece falls back by itself).
+**Opt-in model stack:** `bash indic-generative-aac/backend/start_proposed.sh` starts the app with the v3 predictor, the learned re-rankers and the neural word-order solver. It needs the adapters listed in [`MODELS.md`](MODELS.md); any piece that is missing is simply left out.
 
 ## 🔧 Configuration
 
 **Server**
 
-| Variable | Meaning · default |
+| Variable | Purpose (default) |
 |---|---|
-| `PORT` | server port · 8000 (8001 if 8000 is busy) |
-| `AAC_REDIS_URL` | Redis for accounts and personal lists · `redis://127.0.0.1:6380/0` |
-| `AAC_DEVICE` · `AAC_LLM_DEVICE` · `AAC_TTS_DEVICE` | `cpu` or `cuda` for the sentence model and for speech |
-| `AAC_SECRETS_DIR` | where an optional picture-provider key is kept (never shown again) |
+| `PORT` | Server port (8000; 8001 if 8000 is busy) |
+| `AAC_REDIS_URL` | Redis for accounts and personal lists (`redis://127.0.0.1:6380/0`) |
+| `AAC_DEVICE` · `AAC_LLM_DEVICE` · `AAC_TTS_DEVICE` | `cpu` or `cuda`: all models, or the sentence model and speech separately |
+| `AAC_SECRETS_DIR` | Folder for the optional picture-provider key (never shown again) |
 
 **Prediction**
 
-| Variable | Meaning · default |
+| Variable | Purpose (default) |
 |---|---|
-| `AAC_PREDICTOR` | `v2` (default) · `v3` (opt in) · `legacy` (original HMM path) |
-| `AAC_LM` | language-model re-ranking: `auto` (default: used where an adapter exists and a GPU is present) · `1` (also log why it is off) · `0` / `off` |
-| `AAC_LM_MODEL` | base model · `bigscience/bloom-560m` |
-| `AAC_LM_ADAPTERS` · `AAC_RANKERS` | folders with the per-language adapters and learned re-rankers |
-| `AAC_LM_K` · `AAC_LM_W` | shortlist size · 50, weight of the count models · 0.1 |
-| `AAC_V3_GENERAL` | cap of general-text lines loaded by v3 · 150,000 (prediction), 100,000 (word order) |
-| `AAC_V3_SYNTH` · `AAC_V3_MT` | extra synthetic text sets (comma-separated) · machine-translated AAC text, `0` to skip |
-| `AAC_AASHAY_DIR` | folder of the `aashay` package · `../../aashay` |
+| `AAC_PREDICTOR` | `v2` (default), `v3` (opt in) or `legacy` (original HMM path) |
+| `AAC_LM` | Language-model re-ranking: `auto` (default; used where an adapter and a GPU exist), `1` (also logs why it is off), `0` or `off` |
+| `AAC_LM_MODEL` | Base model (`bigscience/bloom-560m`) |
+| `AAC_LM_ADAPTERS` · `AAC_RANKERS` | Folders with the per-language adapters and learned re-rankers |
+| `AAC_LM_K` · `AAC_LM_W` | Shortlist size (50) · weight of the count models (0.1) |
+| `AAC_V3_GENERAL` | General-text lines loaded by v3 (150,000 for prediction, 100,000 for word ordering) |
+| `AAC_V3_SYNTH` · `AAC_V3_MT` | Extra synthetic text sets, comma-separated · translated AAC text (`0` skips it) |
+| `AAC_AASHAY_DIR` | Folder of the `aashay` package (`../../aashay`) |
 
-**Word order**
+**Word ordering**
 
-| Variable | Meaning · default |
+| Variable | Purpose (default) |
 |---|---|
 | `AAC_UNJUMBLE` | `legacy` (default) or `v3` (opt in) |
-| `AAC_UNJUMBLE_BEAM` · `AAC_UNJUMBLE_COUNT_BEAM` | neural beam · 8, count-model beam · 32 |
-| `AAC_UNJUMBLE_NBEST` · `AAC_UNJUMBLE_NG_WEIGHT` | candidates re-scored · 4, n-gram weight (per language by default) |
-| `AAC_UNJUMBLE_KEEP_DELTA` · `AAC_UNJUMBLE_ADAPTER` · `AAC_UNJUMBLE_DTYPE` | keep-order margin · 1.0, adapter file or map, adapter precision `fp16` (default) or `fp32` |
+| `AAC_UNJUMBLE_BEAM` · `AAC_UNJUMBLE_COUNT_BEAM` | Neural beam (8) · count-model beam (32) |
+| `AAC_UNJUMBLE_NBEST` · `AAC_UNJUMBLE_NG_WEIGHT` | Candidates re-scored (4) · n-gram weight (set per language) |
+| `AAC_UNJUMBLE_KEEP_DELTA` · `AAC_UNJUMBLE_ADAPTER` · `AAC_UNJUMBLE_DTYPE` | Margin for keeping the current order (1.0) · adapter file or map · adapter precision (`fp16` default, or `fp32`) |
 
 **Speech, accounts and pictures**
 
-| Variable | Meaning · default |
+| Variable | Purpose (default) |
 |---|---|
-| `AAC_INDICF5_CHECKPOINT` | folder of the IndicF5 checkpoint |
-| `AAC_AUDIO_CACHE_MAX` | clips kept in the server cache · 30000 |
-| `AAC_DEMO_USERNAME` · `AAC_DEMO_PASSWORD` | optional private test account (set both, or neither) · none |
-| `AAC_FIREBASE_PROJECT_ID` | project of the optional Google sign-in |
-| `OPENAI_API_KEY` | optional, picture generation for My Words (can also be entered in Settings) |
+| `AAC_INDICF5_CHECKPOINT` | Folder of the IndicF5 checkpoint |
+| `AAC_AUDIO_CACHE_MAX` | Clips kept in the server cache (30000) |
+| `AAC_DEMO_USERNAME` · `AAC_DEMO_PASSWORD` | Optional private test account; set both or neither (none) |
+| `AAC_FIREBASE_PROJECT_ID` | Project for the optional Google sign-in |
+| `OPENAI_API_KEY` | Optional key for the picture provider in My Words (it can also be entered in Settings) |
 
 ## 🔐 Accounts and sign-in
 
-- 📝 **Sign up** on `/signup`: name (1 – 80 characters), username (3 – 64 characters: English letters, digits and `. _ @ + -`, starting with a letter or digit, stored in lower case) and password (8 – 128 characters).
-- 🔑 **Sign in** on `/login`. The session is an HTTP-only cookie that lasts 7 days (a Google session at most 1 hour); **Sign out** is in the account menu.
-- 👤 There is **no default account and no admin role**: every account sees only its own words, history and voices.
-- 🧪 **Private test account:** set both `AAC_DEMO_USERNAME` and `AAC_DEMO_PASSWORD`. Never do this on a server other people can reach.
-- 🚦 More than 20 sign-up or sign-in attempts from one address within 10 minutes are answered with HTTP 429.
-- 🔒 Passwords are stored as salted scrypt hashes in Redis; a request whose `Origin` header names another site is refused (403).
-- 🌐 **Google sign-in (optional):** create a web app in your own Firebase project, paste its web configuration into `indic-generative-aac/frontend/accounts.js` and `index.html` (the files contain `YOUR_…` placeholders), set `AAC_FIREBASE_PROJECT_ID`, and add your domain to the authorised domains. The pages load the Firebase scripts from Google's CDN (`www.gstatic.com`) for this feature; without them only Google sign-in is unavailable.
+- 📝 **Sign up** on `/signup`: name (1–80 characters), username (3–64 characters: letters, digits and `. _ @ + -`; stored in lower case) and password (8–128 characters).
+- 🔑 **Sign in** on `/login`. The session is an HTTP-only cookie that lasts 7 days (Google sessions: 1 hour at most). **Sign out** is in the account menu.
+- 👤 There is no default account and no admin role. Each account sees only its own words, history and voices.
+- 🧪 **Private test account:** set both `AAC_DEMO_USERNAME` and `AAC_DEMO_PASSWORD`. Never on a server that others can reach.
+- 🚦 More than 20 sign-up or sign-in attempts from one address in 10 minutes return HTTP 429.
+- 🔒 Passwords are stored as salted scrypt hashes in Redis. A request whose `Origin` header names another site is refused (403).
+- 🌐 **Google sign-in (optional):** add your own Firebase web configuration to `indic-generative-aac/frontend/accounts.js` and `index.html` (the `YOUR_…` placeholders), set `AAC_FIREBASE_PROJECT_ID` and authorise your domain.
+- 📡 Google sign-in loads the Firebase scripts from Google's CDN (`www.gstatic.com`). Without them, only Google sign-in is unavailable.
 
 More: [`docs/ACCOUNTS.md`](docs/ACCOUNTS.md).
 
@@ -335,36 +322,36 @@ More: [`docs/ACCOUNTS.md`](docs/ACCOUNTS.md).
 from aashay_lm.client import AashayClient
 
 c = AashayClient("http://localhost:8000")
-c.sign_in("my-username", "my-password")                 # or AASHAY_USER / AASHAY_PASSWORD
+c.sign_in("my-username", "my-password")                 # Or AASHAY_USER / AASHAY_PASSWORD
 
-c.predict_next(["मुझे"], "hi")                          # next words, e.g. ['लगता', 'आशा', 'मैं', 'पानी', ...]
-c.unjumble(["पानी", "चाहिए", "मुझे"], "hi")["words"]    # word order: ['मुझे', 'पानी', 'चाहिए']
-c.speak("पानी चाहिए", "hi", path="water.wav")           # speech; repeats come from the cache
+c.predict_next(["मुझे"], "hi")                          # Next words, e.g. ['लगता', 'आशा', 'मैं', 'पानी', ...]
+c.unjumble(["पानी", "चाहिए", "मुझे"], "hi")["words"]    # Word order: ['मुझे', 'पानी', 'चाहिए']
+c.speak("पानी चाहिए", "hi", path="water.wav")           # Speech; repeats come from the cache
 ```
 
-- 📦 **Install** from the repository: `pip install -e aashay` · **build** a wheel and source archive: `bash aashay/build_package.sh` (into `dist/`).
-- 💻 **Command line** (works on a model bundle built with `aashay/phone/build_bundle.py`):
+- 📦 **Install** from the repository with `pip install -e aashay`. **Build** a wheel and a source archive with `bash aashay/build_package.sh` (into `dist/`).
+- 💻 **Command line**, on a model bundle built with `aashay/phone/build_bundle.py`:
 
 ```bash
 aashay info     --bundle DIR
 aashay predict  --bundle DIR --lang hi --context "मुझे पानी" --top 5
 aashay unjumble --bundle DIR --lang en --chips water want I
-aashay ksr      --bundle DIR --lang hi --file messages.txt     # keystroke savings KSR@5
+aashay ksr      --bundle DIR --lang hi --file messages.txt     # Keystroke savings, KSR@5
 ```
 
 - 🧾 A runnable example: [`examples/quickstart.py`](examples/quickstart.py).
 
 ## 🔌 REST API
 
-| Method · path | What |
+| Method and path | Purpose |
 |---|---|
-| `GET /api/health` | status (no sign-in) |
-| `POST /api/auth/signup` · `/api/auth/login` | accounts; sets the `aac_session` cookie |
-| `POST /predict_next` | next-word suggestions |
-| `POST /api/unjumble` | word order |
-| `POST /generate` | checked sentence from concepts |
-| `POST /api/tts` | speech (`priority: "low"` for background downloads) |
-| `GET` · `DELETE /api/audio-cache` | audio cache status and clearing |
+| `GET /api/health` | Status (no sign-in) |
+| `POST /api/auth/signup` · `/api/auth/login` | Accounts; sets the `aac_session` cookie |
+| `POST /predict_next` | Next-word suggestions |
+| `POST /api/unjumble` | Word order |
+| `POST /generate` | Checked sentence from concepts |
+| `POST /api/tts` | Speech (`priority: "low"` for background downloads) |
+| `GET` · `DELETE /api/audio-cache` | Audio cache status and clearing |
 
 ```bash
 B=http://localhost:8000
@@ -373,7 +360,9 @@ curl -b jar -H 'Content-Type: application/json' -H "Origin: $B" \
      -d '{"context":"","current_words":["मुझे"],"language":"hi","prefix":""}' $B/predict_next
 ```
 
-Every call except `health` and `auth` needs the session cookie; a request that carries an `Origin` header must come from the server's own address (otherwise 403). Details and replies: [`docs/API.md`](docs/API.md) · interactive pages at `/docs`.
+- 🍪 Every call except `health` and `auth` needs the session cookie.
+- 🛡️ A request with an `Origin` header must come from the server's own address, otherwise 403.
+- 📘 Details and replies: [`docs/API.md`](docs/API.md). Interactive pages: `/docs`.
 
 ## 🐳 Docker in detail
 
@@ -385,13 +374,13 @@ docker compose up --build -d       # redis + aashay, http://localhost:8000
 
 **B. What starts**
 
-- 🗄️ `redis` (Redis 7, append-only file) with the volume `redis-data`
-- 🧩 `aashay` (Python 3.10, CPU build of PyTorch, non-root user, health check on `/api/health`), volumes `aashay-audio` (speech cache) and `aashay-state` (personal voices)
+- 🗄️ `redis`: Redis 7 with an append-only file and the volume `redis-data`
+- 🧩 `aashay`: Python 3.10, CPU build of PyTorch, non-root user, health check on `/api/health`; volumes `aashay-audio` (speech cache) and `aashay-state` (personal voices)
 
 **C. Models and settings**
 
-- 📂 Mount models read-only: `./pretrained:/app/pretrained:ro` (already in `docker-compose.yml`)
-- ⚙️ Environment: edit the `environment:` block (for example `AAC_PREDICTOR`, `AAC_UNJUMBLE`, `AAC_DEMO_*`)
+- 📂 Mount models read-only with `./pretrained:/app/pretrained:ro` (already in `docker-compose.yml`).
+- ⚙️ Edit the `environment:` block for settings such as `AAC_PREDICTOR`, `AAC_UNJUMBLE` or `AAC_DEMO_*`.
 
 **D. Without compose**
 
@@ -410,10 +399,10 @@ curl http://localhost:8000/api/health
 **F. Stop**
 
 ```bash
-docker compose down                # add -v to delete the volumes (accounts, cache) as well
+docker compose down                # Add -v to delete the volumes (accounts, cache) as well
 ```
 
-The image is CPU only; a GPU needs a CUDA build of PyTorch, which is not part of this repository.
+The image is CPU only. A GPU needs a CUDA build of PyTorch, which is not part of this repository.
 
 ## 📦 Data stores
 
@@ -421,57 +410,57 @@ The image is CPU only; a GPU needs a CUDA build of PyTorch, which is not part of
 
 | Key | Holds |
 |---|---|
-| `user:<username>` | account record (name, scrypt hash) |
-| `session:<sha256 of token>` | session, expires with the cookie |
-| `account:<owner>:<language>:word` | frequent words (sorted set) |
-| `account:<owner>:<language>:conversation` | recent spoken messages (list) |
-| `account:<owner>:<language>:bookmarks` | bookmarks (hash) |
-| `voice:<owner>:<language>` | personal voice metadata (the WAV stays on disk, outside the static files) |
+| `user:<username>` | Account record (name, scrypt hash) |
+| `session:<sha256 of token>` | Session; expires with the cookie |
+| `account:<owner>:<language>:word` | Frequent words (sorted set) |
+| `account:<owner>:<language>:conversation` | Recent spoken messages (list) |
+| `account:<owner>:<language>:bookmarks` | Bookmarks (hash) |
+| `voice:<owner>:<language>` | Personal voice metadata; the WAV stays on disk, outside the static files |
 | `google-user:<digest>` · `auth-rate:<digest>` | Google sign-in link · sign-in throttle |
 
 **Browser**
 
 | Where | Holds |
 |---|---|
-| IndexedDB `indic_aac_offline_v1` | stores `speech` (clips), `sentences` (checked sentences), `history` |
-| localStorage | `aac_access_methods_v1` (scanning · dwell · timing · colours) · `aac_access_v1` (online / offline, saving options) · `aac_theme_v2` · `aac_motion_v2` · `aac_comfort_v1` |
-| sessionStorage | `aac_speech_speed` |
-| service worker | the public pack only (vocabulary, pre-generated phrases); never APIs, sessions or personal media |
+| IndexedDB `indic_aac_offline_v1` | Stores `speech` (clips), `sentences` (checked sentences) and `history` |
+| Local storage | `aac_access_methods_v1` (scanning · dwell · timing · colours) · `aac_access_v1` (online or offline, saving options) · `aac_theme_v2` · `aac_motion_v2` · `aac_comfort_v1` |
+| Session storage | `aac_speech_speed` |
+| Service worker | The public pack only (vocabulary, ready-made phrases); never APIs, sessions or personal media |
 
 **Server files**
 
 | Path | Holds |
 |---|---|
-| `audio_datastore/cache/<sha256>.wav` | generated speech (bounded, least recently used dropped first) |
-| `.runtime/` | local Redis, log files, `voice_profiles/<owner>/<id>.wav` (personal voices, file mode 0600) |
+| `audio_datastore/cache/<sha256>.wav` | Speech clips (bounded; least recently used dropped first) |
+| `.runtime/` | Local Redis, log files and `voice_profiles/<owner>/<id>.wav` (personal voices, file mode 0600) |
 
 ## 🧪 Tests and checks
 
 ```bash
-python3 -I aashay/tests/run_all.py                                # research core and client, CPU, seconds
-python3 -I indic-generative-aac/tests/test_audio_cache_limits.py  # server audio-cache limits
-python3 -I aashay/tools/make_vocabulary_extra.py --check          # vocabulary and symbol files agree
-python3 scripts/check_release.py                                  # secrets, personal paths, oversized files
-AAC_TEST_USER=... AAC_TEST_PASSWORD=... python3 -I indic-generative-aac/scripts/check_access_storage.py   # needs the app running: access settings and online / offline stay apart
+python3 -I aashay/tests/run_all.py                                # Research core and client, CPU, seconds
+python3 -I indic-generative-aac/tests/test_audio_cache_limits.py  # Server audio-cache limits
+python3 -I aashay/tools/make_vocabulary_extra.py --check          # Vocabulary and symbol files agree
+python3 scripts/check_release.py                                  # Secrets, personal paths, oversized files
+AAC_TEST_USER=... AAC_TEST_PASSWORD=... python3 -I indic-generative-aac/scripts/check_access_storage.py   # Needs the app running: access settings and online / offline stay apart
 ```
 
-Backend tests (`indic-generative-aac/backend/test_*.py`) cover accounts, sessions, predictors, word order and speech errors; the account tests need a Redis. Full steps: [`REPRODUCE.md`](REPRODUCE.md).
+Backend tests (`indic-generative-aac/backend/test_*.py`) cover accounts, sessions, predictors, word ordering and speech errors. The account tests need a Redis. Full steps: [`REPRODUCE.md`](REPRODUCE.md).
 
 ## 🩺 Troubleshooting
 
-- 🔌 **Port already in use** — see what holds it with `lsof -i :8000`, stop that process, or start on another port: `PORT=8001 python3 app.py`.
-- 🗄️ **"Account storage is unavailable" (503)** — Redis is not running. Run `run_local.py status`, read `.runtime/redis/redis.log`, or point `AAC_REDIS_URL` at your own Redis.
-- 🔑 **"Sign in to continue" (401)** — the API call has no session cookie, or it expired. Sign in again; for scripts use the Python client.
-- 🚦 **Sign-in answers 429** — more than 20 attempts from one address in 10 minutes; wait 10 minutes.
-- 🔊 **"IndicF5 speech unavailable" (503)** — the checkpoint was not found. Follow `INDICF5_LOCAL_SETUP.md` or set `AAC_INDICF5_CHECKPOINT`; the board shows the error instead of switching to another voice.
-- ⏳ **First sentence or word is slow** — models load on first use. `GET /api/health` shows `tts_ready`; the log is `.runtime/aac-server.log`.
-- 🖥️ **Page looks old after an update** — scripts and styles are re-checked on every load; if something still looks old, hard-reload once (`Ctrl+Shift+R`) or clear the site data to renew the offline pack.
-- 🐳 **Docker build fails** — check that the Docker daemon runs and that `download.pytorch.org` is reachable (the CPU build of PyTorch is fetched there).
-- 🪟 **Not on Debian / Ubuntu** — `setup_personal_storage.sh` uses `apt-get download`; run Redis another way and set `AAC_REDIS_URL`.
+- 🔌 **Port in use:** find the process with `lsof -i :8000`, or start on another port: `PORT=8001 python3 app.py`.
+- 🗄️ **503 "Account storage is unavailable":** Redis is not running. Run `run_local.py status`, read `.runtime/redis/redis.log`, or set `AAC_REDIS_URL`.
+- 🔑 **401 "Sign in to continue":** the call has no valid session cookie. Sign in again; scripts can use the Python client.
+- 🚦 **429 on sign-in:** more than 20 attempts in 10 minutes. Wait 10 minutes.
+- 🔊 **503 "IndicF5 speech unavailable":** the checkpoint was not found. See `INDICF5_LOCAL_SETUP.md` or set `AAC_INDICF5_CHECKPOINT`.
+- ⏳ **First word or sentence is slow:** models load on first use. `GET /api/health` shows `tts_ready`; the log is `.runtime/aac-server.log`.
+- 🖥️ **Page looks old after an update:** hard-reload once (`Ctrl+Shift+R`) or clear the site data to renew the offline pack.
+- 🐳 **Docker build fails:** check that the Docker daemon runs and that `download.pytorch.org` is reachable.
+- 🪟 **Not Debian or Ubuntu:** `setup_personal_storage.sh` uses `apt-get download`. Run Redis another way and set `AAC_REDIS_URL`.
 
 ## 🚧 Limitations
 
-- 🧪 Research prototype, not a medical device.
+AASHAY requires user-specific manual calibration to match target use cases and is not intended for urgent or emergency communication. Please note that this artifact remains a research prototype rather than a medical device.
 
 ## 🔗 Relevant links
 
@@ -485,26 +474,26 @@ Backend tests (`indic-generative-aac/backend/test_*.py`) cover accounts, session
 - 🔊 [IndicF5](https://huggingface.co/ai4bharat/IndicF5) · [F5-TTS](https://github.com/SWivid/F5-TTS) · [Vocos](https://huggingface.co/charactr/vocos-mel-24khz) · [Whisper](https://huggingface.co/openai/whisper-large-v3-turbo)
 - 🔮 [BLOOM-560m](https://huggingface.co/bigscience/bloom-560m) · [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct)
 - 🖥️ [FastAPI](https://fastapi.tiangolo.com/) · [Redis](https://redis.io/) · [React](https://react.dev/) · [Noto fonts](https://fonts.google.com/noto)
-- 🎙️ [FLEURS](https://huggingface.co/datasets/google/fleurs) (the bundled Gujarati reference clip, CC BY 4.0)
+- 🎙️ [FLEURS](https://huggingface.co/datasets/google/fleurs): the bundled Gujarati reference clip (CC BY 4.0)
 
 ## 🙏 Acknowledgements
 
-AASHAY exists because other people shared their work openly. Thank you to:
+AASHAY builds on the open work of the people below.
 
 ### 🔊 F5-TTS
 - 👥 **Yushen Chen, Zhikang Niu, Ziyang Ma, Keqi Deng, Chunhui Wang, Jian Zhao, Kai Yu and Xie Chen**
-- 📄 *F5-TTS: A Fairytaler that Fakes Fluent and Faithful Speech with Flow Matching*, arXiv:2410.06885 (2024) · [abstract](https://arxiv.org/abs/2410.06885) · [PDF](https://arxiv.org/pdf/2410.06885) · [code](https://github.com/SWivid/F5-TTS)
-- 🎯 In AASHAY: the English voice, and the model that IndicF5 is built on. The code is MIT; the released English weights are CC-BY-NC.
+- 📄 *F5-TTS: A Fairytaler that Fakes Fluent and Faithful Speech with Flow Matching*, arXiv:2410.06885 (2024) · [Abstract](https://arxiv.org/abs/2410.06885) · [PDF](https://arxiv.org/pdf/2410.06885) · [Code](https://github.com/SWivid/F5-TTS)
+- 🎯 Used for the English voice and as the base of IndicF5. The code is MIT; the released English weights are CC-BY-NC.
 
 ### 🗣️ IndicF5
 - 👥 **Praveen S V, Srija Anand, Soma Siddhartha and Mitesh M. Khapra** (AI4Bharat)
-- 📄 *IndicF5: High-Quality Text-to-Speech for Indian Languages* (2025). The authors released it as a project, not as a paper, and ask to cite the project page: [code and citation](https://github.com/AI4Bharat/IndicF5) · [model](https://huggingface.co/ai4bharat/IndicF5)
-- 🎯 In AASHAY: the Hindi, Marathi and Gujarati voice. The authors trained it on 1,417 hours of speech in 11 Indian languages.
+- 📄 *IndicF5: High-Quality Text-to-Speech for Indian Languages* (2025). The authors released it as a project, not as a paper, and ask to cite the project page: [Code and citation](https://github.com/AI4Bharat/IndicF5) · [Model](https://huggingface.co/ai4bharat/IndicF5)
+- 🎯 Used for the Hindi, Marathi and Gujarati voice. The authors trained it on 1,417 hours of speech in 11 Indian languages.
 
 ### 🔣 Blissymbolics
-- 👥 Created by **Charles K. Bliss** (1897 – 1985); kept alive and published by **Blissymbolics Communication International (BCI)**
-- 📄 *Semantography* by Charles K. Bliss (first published 1949), the book that introduced the language · [BCI](https://www.blissymbolics.org/) · [W3C AAC Symbol Registry](https://www.w3.org/TR/aac-registry/)
-- 🎯 In AASHAY: all 6,551 symbols (BCI Authorized Vocabulary, used unmodified, CC BY-SA 4.0) and the BCI-AV numbers behind the 312 added words. BCI is not responsible for this application.
+- 👥 Created by **Charles K. Bliss** (1897–1985); maintained and published by **Blissymbolics Communication International (BCI)**
+- 📄 *Semantography*, Charles K. Bliss (first published 1949) · [BCI](https://www.blissymbolics.org/) · [W3C AAC Symbol Registry](https://www.w3.org/TR/aac-registry/)
+- 🎯 Used for all 6,551 symbols (BCI Authorized Vocabulary, unmodified, CC BY-SA 4.0) and for the BCI-AV numbers of the 312 added words. BCI is not responsible for this application.
 
 <details>
 <summary>📎 How to cite</summary>
@@ -526,7 +515,7 @@ AASHAY exists because other people shared their work openly. Thank you to:
 }
 ```
 
-Both entries are the ones the authors publish in their own repositories. Blissymbols: credit Blissymbolics Communication International (<https://www.blissymbolics.org/>).
+Both entries are the ones the authors publish in their own repositories. For Blissymbols, credit Blissymbolics Communication International (<https://www.blissymbolics.org/>).
 
 </details>
 
