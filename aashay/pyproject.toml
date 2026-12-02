@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aashay-aac"
-version = "0.3.0"
+version = "0.1.0"
 description = "AASHAY, an open AAC board for Hindi, Marathi and Gujarati that starts with one command, with a dependency-free core for next-word prediction (KSR@5), word ordering and benchmarking"
 readme = "README_PACKAGE.md"
 requires-python = ">=3.10"
